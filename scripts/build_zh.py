@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nav  # noqa: E402
+import key_facts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://audiotools.dev'
@@ -43,7 +44,7 @@ def zh_footer(current):
             <nav class="at-footer-tools" aria-label="全部工具">{tools}</nav>
             <p><a href="/zh/">AudioTools.dev</a> — 在浏览器中运行的免费开源音频工具。由 <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> 开发。</p>
             <p class="at-footer-meta"><a href="/about/">关于</a><a href="/changelog/">更新日志</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="https://boosty.to/formeo" rel="noopener">支持本项目</a></p>
+            <p><a class="at-support" href="/zh/donate/">支持本项目</a></p>
         </div>
     </footer>'''
 
@@ -734,6 +735,9 @@ TABLES = {
     ('<h3>Is my voice data sent to a server?</h3>', '<h3>我的语音数据会被发送到服务器吗？</h3>'),
     ("<p>Not in Private mode: Whisper runs in your browser and your audio never leaves your device. Live dictation uses the browser's speech engine, which in Chrome and Safari sends audio to Google or Apple. AudioTools.dev has no backend and stores nothing.</p>",
      '<p>私密模式不会：Whisper 在浏览器中运行，音频不会离开您的设备。实时听写使用浏览器的语音引擎，在 Chrome 和 Safari 中会把音频发送给 Google 或 Apple。AudioTools.dev 没有后端，不存储任何内容。</p>'),
+    ('<h3>How is this different from transcription services that upload your audio?</h3>', '<h3>与需要上传音频的转录服务有什么不同？</h3>'),
+    ('<p>Those services send the recording to their servers. In Private mode, Whisper runs in your browser, so the audio stays on your device, with no account and no limit on minutes. The model downloads once (80–250 MB), and on a slow or old device transcription takes longer than on a server.</p>',
+     '<p>这些服务会把录音发送到它们的服务器。在私密模式下，Whisper 在您的浏览器中运行，所以音频留在您的设备上，无需账号，也没有分钟数限制。模型只需下载一次（80–250 MB），在较慢或较旧的设备上，转录会比在服务器上慢。</p>'),
     ('<h3>Is it free? Is there a length limit?</h3>', '<h3>免费吗？有时长限制吗？</h3>'),
     ('<p>It is free with no limits. Long recordings simply take longer, depending on your device and the model you choose.</p>', '<p>免费，没有限制。长录音只是需要更久，取决于您的设备和所选模型。</p>'),
     ('<h3>Which languages are supported?</h3>', '<h3>支持哪些语言？</h3>'),
@@ -1006,7 +1010,7 @@ TABLES = {
 
 def main():
     for tool in BUILT:
-        build(tool, TABLES[tool])
+        build(tool, TABLES[tool] + key_facts.translations(tool))   # the Key facts block comes from key_facts.py
     english_page('converter')
     update_hand_made(ROOT / 'zh' / 'converter' / 'index.html', 'converter', '/converter/')
     update_hand_made(ROOT / 'zh' / 'index.html', 'home', '/')

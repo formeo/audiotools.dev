@@ -40,7 +40,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","inLanguage": "zh-CN","name":"音频变速 — AudioTools.dev","url":"https://audiotools.dev/zh/audio-speed-changer/","description":"在 0.25 倍到 4 倍之间放慢或加快 MP3、M4A、WAV，音调不变：扒歌练琴、练外语或倍速收听。免费，无需上传。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-10-31"}
+    {"@context":"https://schema.org","@type":"WebApplication","inLanguage": "zh-CN","name":"音频变速 — AudioTools.dev","url":"https://audiotools.dev/zh/audio-speed-changer/","description":"在 0.25 倍到 4 倍之间放慢或加快 MP3、M4A、WAV，音调不变：扒歌练琴、练外语或倍速收听。免费，无需上传。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
     </script>
     <script type="application/ld+json">
     {
@@ -262,6 +262,16 @@
             <p>想要文字？<a href="/zh/voice-to-text/">语音转文字</a>可以在您的设备上转录录音。想先把几段录音连起来，请用<a href="/zh/audio-joiner/">音频合并</a>。</p>
         </section>
 
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">要点</h2>
+            <dl>
+                <div><dt>功能</dt><dd>把音频放慢或加快到 0.25× 至 4×，音调保持不变（WSOLA 时间伸缩）。</dd></div>
+                <div><dt>输入</dt><dd>MP3、M4A/AAC、WAV、FLAC、OGG、WebM。</dd></div>
+                <div><dt>输出</dt><dd>MP3（192 kbps）或 WAV。</dd></div>
+                <div><dt>在哪里运行</dt><dd>在您的浏览器中，使用 Web Audio API。文件绝不上传。</dd></div>
+            </dl>
+        </section>
+
         <section class="faq">
             <h2>常见问题</h2>
             <div class="faq-item"><div class="faq-q">如何在不改变音调的情况下放慢音频？</div><div class="faq-a">把文件拖到这里，选择低于 1x 的速度（例如 0.75x），点击“应用并处理”。WSOLA 时间伸缩会保留原有音调；结果可下载为 MP3 或 WAV。</div></div>
@@ -276,7 +286,7 @@
             <nav class="at-footer-tools" aria-label="全部工具"><a href="/zh/converter/">转换器</a><a href="/zh/voice-to-text/">语音转文字</a><a href="/zh/text-to-speech/">文字转语音</a><a href="/zh/audio-trimmer/">剪辑</a><a href="/zh/audio-speed-changer/" aria-current="page">变速</a><a href="/zh/volume-booster/">音量增强</a><a href="/zh/audio-joiner/">合并</a><a href="/zh/audio-compressor/">压缩</a><a href="/zh/vocal-remover/">人声消除</a><a href="/zh/slowed-reverb/">慢速混响</a></nav>
             <p><a href="/zh/">AudioTools.dev</a> — 在浏览器中运行的免费开源音频工具。由 <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> 开发。</p>
             <p class="at-footer-meta"><a href="/about/">关于</a><a href="/changelog/">更新日志</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="https://boosty.to/formeo" rel="noopener">支持本项目</a></p>
+            <p><a class="at-support" href="/zh/donate/">支持本项目</a></p>
         </div>
     </footer>
 

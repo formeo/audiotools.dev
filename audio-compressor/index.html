@@ -39,7 +39,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"Audio Compressor — AudioTools.dev","url":"https://audiotools.dev/audio-compressor/","description":"Compress audio files online: reduce MP3 and WAV file size for email, Telegram or Discord. Pick a bitrate, see the new size first. Free, no upload, no sign-up.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-10-31"}
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Audio Compressor — AudioTools.dev","url":"https://audiotools.dev/audio-compressor/","description":"Compress audio files online: reduce MP3 and WAV file size for email, Telegram or Discord. Pick a bitrate, see the new size first. Free, no upload, no sign-up.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
     </script>
     <script type="application/ld+json">
     {
@@ -283,6 +283,17 @@
             <p>Need other edits? Join files first with the <a href="/audio-joiner/">audio joiner</a>, cut silence at the ends with the <a href="/audio-trimmer/">audio trimmer</a>, make a quiet recording louder with the <a href="/volume-booster/">volume booster</a>, or save M4A or FLAC with the <a href="/converter/">audio converter</a>.</p>
         </section>
 
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">Key facts</h2>
+            <dl>
+                <div><dt>What it does</dt><dd>Makes audio files smaller by re-encoding them to MP3, and shows the expected size first. One file or a batch, saved as a ZIP.</dd></div>
+                <div><dt>Input</dt><dd>MP3, WAV, M4A, FLAC, OGG.</dd></div>
+                <div><dt>Output</dt><dd>MP3 at 64–320 kbps; the sample rate kept, or 44.1, 22.05 or 16 kHz.</dd></div>
+                <div><dt>Typical size</dt><dd>About 1 MB per minute at 128 kbps, 0.5 MB per minute at 64 kbps.</dd></div>
+                <div><dt>Where it runs</dt><dd>In your browser, with the LAME MP3 encoder compiled to WebAssembly. Files are never uploaded.</dd></div>
+            </dl>
+        </section>
+
         <section class="faq">
             <h2>Frequently asked questions</h2>
             <div class="faq-item"><div class="faq-q">How do I reduce the size of an MP3 file?</div><div class="faq-a">Re-encode it at a lower bitrate. Drop the MP3 here, pick 128 kbps or 64 kbps, and download the smaller file. Lowering the sample rate to 22050 Hz shrinks voice recordings further.</div></div>
@@ -298,7 +309,7 @@
             <nav class="at-footer-tools" aria-label="All tools"><a href="/converter/">Converter</a><a href="/voice-to-text/">Voice to Text</a><a href="/text-to-speech/">Text to Speech</a><a href="/audio-trimmer/">Trimmer</a><a href="/audio-speed-changer/">Speed Changer</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-joiner/">Joiner</a><a href="/audio-compressor/" aria-current="page">Compressor</a><a href="/vocal-remover/">Vocal Remover</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
             <p><a href="/">AudioTools.dev</a> — free, open-source audio tools that run in your browser. Built by <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a>.</p>
             <p class="at-footer-meta"><a href="/about/">About</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="https://boosty.to/formeo" rel="noopener">Support the project</a></p>
+            <p><a class="at-support" href="/donate/">Support the project</a></p>
         </div>
     </footer>
 

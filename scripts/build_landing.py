@@ -297,6 +297,12 @@ def conversions_list(lang, current=None):
     return '<ul class="conversions">' + ''.join(items) + '</ul>'
 
 
+
+def with_key_facts(below, base):
+    """The base page's Key facts block (scripts/key_facts.py), kept right before the new FAQ."""
+    m = re.search(r'        <section class="key-facts".*?</section>\n\n', base, re.S)
+    return below.replace('        <section class="faq">', (m.group(0) if m else '') + '        <section class="faq">', 1)
+
 def build(slug, lang):
     page, c = PAGES[slug], PAGES[slug][lang]
     base = ROOT / ('zh/converter' if lang == 'zh' else 'converter') / 'index.html'
@@ -359,7 +365,7 @@ def build(slug, lang):
             <h2>{c["faq_title"]}</h2>{faq}
         </section>'''
     i, j = s.index('        <!-- HOW IT WORKS -->'), s.index('</section>', s.index('<section class="faq">')) + len('</section>')
-    s = s[:i] + below + s[j:]
+    s = s[:i] + with_key_facts(below, s) + s[j:]
     out = ROOT / path(slug, lang).strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(s, encoding='utf-8')
@@ -554,7 +560,7 @@ def build_stem(slug, lang):
             <h2>{'常见问题' if lang == 'zh' else 'Frequently asked questions'}</h2>{faq}
         </section>"""
     i, j = s.index('        <div class="features">'), s.index('</section>', s.index('<section class="faq">')) + len('</section>')
-    s = s[:i] + below + s[j:]
+    s = s[:i] + with_key_facts(below, s) + s[j:]
     out = ROOT / path(slug, lang).strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(s, encoding='utf-8')

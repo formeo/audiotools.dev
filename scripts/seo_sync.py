@@ -3,7 +3,10 @@
 
     python3 scripts/seo_sync.py          # rewrite FAQPage JSON-LD from the visible FAQ, complete WebApplication
                                          # markup (author, isPartOf, dateModified), refresh sitemap <lastmod>
-    python3 scripts/seo_sync.py --check  # exit 1 if any FAQPage JSON-LD differs from the visible FAQ (used in CI)
+    python3 scripts/seo_sync.py --check  # exit 1 if any FAQPage JSON-LD differs from the visible FAQ, or llms-full.txt
+                                         # is out of date (used in CI)
+
+It also rewrites /llms-full.txt from the pages (scripts/build_llms_full.py).
 
 The .github/workflows/seo-sync.yml workflow runs this script on demand and opens a PR with the result.
 
@@ -173,12 +176,18 @@ def main():
     check = '--check' in sys.argv
     pages = sorted(p for p in ROOT.rglob('index.html') if '.git' not in p.parts)
     drift = [str(p.relative_to(ROOT)) for p in pages if sync_faq(p, check)]
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_llms_full   # here, not at the top: it imports this module
+    llms_stale = build_llms_full.sync(check)
     if check:
         if drift:
             print('FAQPage JSON-LD differs from the visible FAQ in:', *drift, sep='\n  ')
+        if llms_stale:
+            print('llms-full.txt is out of date with the pages.')
+        if drift or llms_stale:
             print('Run: python3 scripts/seo_sync.py')
             sys.exit(1)
-        print('FAQ markup matches the visible FAQ on every page.')
+        print('FAQ markup matches the visible FAQ on every page; llms-full.txt is up to date.')
         return
     dirty = {l[3:] for l in git('status', '--porcelain').splitlines()}
     schema = [m for p in pages for m in sync_schema(p, check, dirty)]

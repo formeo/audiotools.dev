@@ -39,7 +39,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","inLanguage": "zh-CN","name":"音频合并 — AudioTools.dev","url":"https://audiotools.dev/zh/audio-joiner/","description":"在线合并音频文件：将 MP3、WAV、M4A 和语音消息合成一个文件。调整顺序、添加淡入淡出，保存为 MP3 或 WAV。免费，无需上传，无需注册。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-10-31"}
+    {"@context":"https://schema.org","@type":"WebApplication","inLanguage": "zh-CN","name":"音频合并 — AudioTools.dev","url":"https://audiotools.dev/zh/audio-joiner/","description":"在线合并音频文件：将 MP3、WAV、M4A 和语音消息合成一个文件。调整顺序、添加淡入淡出，保存为 MP3 或 WAV。免费，无需上传，无需注册。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
     </script>
     <script type="application/ld+json">
     {
@@ -280,6 +280,17 @@
             <p>想让合并后的文件更小，用<a href="/zh/audio-compressor/">音频压缩</a>；想先剪掉一部分，用<a href="/zh/audio-trimmer/">音频剪辑</a>；需要 M4A 或 FLAC，用<a href="/zh/converter/">音频转换器</a>；某段录音比其他的小声，用<a href="/zh/volume-booster/">音量增强器</a>。</p>
         </section>
 
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">要点</h2>
+            <dl>
+                <div><dt>功能</dt><dd>按您设定的顺序把多个音频文件首尾相接合并为一条音轨，可选最长 3 秒的交叉淡化。</dd></div>
+                <div><dt>输入</dt><dd>MP3、WAV、M4A、FLAC、OGG 和 Opus，可任意混合。</dd></div>
+                <div><dt>输出</dt><dd>MP3（192 kbps）或 WAV。</dd></div>
+                <div><dt>在哪里运行</dt><dd>在您的浏览器中，使用 Web Audio API。文件绝不上传。</dd></div>
+                <div><dt>限制</dt><dd>文件数量没有固定上限，只受设备内存限制。暂不支持让两个文件同时播放（叠加）。</dd></div>
+            </dl>
+        </section>
+
         <section class="faq">
             <h2>常见问题</h2>
             <div class="faq-item"><div class="faq-q">如何把多个 MP3 合并成一个？</div><div class="faq-a">添加 MP3 文件，排好顺序，可选设置淡入淡出，然后点击“合并并下载”。您会得到一个在浏览器中生成的 MP3 或 WAV 文件。</div></div>
@@ -297,7 +308,7 @@
             <nav class="at-footer-tools" aria-label="全部工具"><a href="/zh/converter/">转换器</a><a href="/zh/voice-to-text/">语音转文字</a><a href="/zh/text-to-speech/">文字转语音</a><a href="/zh/audio-trimmer/">剪辑</a><a href="/zh/audio-speed-changer/">变速</a><a href="/zh/volume-booster/">音量增强</a><a href="/zh/audio-joiner/" aria-current="page">合并</a><a href="/zh/audio-compressor/">压缩</a><a href="/zh/vocal-remover/">人声消除</a><a href="/zh/slowed-reverb/">慢速混响</a></nav>
             <p><a href="/zh/">AudioTools.dev</a> — 在浏览器中运行的免费开源音频工具。由 <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> 开发。</p>
             <p class="at-footer-meta"><a href="/about/">关于</a><a href="/changelog/">更新日志</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="https://boosty.to/formeo" rel="noopener">支持本项目</a></p>
+            <p><a class="at-support" href="/zh/donate/">支持本项目</a></p>
         </div>
     </footer>
 

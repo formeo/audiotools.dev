@@ -17,7 +17,8 @@ jobs:
           HOST: audiotools.dev
           KEY: 29d4a9077e8049749e64d29d20abc5a8
         run: |
-          urls=$(grep -oP '(?<=<loc>)[^<]+' sitemap.xml | jq -R . | jq -s .)
+          # the pages in the sitemap, plus the two files written for assistants
+          urls=$({ grep -oP '(?<=<loc>)[^<]+' sitemap.xml; echo "https://$HOST/llms.txt"; echo "https://$HOST/llms-full.txt"; } | jq -R . | jq -s .)
           jq -n --arg host "$HOST" --arg key "$KEY" --argjson urls "$urls" \
             '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: $urls}' > payload.json
           status=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \

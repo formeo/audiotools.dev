@@ -315,6 +315,18 @@
             <ul class="conversions"><li><a href="/zh/vocal-remover/">人声消除</a></li><li><a href="/zh/drum-remover/">去鼓伴奏</a></li><li><a href="/zh/audio-speed-changer/">音频变速</a></li></ul>
         </section>
 
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">要点</h2>
+            <dl>
+                <div><dt>功能</dt><dd>把歌曲分离为伴奏和人声；在电脑上还能分离鼓、贝斯和其他乐器。</dd></div>
+                <div><dt>输入</dt><dd>MP3、M4A、WAV、FLAC、OGG，或视频中的声音。</dd></div>
+                <div><dt>输出</dt><dd>MP3（192 kbps）或 WAV，以及可自选原唱音量和调（±4 个半音）的练习混音。</dd></div>
+                <div><dt>在哪里运行</dt><dd>在您的浏览器中，使用 ONNX Runtime Web（WebAssembly）。歌曲绝不上传。</dd></div>
+                <div><dt>模型</dt><dd>SCNet，开源，权重采用 MIT 许可，只下载一次：快速 13 MB；更干净（SCNet-large）45 MB，适用于 8 GB 及以上内存的电脑。</dd></div>
+                <div><dt>限制</dt><dd>在电脑上用时是歌曲时长的几倍，在手机上更长。在手机上，超过约 8 分钟的歌曲可能内存不足。</dd></div>
+            </dl>
+        </section>
+
         <section class="faq">
             <h2>常见问题</h2>
             <div class="faq-item"><div class="faq-q">如何免费把歌曲分离成音轨？</div><div class="faq-a">把歌曲拖到这里，保持勾选“同时分离鼓和贝斯”，然后开始。在结果下方展开“更多音轨”，把人声、鼓、贝斯和其他乐器下载为 MP3 或 WAV。完全免费，无需账号。</div></div>
@@ -330,7 +342,7 @@
             <nav class="at-footer-tools" aria-label="全部工具"><a href="/zh/converter/">转换器</a><a href="/zh/voice-to-text/">语音转文字</a><a href="/zh/text-to-speech/">文字转语音</a><a href="/zh/audio-trimmer/">剪辑</a><a href="/zh/audio-speed-changer/">变速</a><a href="/zh/volume-booster/">音量增强</a><a href="/zh/audio-joiner/">合并</a><a href="/zh/audio-compressor/">压缩</a><a href="/zh/vocal-remover/">人声消除</a><a href="/zh/slowed-reverb/">慢速混响</a></nav>
             <p><a href="/zh/">AudioTools.dev</a> — 在浏览器中运行的免费开源音频工具。由 <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> 开发。</p>
             <p class="at-footer-meta"><a href="/about/">关于</a><a href="/changelog/">更新日志</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="https://boosty.to/formeo" rel="noopener">支持本项目</a></p>
+            <p><a class="at-support" href="/zh/donate/">支持本项目</a></p>
         </div>
     </footer>
 

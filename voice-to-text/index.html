@@ -81,7 +81,7 @@
             "name": "AudioTools.dev",
             "url": "https://audiotools.dev"
         },
-        "dateModified": "2026-10-31"
+        "dateModified": "2026-12-02"
     }
     </script>
     <script type="application/ld+json">
@@ -470,6 +470,14 @@
             },
             {
                 "@type": "Question",
+                "name": "How is this different from transcription services that upload your audio?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Those services send the recording to their servers. In Private mode, Whisper runs in your browser, so the audio stays on your device, with no account and no limit on minutes. The model downloads once (80–250 MB), and on a slow or old device transcription takes longer than on a server."
+                }
+            },
+            {
+                "@type": "Question",
                 "name": "Is it free? Is there a length limit?",
                 "acceptedAnswer": {
                     "@type": "Answer",
@@ -721,6 +729,18 @@
         <p>Need the reverse? <a href="/text-to-speech/">Text to speech</a> reads text aloud. To get the sound out of a video or shrink a long recording first, use the <a href="/converter/">audio converter</a> or the <a href="/audio-compressor/">audio compressor</a>.</p>
     </section>
 
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">Key facts</h2>
+            <dl>
+                <div><dt>What it does</dt><dd>Turns audio files, recordings and voice messages into text; live dictation writes down speech as you talk.</dd></div>
+                <div><dt>Input</dt><dd>Audio and video files, a recording from the microphone, WhatsApp and Telegram voice messages (.opus, .ogg).</dd></div>
+                <div><dt>Output</dt><dd>Text to copy, a .txt file, or .srt subtitles with timestamps.</dd></div>
+                <div><dt>Where it runs</dt><dd>Private mode: Whisper in your browser (WebAssembly, or WebGPU when available); the audio is never uploaded. Live dictation uses the browser’s speech engine, which in Chrome and Safari sends audio to Google or Apple.</dd></div>
+                <div><dt>Model</dt><dd>OpenAI Whisper (MIT license), downloaded once and kept by the browser: Base about 80 MB, Small about 250 MB (more with WebGPU), Turbo about 1.6 GB (WebGPU only). Where Hugging Face is unreachable, Base loads from AudioTools.dev.</dd></div>
+                <div><dt>Languages</dt><dd>About 100 in Private mode; 60+ in live dictation, depending on the browser.</dd></div>
+            </dl>
+        </section>
+
     <section class="seo-content" style="margin-top: 0;">
         <h2>Frequently asked questions</h2>
 
@@ -732,6 +752,9 @@
 
         <h3>Is my voice data sent to a server?</h3>
         <p>Not in Private mode: Whisper runs in your browser and your audio never leaves your device. Live dictation uses the browser's speech engine, which in Chrome and Safari sends audio to Google or Apple. AudioTools.dev has no backend and stores nothing.</p>
+
+        <h3>How is this different from transcription services that upload your audio?</h3>
+        <p>Those services send the recording to their servers. In Private mode, Whisper runs in your browser, so the audio stays on your device, with no account and no limit on minutes. The model downloads once (80–250 MB), and on a slow or old device transcription takes longer than on a server.</p>
 
         <h3>Is it free? Is there a length limit?</h3>
         <p>It is free with no limits. Long recordings simply take longer, depending on your device and the model you choose.</p>
@@ -752,7 +775,7 @@
             <nav class="at-footer-tools" aria-label="All tools"><a href="/converter/">Converter</a><a href="/voice-to-text/" aria-current="page">Voice to Text</a><a href="/text-to-speech/">Text to Speech</a><a href="/audio-trimmer/">Trimmer</a><a href="/audio-speed-changer/">Speed Changer</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-joiner/">Joiner</a><a href="/audio-compressor/">Compressor</a><a href="/vocal-remover/">Vocal Remover</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
             <p><a href="/">AudioTools.dev</a> — free, open-source audio tools that run in your browser. Built by <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a>.</p>
             <p class="at-footer-meta"><a href="/about/">About</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="https://boosty.to/formeo" rel="noopener">Support the project</a></p>
+            <p><a class="at-support" href="/donate/">Support the project</a></p>
         </div>
     </footer>
 
@@ -841,6 +864,8 @@
                     ? `Downloading model from AudioTools.dev (first time only): ${mb.toFixed(0)} of ~${job.model.mb} MB…`
                     : `Downloading model (first time only): ${mb.toFixed(0)} of ~${job.model.mb} MB…`, Math.min(0.99, mb / job.model.mb));
             } else if (data.type === 'transcribing') {
+                // the model from AudioTools.dev (China, or Hugging Face down) loaded: is the fallback working?
+                if (job.source === 'site') trackEvent('model_fallback_ok', { stage: 'loaded', model: job.model.name, why: job.why });
                 Object.assign(job, { chunks: data.chunks, done: 0, texts: [], start: Date.now() });
                 setWhisperBusy(true, data.chunks > 1 ? `Transcribing on your device… part 1 of ${data.chunks}` : 'Transcribing on your device…', data.chunks > 1 ? 0 : null);
             } else if (data.type === 'partial') {
@@ -853,8 +878,9 @@
                     setWhisperBusy(true, `Transcribing on your device… part ${job.done + 1} of ${job.chunks} · ${timeLeft(left)}`, job.done / job.chunks);
                 }
             } else if (data.type === 'done') {
-                const { media, model, lang, duration } = job;
+                const { media, model, lang, duration, source, why } = job;
                 job = null;
+                if (source === 'site') trackEvent('model_fallback_ok', { stage: 'done', model: model.name, why });
                 show(addResult({ kind: 'whisper', media, model: model.name, lang, segments: toSegments(data.chunks, data.text, duration), duration }));
                 setWhisperBusy(false, 'Done');
                 toolSuccess('voice-to-text-whisper', document.querySelector('.actions'));
@@ -871,6 +897,7 @@
         if (loading) trackEvent('model_load_failed', { model: model.name, device: model.device, source, reason: network ? 'network' : 'error' });
         if (loading && network && source === 'hf') {
             try { localStorage.setItem(HF_DOWN_KEY, String(Date.now())); } catch (e) { /* storage blocked */ }
+            fellBack = true;
             transcribe(media, 'site');   // a fresh worker: it also drops any download still hanging in the old one
         } else if (model.device === 'webgpu' && model.name !== 'turbo') {
             gpu = false;   // WebGPU failed here: same model on the CPU
@@ -883,6 +910,7 @@
     }
 
     // media: { blob, name, size, isVideo, recording } — the file stays in memory, so it can be transcribed again
+    let fellBack = false;   // set just before transcribe() retries from AudioTools.dev after Hugging Face failed
     async function transcribe(media, source = hfDown() ? 'site' : 'hf') {
         if (!media || job) return;
         const prev = current, prevMedia = activeMedia;
@@ -905,7 +933,8 @@
         showMediaInfo();
         const value = langSelect.value, lang = value === 'auto' ? null : value.split('-')[0];
         const model = source === 'site' ? SITE_BASE : modelFor(document.getElementById('whisperModel').value);
-        job = { media, model, source, lang: value, duration: media.duration };
+        job = { media, model, source, lang: value, duration: media.duration, why: fellBack ? 'hf_failed_now' : 'hf_failed_earlier' };
+        fellBack = false;
         setWhisperBusy(true, source === 'site' ? 'Hugging Face is unreachable, loading the Base model from AudioTools.dev…' : 'Loading the model…', null);
         getWhisperWorker(source).postMessage({
             audio,

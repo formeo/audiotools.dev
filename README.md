@@ -38,7 +38,9 @@ audiotools.dev/
 ├── batch.js                ← Several files at once: per-file list + ZIP download (Converter, Compressor)
 ├── audio-export.js         ← MP3 (192 kbps) or WAV download for edited audio
 ├── support.js              ← GA4 events + support line after a successful result (once a session)
-├── donate.js, donate.json  ← Support dialog on every page: USDT (TRC20) address from donate.json, QR in img/, Boosty link; tests/test_donate.py
+├── donate.js, donate.json  ← Support dialog on every page and the address on /donate/: USDT (TRC20) address from donate.json, QR in img/, Boosty link; tests/test_donate.py
+├── donate/, zh/donate/     ← Support page
+├── llms.txt, llms-full.txt ← For AI assistants; llms-full.txt is generated (scripts/build_llms_full.py, run by seo_sync.py)
 ├── voice-to-text/whisper-worker.js ← Whisper in a Web Worker
 ├── about/, changelog/, privacy/, terms/, 404.html
 ├── sitemap.xml, robots.txt, llms.txt
@@ -69,7 +71,9 @@ audiotools.dev/
 ## SEO maintenance
 
 - `python3 scripts/seo_sync.py` rewrites the FAQPage JSON-LD on every page from the FAQ that is visible on that page, and refreshes `<lastmod>` in `sitemap.xml` and `dateModified` in WebApplication markup from git. Run it after editing a FAQ or a page (needs `beautifulsoup4`).
-- CI (`.github/workflows/seo-check.yml`) runs `scripts/seo_sync.py --check` and fails if the markup and the visible FAQ drift apart.
+- `seo_sync.py` also writes `llms-full.txt` from the English tool pages (heading, lead, Key facts, FAQ).
+- CI (`.github/workflows/seo-check.yml`) runs `scripts/seo_sync.py --check` and fails if the markup and the visible FAQ drift apart, or `llms-full.txt` is out of date.
+- The "Key facts" block on the tool pages comes from `scripts/key_facts.py` (English and Chinese): edit the facts there and run it, then `build_zh.py` and `build_landing.py`.
 - `python3 scripts/build_zh.py` rebuilds the Chinese tool pages (all tools except the converter, which is maintained by hand) from the English ones with the translation tables in the script, and keeps hreflang, the 中文/EN switch and the Chinese navigation in step. It stops if an English string it translates has changed, and runs `scripts/seo_sync.py` at the end.
 - `python3 scripts/nav.py` writes the navigation of every page, English and Chinese: the bar with the main tools, the "Tools" menu with all of them and the footer's list of tools (on phones only the logo, the language switch and the menu are left). `build_zh.py` and `build_landing.py` run it; CI runs `nav.py --check`. To add a tool, add it to `TOOLS` and `FOOTER` there.
 - `python3 scripts/build_landing.py` rebuilds the format pages (`/mp4-to-mp3/`, `/video-to-mp3/`, `/mp3-to-wav/`, `/wav-to-mp3/` and their `/zh/` versions) from the converter pages, and the stem pages (`/stem-splitter/`, `/drum-remover/` and their `/zh/` versions) from the Vocal Remover pages (run `build_zh.py` first): same code, own copy and FAQ, output format preselected via `<body data-default-format>`. Run it after changing a converter page; it also refreshes the "Popular conversions" links on the converters and runs `seo_sync.py`.

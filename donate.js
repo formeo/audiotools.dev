@@ -1,9 +1,11 @@
-// Support dialog: USDT on TRON (TRC20), with Boosty for paying by card. On every page.
-// Opened by the footer's "Support the project" link (which still goes to Boosty without JavaScript) and by the
-// button after a result (support.js calls window.openDonate). The address lives only in /donate.json; the QR in
-// /img/usdt-trc20-qr.png is made from it (tests/test_donate.py checks that they match). Nothing here loads anything
-// from another site. Events: donate_modal_open, donate_address_copy and donate_click (Boosty), each with method and
-// place.
+// Support: the dialog on every page, and the same address on /donate/ (and /zh/donate/).
+// The dialog opens from the footer's "Support the project" link (which goes to /donate/ without JavaScript) and from
+// the button after a result (support.js calls window.openDonate). On /donate/ the page itself shows the address:
+// its [data-donate-address] is filled in and its [data-donate-copy] button copies it.
+// The address lives only in /donate.json; the QR in /img/usdt-trc20-qr.png is made from it (tests/test_donate.py
+// checks that they match). Nothing here loads anything from another site.
+// Events: donate_modal_open, donate_address_copy and donate_click (Boosty), each with method and place
+// (footer, success_screen or donate_page).
 (function () {
     const BOOSTY = 'https://boosty.to/formeo';
     const zh = document.documentElement.lang.startsWith('zh');
@@ -33,7 +35,39 @@
     const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params); };
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
-    let dialog = null, addrEl = null, copyBtn = null, place = 'footer', opener = null, address = null;
+    let addressPromise = null;
+    const getAddress = () => addressPromise || (addressPromise = fetch('/donate.json').then((r) => r.json()).then((d) => d.usdt_trc20));
+
+    // Fill an address element and wire its Copy button; placeOf() names the place for the event, at click time
+    function showAddress(addrEl, btn, placeOf) {
+        btn.addEventListener('click', () => copy(btn, placeOf()));
+        getAddress().then((a) => { addrEl.textContent = a; btn.hidden = false; },
+                          () => { addrEl.textContent = T.failed; btn.hidden = true; addressPromise = null; });
+    }
+
+    async function copy(btn, place) {
+        let address;
+        try { address = await getAddress(); } catch (e) { return; }
+        try {
+            await navigator.clipboard.writeText(address);
+        } catch (e) {   // older browsers, or no permission: a selected textarea and the copy command
+            const t = el('textarea');
+            t.value = address;
+            t.setAttribute('readonly', '');
+            t.style.cssText = 'position:fixed;opacity:0';
+            btn.parentNode.append(t);
+            t.select();
+            document.execCommand('copy');
+            t.remove();
+        }
+        track('donate_address_copy', { method: 'usdt_trc20', place });
+        btn.textContent = T.copied;
+        clearTimeout(btn.timer);
+        btn.timer = setTimeout(() => { btn.textContent = T.copy; }, 2000);
+    }
+
+    // ---- the dialog
+    let dialog = null, place = 'footer', opener = null;
 
     function build() {
         dialog = el('dialog', 'donate');
@@ -54,13 +88,13 @@
         const img = el('img', 'donate-qr');
         img.src = '/img/usdt-trc20-qr.png'; img.width = 185; img.height = 185; img.alt = T.qr;
         const col = el('div', 'donate-col');
-        addrEl = el('code', 'donate-addr', '…');
-        copyBtn = el('button', 'donate-copy', T.copy);
+        const addrEl = el('code', 'donate-addr', '…');
+        const copyBtn = el('button', 'donate-copy', T.copy);
         copyBtn.type = 'button';
         copyBtn.autofocus = true;
-        copyBtn.addEventListener('click', copy);
         col.append(el('div', 'donate-net', T.net), addrEl, copyBtn);
         pay.append(img, col);
+        showAddress(addrEl, copyBtn, () => place);   // the place the dialog was opened from
 
         const card = el('p', 'donate-card', T.card + ' ');
         const a = el('a', null, T.boosty);
@@ -82,51 +116,35 @@
         document.body.append(dialog);
     }
 
-    async function loadAddress() {
-        if (address) return;
-        try {
-            address = (await (await fetch('/donate.json')).json()).usdt_trc20;
-            addrEl.textContent = address;
-        } catch (e) {
-            addrEl.textContent = T.failed;
-            copyBtn.hidden = true;
-        }
-    }
-
-    async function copy() {
-        if (!address) return;
-        try {
-            await navigator.clipboard.writeText(address);
-        } catch (e) {   // older browsers, or no permission: a selected textarea and the copy command
-            const t = el('textarea');
-            t.value = address;
-            t.setAttribute('readonly', '');
-            t.style.cssText = 'position:fixed;opacity:0';
-            dialog.append(t);
-            t.select();
-            document.execCommand('copy');
-            t.remove();
-        }
-        track('donate_address_copy', { method: 'usdt_trc20', place });
-        copyBtn.textContent = T.copied;
-        clearTimeout(copy.timer);
-        copy.timer = setTimeout(() => { copyBtn.textContent = T.copy; }, 2000);
-    }
-
     // place: 'footer' or 'success_screen'
     window.openDonate = function (where) {
         if (!dialog) build();
         if (dialog.open) return;
         place = where;
         opener = document.activeElement;
-        loadAddress();
         dialog.showModal();
         track('donate_modal_open', { method: 'usdt_trc20', place });
     };
 
+    // ---- /donate/: the address on the page itself
+    const pageAddr = document.querySelector('[data-donate-address]');
+    if (pageAddr) {
+        const btn = document.querySelector('[data-donate-copy]');
+        showAddress(pageAddr, btn, () => 'donate_page');
+        document.querySelectorAll('a[data-donate-boosty]').forEach((a) =>
+            a.addEventListener('click', () => track('donate_click', { method: 'boosty', place: 'donate_page' })));
+    }
+
     document.addEventListener('click', (e) => {
         const a = e.target.closest && e.target.closest('.at-footer .at-support');
-        if (!a || !window.HTMLDialogElement) return;   // no <dialog> support: the link goes to Boosty as before
+        if (!a) return;
+        if (pageAddr) {   // already on the support page: show its address instead of a dialog over it
+            e.preventDefault();
+            pageAddr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.querySelector('[data-donate-copy]').focus({ preventScroll: true });
+            return;
+        }
+        if (!window.HTMLDialogElement) return;   // no <dialog>: the link opens /donate/
         e.preventDefault();
         window.openDonate('footer');
     });

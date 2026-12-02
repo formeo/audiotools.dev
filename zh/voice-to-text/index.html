@@ -82,7 +82,7 @@
             "name": "AudioTools.dev",
             "url": "https://audiotools.dev"
         },
-        "dateModified": "2026-10-31"
+        "dateModified": "2026-12-02"
     }
     </script>
     <script type="application/ld+json">
@@ -457,6 +457,14 @@
             },
             {
                 "@type": "Question",
+                "name": "与需要上传音频的转录服务有什么不同？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "这些服务会把录音发送到它们的服务器。在私密模式下，Whisper 在您的浏览器中运行，所以音频留在您的设备上，无需账号，也没有分钟数限制。模型只需下载一次（80–250 MB），在较慢或较旧的设备上，转录会比在服务器上慢。"
+                }
+            },
+            {
+                "@type": "Question",
                 "name": "免费吗？有时长限制吗？",
                 "acceptedAnswer": {
                     "@type": "Answer",
@@ -708,6 +716,18 @@
         <p>需要反过来？<a href="/zh/text-to-speech/">文字转语音</a>可以朗读文字。想先从视频中提取声音或缩小长录音，请用<a href="/zh/converter/">音频转换器</a>或<a href="/zh/audio-compressor/">音频压缩</a>。</p>
     </section>
 
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">要点</h2>
+            <dl>
+                <div><dt>功能</dt><dd>把音频文件、录音和语音消息转成文字；实时听写会在您说话时记下内容。</dd></div>
+                <div><dt>输入</dt><dd>音频和视频文件、麦克风录音，以及 WhatsApp 和 Telegram 语音消息（.opus、.ogg）。</dd></div>
+                <div><dt>输出</dt><dd>可复制的文字、.txt 文件，或带时间戳的 .srt 字幕。</dd></div>
+                <div><dt>在哪里运行</dt><dd>私密模式：Whisper 在您的浏览器中运行（WebAssembly，可用时使用 WebGPU），音频绝不上传。实时听写使用浏览器的语音引擎，Chrome 和 Safari 会把音频发送给 Google 或 Apple。</dd></div>
+                <div><dt>模型</dt><dd>OpenAI Whisper（MIT 许可），只下载一次并由浏览器保存：Base 约 80 MB，Small 约 250 MB（使用 WebGPU 时更大），Turbo 约 1.6 GB（仅限 WebGPU）。无法访问 Hugging Face 时，Base 从 AudioTools.dev 加载。</dd></div>
+                <div><dt>语言</dt><dd>私密模式约 100 种；实时听写 60 多种，取决于浏览器。</dd></div>
+            </dl>
+        </section>
+
     <section class="seo-content" style="margin-top: 0;">
         <h2>常见问题</h2>
 
@@ -719,6 +739,9 @@
 
         <h3>我的语音数据会被发送到服务器吗？</h3>
         <p>私密模式不会：Whisper 在浏览器中运行，音频不会离开您的设备。实时听写使用浏览器的语音引擎，在 Chrome 和 Safari 中会把音频发送给 Google 或 Apple。AudioTools.dev 没有后端，不存储任何内容。</p>
+
+        <h3>与需要上传音频的转录服务有什么不同？</h3>
+        <p>这些服务会把录音发送到它们的服务器。在私密模式下，Whisper 在您的浏览器中运行，所以音频留在您的设备上，无需账号，也没有分钟数限制。模型只需下载一次（80–250 MB），在较慢或较旧的设备上，转录会比在服务器上慢。</p>
 
         <h3>免费吗？有时长限制吗？</h3>
         <p>免费，没有限制。长录音只是需要更久，取决于您的设备和所选模型。</p>
@@ -739,7 +762,7 @@
             <nav class="at-footer-tools" aria-label="全部工具"><a href="/zh/converter/">转换器</a><a href="/zh/voice-to-text/" aria-current="page">语音转文字</a><a href="/zh/text-to-speech/">文字转语音</a><a href="/zh/audio-trimmer/">剪辑</a><a href="/zh/audio-speed-changer/">变速</a><a href="/zh/volume-booster/">音量增强</a><a href="/zh/audio-joiner/">合并</a><a href="/zh/audio-compressor/">压缩</a><a href="/zh/vocal-remover/">人声消除</a><a href="/zh/slowed-reverb/">慢速混响</a></nav>
             <p><a href="/zh/">AudioTools.dev</a> — 在浏览器中运行的免费开源音频工具。由 <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> 开发。</p>
             <p class="at-footer-meta"><a href="/about/">关于</a><a href="/changelog/">更新日志</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="https://boosty.to/formeo" rel="noopener">支持本项目</a></p>
+            <p><a class="at-support" href="/zh/donate/">支持本项目</a></p>
         </div>
     </footer>
 
@@ -828,6 +851,8 @@
                     ? `正在从 AudioTools.dev 下载模型（仅首次）：${mb.toFixed(0)} / 约 ${job.model.mb} MB…`
                     : `正在下载模型（仅首次）：${mb.toFixed(0)} / 约 ${job.model.mb} MB…`, Math.min(0.99, mb / job.model.mb));
             } else if (data.type === 'transcribing') {
+                // the model from AudioTools.dev (China, or Hugging Face down) loaded: is the fallback working?
+                if (job.source === 'site') trackEvent('model_fallback_ok', { stage: 'loaded', model: job.model.name, why: job.why });
                 Object.assign(job, { chunks: data.chunks, done: 0, texts: [], start: Date.now() });
                 setWhisperBusy(true, data.chunks > 1 ? `正在您的设备上转录…第 1 段，共 ${data.chunks} 段` : '正在您的设备上转录…', data.chunks > 1 ? 0 : null);
             } else if (data.type === 'partial') {
@@ -840,8 +865,9 @@
                     setWhisperBusy(true, `正在您的设备上转录…第 ${job.done + 1} 段，共 ${job.chunks} 段 · ${timeLeft(left)}`, job.done / job.chunks);
                 }
             } else if (data.type === 'done') {
-                const { media, model, lang, duration } = job;
+                const { media, model, lang, duration, source, why } = job;
                 job = null;
+                if (source === 'site') trackEvent('model_fallback_ok', { stage: 'done', model: model.name, why });
                 show(addResult({ kind: 'whisper', media, model: model.name, lang, segments: toSegments(data.chunks, data.text, duration), duration }));
                 setWhisperBusy(false, '完成');
                 toolSuccess('voice-to-text-whisper', document.querySelector('.actions'));
@@ -858,6 +884,7 @@
         if (loading) trackEvent('model_load_failed', { model: model.name, device: model.device, source, reason: network ? 'network' : 'error' });
         if (loading && network && source === 'hf') {
             try { localStorage.setItem(HF_DOWN_KEY, String(Date.now())); } catch (e) { /* storage blocked */ }
+            fellBack = true;
             transcribe(media, 'site');   // a fresh worker: it also drops any download still hanging in the old one
         } else if (model.device === 'webgpu' && model.name !== 'turbo') {
             gpu = false;   // WebGPU failed here: same model on the CPU
@@ -870,6 +897,7 @@
     }
 
     // media: { blob, name, size, isVideo, recording } — the file stays in memory, so it can be transcribed again
+    let fellBack = false;   // set just before transcribe() retries from AudioTools.dev after Hugging Face failed
     async function transcribe(media, source = hfDown() ? 'site' : 'hf') {
         if (!media || job) return;
         const prev = current, prevMedia = activeMedia;
@@ -892,7 +920,8 @@
         showMediaInfo();
         const value = langSelect.value, lang = value === 'auto' ? null : value.split('-')[0];
         const model = source === 'site' ? SITE_BASE : modelFor(document.getElementById('whisperModel').value);
-        job = { media, model, source, lang: value, duration: media.duration };
+        job = { media, model, source, lang: value, duration: media.duration, why: fellBack ? 'hf_failed_now' : 'hf_failed_earlier' };
+        fellBack = false;
         setWhisperBusy(true, source === 'site' ? '无法连接 Hugging Face，正在从 AudioTools.dev 加载 Base 模型…' : '正在加载模型…', null);
         getWhisperWorker(source).postMessage({
             audio,

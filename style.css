@@ -128,8 +128,8 @@ h1, h2 { font-stretch: 115%; letter-spacing: -0.015em; }
 
 /* ---------- tool pages: below the panel (how it works, formats, features, explanations, FAQ) ---------- */
 .privacy-badge { display: inline-flex; margin-top: 20px; padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink); }
-.how-it-works, .formats-section, .features, .seo-content, .faq { margin: 56px 0 0; }
-.how-it-works h2, .formats-section h2, .seo-content h2, .faq h2 { margin: 0 0 18px; font-size: 26px; font-weight: 800; line-height: 1.15; color: var(--ink); }
+.how-it-works, .formats-section, .features, .seo-content, .key-facts, .faq { margin: 56px 0 0; }
+.how-it-works h2, .formats-section h2, .seo-content h2, .key-facts h2, .faq h2 { margin: 0 0 18px; font-size: 26px; font-weight: 800; line-height: 1.15; color: var(--ink); }
 
 /* steps and features: one ink-outlined block, cells split by ink rules */
 .steps, .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--ink); border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
@@ -149,6 +149,12 @@ h1, h2 { font-stretch: 115%; letter-spacing: -0.015em; }
 .seo-content p, .seo-content li { margin: 0 0 12px; font-size: 15px; line-height: 1.7; color: var(--text2); }
 .seo-content ul, .seo-content ol { margin: 0 0 12px; padding-left: 22px; }
 
+.key-facts dl { margin: 0; background: var(--surface); border: 1.5px solid var(--ink); border-radius: 14px; overflow: hidden; }
+.key-facts dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 12px 18px; border-top: 1px solid var(--border); }
+.key-facts dl > div:first-child { border-top: 0; }
+.key-facts dt { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.6; }
+.key-facts dd { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text2); }
+@media (max-width: 600px) { .key-facts dl > div { grid-template-columns: 1fr; gap: 2px; } }
 .faq-item { padding: 18px 0; border-top: 1.5px solid var(--ink); }
 .faq-item:last-child { border-bottom: 1.5px solid var(--ink); }
 .faq-q { margin-bottom: 6px; font-size: 17px; font-weight: 700; color: var(--ink); }
