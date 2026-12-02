@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Build the format pages (/mp4-to-mp3/, /video-to-mp3/, /mp3-to-wav/, /wav-to-mp3/ and their /zh/ versions).
+"""Build the English, Chinese and Spanish format pages declared in PAGES.
 
     python3 scripts/build_landing.py   # then runs scripts/seo_sync.py (FAQ JSON-LD)
 
-Each page is the converter page (converter/index.html or zh/converter/index.html) with its own head, heading,
-text and FAQ, and the output format chosen in advance (<body data-default-format>). The converter code is not
-copied by hand: after changing the converter, run this script again.
+Each format page is the matching localized converter page with its own head, heading, text and FAQ, and the output
+format chosen in advance (<body data-default-format>). The converter code is not copied by hand: after changing
+the converter, run this script again.
 
 The stem pages (/stem-splitter/, /drum-remover/ and their /zh/ versions) are built the same way from the Vocal
-Remover (vocal-remover/index.html and zh/vocal-remover/index.html, so run build_zh.py first), with "Also split the
-drums and the bass" ticked and the stems opened after the result (<body data-view>).
+Remover (vocal-remover/index.html and zh/vocal-remover/index.html, so run build_i18n.py zh first), with "Also split
+the drums and the bass" ticked and the stems opened after the result (<body data-view>).
 """
 import re
 import subprocess
 import sys
 from html import escape
 from pathlib import Path
+
+import nav
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://audiotools.dev'
@@ -86,6 +88,38 @@ PAGES = {
             ('MP4 转 MP3 会降低音质吗？', 'MP4 里的声音通常是 AAC，转成 MP3 会再编码一次。在 192 kbps 及以上很难听出区别。如果不想再有任何损失，请选择 WAV 或 FLAC 而不是 MP3。'),
             ('可以一次转换多个 MP4 吗？', '可以。拖入多个视频，它们会依次转换，可以单独下载每个 MP3，也可以打包成 ZIP 下载。'),
             ('在 iPhone 上能用吗？', '能。在 Safari 中打开本页，从照片或文件中选择视频，然后下载 MP3。')],
+}, 'es': {
+    'title': 'Convertir MP4 a MP3 — Gratis y sin subir videos | AudioTools.dev',
+    'description': 'Convierte MP4 a MP3 en tu navegador: arrastra el video, conserva MP3 y descarga. El video nunca se sube. Gratis, sin registro y con varios archivos a la vez.',
+    'keywords': 'convertir mp4 a mp3, mp4 a mp3, convertidor mp4 a mp3, extraer audio de mp4, pasar video a mp3, mp4 a mp3 gratis',
+    'og_title': 'Convertir MP4 a MP3 — Gratis y sin subir videos',
+    'app': 'Conversor de MP4 a MP3',
+    'h1': 'Convertir MP4 a MP3',
+    'lead': 'Extrae el sonido de un video MP4 y guárdalo como MP3 en tu navegador. No se sube nada.',
+    'steps_title': 'Cómo convertir MP4 a MP3',
+    'steps': [('Arrastra tu MP4', 'O varios: se convertirán uno tras otro.'),
+              ('Conserva MP3 seleccionado', 'Elige la tasa de bits; 192 kbps ofrece alta calidad.'),
+              ('Descarga el MP3', 'El video nunca sale de tu dispositivo.')],
+    'body': '''<h2>Convertir MP4 a MP3 online gratis</h2>
+            <p>Para convertir MP4 a MP3, arrastra el video al cuadro superior, conserva MP3 seleccionado y haz clic en «Convertir». El conversor lee la pista de audio en tu navegador y la guarda como MP3 con la tasa de bits que elijas (128–320 kbps). El video nunca se sube y el archivo original permanece intacto.</p>
+            <h3>¿Qué ocurre con la imagen?</h3>
+            <p>Solo se conserva el sonido. Se omite la pista de video, por lo que el MP3 ocupa una pequeña parte del MP4: unos 1,4 MB por minuto a 192 kbps, independientemente de la resolución.</p>
+            <h3>Qué tasa de bits elegir</h3>
+            <ul>
+                <li>128 kbps: voz, clases y pódcasts (aproximadamente 1 MB por minuto)</li>
+                <li>192 kbps: música en alta calidad, la opción predeterminada</li>
+                <li>320 kbps: máxima calidad (2,4 MB por minuto)</li>
+            </ul>
+            <h3>Videos largos y varios archivos</h3>
+            <p>El archivo se lee por partes en lugar de cargarse entero, por lo que los videos largos y los archivos de varios cientos de megabytes funcionan en navegadores actuales. Arrastra varios MP4 para obtener cada MP3 por separado o todos en un ZIP.</p>
+            <h3>Videos de iPhone y Android</h3>
+            <p>Los videos de teléfono suelen ser MP4 o MOV con sonido AAC. Chrome, Edge y Safari los leen en ordenadores y teléfonos; Firefox depende de los códecs del sistema.</p>''',
+    'faq_title': 'Preguntas frecuentes',
+    'faq': [('¿Cómo convierto MP4 a MP3?', 'Arrastra el MP4 a esta página, conserva MP3 seleccionado, elige una tasa de bits y haz clic en Convertir. Descarga el MP3 cuando esté listo; el video se convierte en tu navegador.'),
+            ('¿Mi MP4 se sube a algún sitio?', 'No. El audio se lee y codifica en tu navegador, por lo que el video nunca sale de tu dispositivo.'),
+            ('¿Convertir MP4 a MP3 reduce la calidad?', 'El sonido de un MP4 suele ser AAC y se vuelve a codificar al convertirlo en MP3. A 192 kbps o más, la diferencia es difícil de apreciar. Para evitar otra pérdida, elige WAV o FLAC en lugar de MP3.'),
+            ('¿Puedo convertir varios archivos MP4 a la vez?', 'Sí. Arrastra varios videos: se convertirán uno tras otro y podrás descargar cada MP3 o todos en un ZIP.'),
+            ('¿Funciona en un iPhone?', 'Sí. Abre esta página en Safari, elige el video de tus fotos o archivos y descarga el MP3.')],
 }},
 
 'video-to-mp3': {'format': 'mp3', 'en': {
@@ -279,21 +313,22 @@ PAGES = {
 }},
 }
 
-OTHER = {'en': ('Other conversions', 'All formats'), 'zh': ('其他转换', '全部格式')}
-LABEL = {'mp4-to-mp3': ('MP4 to MP3', 'MP4 转 MP3'), 'video-to-mp3': ('Video to MP3', '视频转 MP3'),
-         'mp3-to-wav': ('MP3 to WAV', 'MP3 转 WAV'), 'wav-to-mp3': ('WAV to MP3', 'WAV 转 MP3')}
+OTHER = {'en': ('Other conversions', 'All formats'), 'zh': ('其他转换', '全部格式'), 'es': ('Otras conversiones', 'Todos los formatos')}
+LABEL = {'mp4-to-mp3': ('MP4 to MP3', 'MP4 转 MP3', 'MP4 a MP3'), 'video-to-mp3': ('Video to MP3', '视频转 MP3', 'Video a MP3'),
+         'mp3-to-wav': ('MP3 to WAV', 'MP3 转 WAV', 'MP3 a WAV'), 'wav-to-mp3': ('WAV to MP3', 'WAV 转 MP3', 'WAV a MP3')}
+LANGUAGE_ORDER = ('en', 'zh', 'es', 'pt', 'fr', 'fa', 'ar')
 
 
 def path(slug, lang):
-    return f'/zh/{slug}/' if lang == 'zh' else f'/{slug}/'
+    return f'/{lang}/{slug}/' if lang != 'en' else f'/{slug}/'
 
 
 def conversions_list(lang, current=None):
-    """The format pages as links; used on each format page and on the converter pages."""
-    i = 0 if lang == 'en' else 1
-    items = [f'<li><a href="{path(s, lang)}">{LABEL[s][i]}</a></li>' for s in PAGES if s != current]
+    """Only format pages that exist in this language; used on format and converter pages."""
+    i = LANGUAGE_ORDER.index(lang)
+    items = [f'<li><a href="{path(s, lang)}">{LABEL[s][i]}</a></li>' for s in PAGES if s != current and lang in PAGES[s]]
     if current:
-        items.append(f'<li><a href="{"/zh/converter/" if lang == "zh" else "/converter/"}">{OTHER[lang][1]}</a></li>')
+        items.append(f'<li><a href="{path("converter", lang)}">{OTHER[lang][1]}</a></li>')
     return '<ul class="conversions">' + ''.join(items) + '</ul>'
 
 
@@ -305,9 +340,9 @@ def with_key_facts(below, base):
 
 def build(slug, lang):
     page, c = PAGES[slug], PAGES[slug][lang]
-    base = ROOT / ('zh/converter' if lang == 'zh' else 'converter') / 'index.html'
+    base = ROOT / path('converter', lang).strip('/') / 'index.html'
     s = base.read_text(encoding='utf-8')
-    url, en_url, zh_url = SITE + path(slug, lang), SITE + path(slug, 'en'), SITE + path(slug, 'zh')
+    url, en_url = SITE + path(slug, lang), SITE + path(slug, 'en')
     img = f'{SITE}/og/{"zh-" if lang == "zh" else ""}{slug}.png'
     e = lambda v: escape(v, quote=True)
 
@@ -320,20 +355,20 @@ def build(slug, lang):
     sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(c["description"])}">')
     sub(r'<meta name="keywords" content="[^"]*">', f'<meta name="keywords" content="{e(c["keywords"])}">')
     s = re.sub(r'    <link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', '', s)   # wherever the base page has them
+    alternates = ''.join(f'    <link rel="alternate" hreflang="{code}" href="{SITE + path(slug, code)}">\n'
+                         for code in LANGUAGE_ORDER if code in page)
     sub(r'<link rel="canonical" href="[^"]*">\n',
-        f'<link rel="canonical" href="{url}">\n    <link rel="alternate" hreflang="en" href="{en_url}">\n'
-        f'    <link rel="alternate" hreflang="zh" href="{zh_url}">\n    <link rel="alternate" hreflang="x-default" href="{en_url}">\n')
+        f'<link rel="canonical" href="{url}">\n{alternates}    <link rel="alternate" hreflang="x-default" href="{en_url}">\n')
     for prop, val in [('og:url', url), ('og:title', c['og_title']), ('og:description', c['description']), ('og:image', img), ('og:image:alt', c['og_title'])]:
         sub(rf'<meta property="{prop}" content="[^"]*">', f'<meta property="{prop}" content="{e(val)}">')
     for name, val in [('twitter:title', c['og_title']), ('twitter:description', c['description']), ('twitter:image', img)]:
         sub(rf'<meta name="{name}" content="[^"]*">', f'<meta name="{name}" content="{e(val)}">')
     s = re.sub(r'("@type": "WebApplication",\s*"name": ")[^"]*(",\s*"description": ")[^"]*(",)',
                lambda m: m.group(1) + c['app'] + m.group(2) + c['description'].replace('"', '\\"') + m.group(3), s, count=1)
-    sub(r'"url": "https://audiotools\.dev/(?:zh/)?converter/"', f'"url": "{url}"')
+    sub(r'"url": "https://audiotools\.dev/(?:[a-z]{2}/)?converter/"', f'"url": "{url}"')
     sub(r'<body>', f'<body data-default-format="{page["format"]}">')
-    # navigation: no current item; language switch to the other version of this page
-    s = re.sub(r'(<a href="(?:/zh)?/converter/") aria-current="page"', r'\1', s)
-    sub(r'<a href="[^"]*" class="at-lang"', f'<a href="{path(slug, "zh" if lang == "en" else "en")}" class="at-lang"')
+    # navigation: this is a format page, not the converter itself
+    s = re.sub(r'(<a href="(?:/[a-z]{2})?/converter/") aria-current="page"', r'\1', s)
     # heading and lead
     s = re.sub(r'(<section class="hero">.*?)<h1>[^<]*</h1>(\s*)<p>[^<]*</p>',
                lambda m: m.group(1) + f'<h1>{c["h1"]}</h1>' + m.group(2) + f'<p>{c["lead"]}</p>', s, count=1, flags=re.S)
@@ -366,6 +401,7 @@ def build(slug, lang):
         </section>'''
     i, j = s.index('        <!-- HOW IT WORKS -->'), s.index('</section>', s.index('<section class="faq">')) + len('</section>')
     s = s[:i] + with_key_facts(below, s) + s[j:]
+    s = nav.apply(s, lang, slug)
     out = ROOT / path(slug, lang).strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(s, encoding='utf-8')
@@ -542,9 +578,8 @@ def build_stem(slug, lang):
     sub(r'"name":"[^"]*","url":"https://audiotools\.dev/(?:zh/)?vocal-remover/","description":"[^"]*"',
         f'"name":"{c["app"]} — AudioTools.dev","url":"{url}","description":"{c["description"]}"')
     sub(r'<body>', f'<body data-view="{page["view"]}">')
-    # no current item in the navigation; the language switch goes to the other version of this page
+    # no current item in the navigation; the language menu links the existing versions of this page
     s = re.sub(r'(<a href="(?:/zh)?/vocal-remover/") aria-current="page"', r'\1', s)
-    sub(r'<a href="[^"]*" class="at-lang"', f'<a href="{path(slug, "zh" if lang == "en" else "en")}" class="at-lang"')
     s = re.sub(r'(<section class="hero">.*?)<h1>[^<]*</h1>(\s*)<p>[^<]*</p>',
                lambda m: m.group(1) + f'<h1>{c["h1"]}</h1>' + m.group(2) + f'<p>{c["lead"]}</p>', s, count=1, flags=re.S)
     title, links = STEM_RELATED[lang]
@@ -561,6 +596,7 @@ def build_stem(slug, lang):
         </section>"""
     i, j = s.index('        <div class="features">'), s.index('</section>', s.index('<section class="faq">')) + len('</section>')
     s = s[:i] + with_key_facts(below, s) + s[j:]
+    s = nav.apply(s, lang, slug)
     out = ROOT / path(slug, lang).strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(s, encoding='utf-8')
@@ -568,8 +604,9 @@ def build_stem(slug, lang):
 
 
 def link_from_converters():
-    """'Popular conversions' on both converter pages, kept in step with PAGES (idempotent)."""
-    for lang, rel, title in [('en', 'converter', 'Popular conversions'), ('zh', 'zh/converter', '常用转换')]:
+    """The localized conversion links on each converter page, kept in step with PAGES."""
+    for lang, rel, title in [('en', 'converter', 'Popular conversions'), ('zh', 'zh/converter', '常用转换'),
+                             ('es', 'es/converter', 'Conversiones populares')]:
         f = ROOT / rel / 'index.html'
         s = f.read_text(encoding='utf-8')
         block = (f'        <!-- CONVERSIONS (scripts/build_landing.py) -->\n        <section class="seo-content">\n            <h2>{title}</h2>\n'
@@ -582,8 +619,9 @@ def link_from_converters():
 def main():
     link_from_converters()
     for slug in PAGES:
-        for lang in ('en', 'zh'):
-            build(slug, lang)
+        for lang in LANGUAGE_ORDER:
+            if lang in PAGES[slug]:
+                build(slug, lang)
     for slug in STEM_PAGES:
         for lang in ('en', 'zh'):
             build_stem(slug, lang)

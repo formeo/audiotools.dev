@@ -1,7 +1,8 @@
 // Several files at once: a list with per-file status and download, plus "download all" as a ZIP.
 // Used by the Converter and the Compressor. Everything stays in the browser.
 const ZH = document.documentElement.lang.startsWith('zh');
-const T = (en, zh) => (ZH ? zh : en);
+const ES = document.documentElement.lang.startsWith('es');
+const T = (en, zh, es) => (ZH ? zh : ES ? es : en);
 
 export const fmtSize = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
 export const fmtTime = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
@@ -50,14 +51,14 @@ export class BatchList {
         a.href = URL.createObjectURL(blob);
         a.download = name;
         a.textContent = fmtSize(blob.size);
-        a.title = T('Download ', '下载 ') + name;
+        a.title = T('Download ', '下载 ', 'Descargar ') + name;
         row.querySelector('.batch-status').replaceChildren(a);
     }
     fail(i, message) {
         const row = this.rows[i];
         row.classList.remove('active');
         row.classList.add('failed');
-        row.querySelector('.batch-status').textContent = T('Failed', '失败');
+        row.querySelector('.batch-status').textContent = T('Failed', '失败', 'Error');
         row.querySelector('.batch-status').title = message;
     }
     get results() { return this.items.filter((it) => it.blob); }

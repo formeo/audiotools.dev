@@ -18,7 +18,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
-FAQ_HEADINGS = ('frequently asked questions', '常见问题')
+FAQ_HEADINGS = ('frequently asked questions', '常见问题', 'preguntas frecuentes')
 
 
 def text(el):
@@ -172,6 +172,50 @@ def sync_sitemap():
         sitemap.write_text(new, encoding='utf-8')
 
 
+def page_url(path):
+    rel = path.relative_to(ROOT)
+    return 'https://audiotools.dev/' if rel.parts == ('index.html',) else f'https://audiotools.dev/{rel.parent.as_posix()}/'
+
+
+def check_alternates(pages):
+    """Canonicals are self-referencing and every hreflang cluster is complete and reciprocal."""
+    by_url = {page_url(path): path for path in pages}
+    cached = {path: BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser') for path in pages}
+
+    def alternates(path):
+        return [(link.get('hreflang'), link.get('href')) for link in cached[path].find_all('link', rel='alternate', hreflang=True)]
+
+    errors = []
+    for path in pages:
+        rel = path.relative_to(ROOT)
+        soup = cached[path]
+        canonical = soup.find_all('link', rel='canonical', href=True)
+        if len(canonical) != 1 or canonical[0]['href'] != page_url(path):
+            errors.append(f'{rel}: canonical must be {page_url(path)}')
+        alts = alternates(path)
+        if not alts:
+            continue
+        codes = [code for code, _ in alts]
+        if len(codes) != len(set(codes)):
+            errors.append(f'{rel}: duplicate hreflang')
+        if codes.count('x-default') != 1:
+            errors.append(f'{rel}: expected exactly one x-default')
+        en_parts = rel.parts[1:] if rel.parts[0] in ('zh', 'es', 'pt', 'fr', 'fa', 'ar') else rel.parts
+        en_path = ROOT.joinpath(*en_parts)
+        en_url = page_url(en_path)
+        if ('x-default', en_url) not in alts or ('en', en_url) not in alts:
+            errors.append(f'{rel}: English and x-default must be {en_url}')
+        for code, href in alts:
+            if code == 'x-default':
+                continue
+            target = by_url.get(href)
+            if not target:
+                errors.append(f'{rel}: hreflang {code} points to missing {href}')
+            elif sorted(alternates(target)) != sorted(alts):
+                errors.append(f'{rel}: hreflang cluster is not reciprocal with {target.relative_to(ROOT)}')
+    return errors
+
+
 def main():
     check = '--check' in sys.argv
     pages = sorted(p for p in ROOT.rglob('index.html') if '.git' not in p.parts)
@@ -180,14 +224,17 @@ def main():
     import build_llms_full   # here, not at the top: it imports this module
     llms_stale = build_llms_full.sync(check)
     if check:
+        link_errors = check_alternates(pages)
         if drift:
             print('FAQPage JSON-LD differs from the visible FAQ in:', *drift, sep='\n  ')
         if llms_stale:
             print('llms-full.txt is out of date with the pages.')
-        if drift or llms_stale:
+        if link_errors:
+            print('Canonical/hreflang errors:', *link_errors, sep='\n  ')
+        if drift or llms_stale or link_errors:
             print('Run: python3 scripts/seo_sync.py')
             sys.exit(1)
-        print('FAQ markup matches the visible FAQ on every page; llms-full.txt is up to date.')
+        print('FAQ markup, llms-full.txt, canonicals and reciprocal hreflang links are up to date.')
         return
     dirty = {l[3:] for l in git('status', '--porcelain').splitlines()}
     schema = [m for p in pages for m in sync_schema(p, check, dirty)]

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://audiotools.dev/</loc>
-        <lastmod>2026-11-02</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -92,7 +92,7 @@
     </url>
     <url>
         <loc>https://audiotools.dev/zh/</loc>
-        <lastmod>2026-11-02</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -201,6 +201,37 @@
     </url>
     <url>
         <loc>https://audiotools.dev/zh/wav-to-mp3/</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <url>
+        <loc>https://audiotools.dev/es/</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://audiotools.dev/es/vocal-remover/</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://audiotools.dev/es/converter/</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://audiotools.dev/es/mp4-to-mp3/</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://audiotools.dev/es/text-to-speech/</loc>
         <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>

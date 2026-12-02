@@ -1,106 +1,21 @@
-#!/usr/bin/env python3
-"""Build the Chinese tool pages from the English ones.
-
-    python3 scripts/build_zh.py   # then runs scripts/seo_sync.py (FAQ JSON-LD from the translated FAQ)
-
-/zh/<tool>/ is /<tool>/ with the same code and translated text. Every English string in a table below must
-still be on the English page: if the English copy changes, the script stops and names the string to update,
-so a Chinese page never silently falls behind. After building, the script lists any English text left on a
-Chinese page. It also keeps the language links in step: hreflang and the 中文/EN switch on both versions,
-and the Chinese navigation and footer on every Chinese page.
-
-The Chinese converter (/zh/converter/) and home page (/zh/) are maintained by hand; only their navigation,
-footer and tool links are updated here.
-"""
-import re
-import subprocess
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nav  # noqa: E402
-import key_facts  # noqa: E402
-
-ROOT = Path(__file__).resolve().parent.parent
-SITE = 'https://audiotools.dev'
-ZH_PAGES = ['converter', 'volume-booster', 'text-to-speech', 'audio-joiner', 'audio-compressor',
-            'audio-trimmer', 'audio-speed-changer', 'voice-to-text', 'vocal-remover', 'slowed-reverb']   # tools with a Chinese page
-BUILT = ZH_PAGES[1:]                                                                               # built by this script
-
-ZH_HREF = lambda tool: f'/zh/{tool}/' if tool in ZH_PAGES else f'/{tool}/'
-
-
-def zh_nav(current, en_href):
-    return nav.bar('zh', current, f'<a href="{en_href}" class="at-lang" hreflang="en" lang="en">EN</a>')
-
-
-def zh_footer(current):
-    items = [('converter', '转换器'), ('voice-to-text', '语音转文字'), ('text-to-speech', '文字转语音'), ('audio-trimmer', '剪辑'),
-             ('audio-speed-changer', '变速'), ('volume-booster', '音量增强'), ('audio-joiner', '合并'), ('audio-compressor', '压缩'),
-             ('vocal-remover', '人声消除'), ('slowed-reverb', '慢速混响')]
-    tools = ''.join(f'<a href="{ZH_HREF(t)}"{" aria-current=\"page\"" if t == current else ""}>{name}</a>' for t, name in items)
-    return f'''<footer class="at-footer">
-        <div class="at-footer-inner">
-            <nav class="at-footer-tools" aria-label="全部工具">{tools}</nav>
-            <p><a href="/zh/">AudioTools.dev</a> — 在浏览器中运行的免费开源音频工具。由 <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> 开发。</p>
-            <p class="at-footer-meta"><a href="/about/">关于</a><a href="/changelog/">更新日志</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="/zh/donate/">支持本项目</a></p>
-        </div>
-    </footer>'''
-
-
-def alternates(tool):
-    return (f'    <link rel="alternate" hreflang="en" href="{SITE}/{tool}/">\n'
-            f'    <link rel="alternate" hreflang="zh" href="{SITE}/zh/{tool}/">\n'
-            f'    <link rel="alternate" hreflang="x-default" href="{SITE}/{tool}/">\n')
-
-
-ALT_RE = re.compile(r'    <link rel="alternate" hreflang="[^"]+" href="[^"]+">\n')
-NAV_RE = re.compile(r'<div class="at-nav-links">.*?</div>', re.S)
-FOOTER_RE = re.compile(r'<footer class="at-footer">.*?</footer>', re.S)
-TOOL_HREF_RE = re.compile(r'href="/(' + '|'.join(ZH_PAGES) + r')/"')
-
-
-def english_page(tool):
-    """Add hreflang and the 中文 switch to the English page (idempotent); return its HTML."""
-    path = ROOT / tool / 'index.html'
-    s = path.read_text(encoding='utf-8')
-    s = ALT_RE.sub('', s)
-    s = re.sub(r'(<link rel="canonical" href="[^"]+">\n)', lambda m: m.group(1) + alternates(tool), s, count=1)
-    s = re.sub(r'\s*<a href="/zh/[^"]*" class="at-lang"[^>]*>中文</a>', '', s)
-    s = NAV_RE.sub(lambda m: m.group(0)[:-len('</div>')].rstrip() + f'\n                <a href="/zh/{tool}/" class="at-lang" hreflang="zh" lang="zh">中文</a>\n            </div>', s, count=1)
-    path.write_text(s, encoding='utf-8')
-    return s
-
-
-def build(tool, table):
-    s = english_page(tool)
-    missing = [en for en, _ in table if en not in s]
-    if missing:
-        sys.exit(f'{tool}: the English page no longer contains:\n  ' + '\n  '.join(missing))
-    table = table + [(en, zh) for en, zh in COMMON if en in s]   # shared strings, where the page has them
-    for en, zh in sorted(table, key=lambda p: -len(p[0])):   # longer strings first, so parts don't break them
-        s = s.replace(en, zh)
-    s = s.replace('<html lang="en">', '<html lang="zh-CN">', 1)
-    s = s.replace('aria-label="Main"', 'aria-label="主导航"', 1)
-    s = s.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="zh_CN">')
-    s = s.replace(f'{SITE}/og/{tool}.png', f'{SITE}/og/zh-{tool}.png')
-    s = ALT_RE.sub('', s)
-    s = s.replace(f'{SITE}/{tool}/', f'{SITE}/zh/{tool}/')               # canonical, og:url, JSON-LD url
-    s = re.sub(r'(<link rel="canonical" href="[^"]+">\n)', lambda m: m.group(1) + alternates(tool), s, count=1)
-    s = re.sub(r'("@type":\s*"WebApplication",)(\s*)', lambda m: m.group(1) + m.group(2) + '"inLanguage": "zh-CN",' + (m.group(2) or ''), s, count=1)
-    s = TOOL_HREF_RE.sub(lambda m: f'href="/zh/{m.group(1)}/"', s)       # links to tools that have a Chinese page
-    s = s.replace('href="/"', 'href="/zh/"')
-    s = NAV_RE.sub(lambda m: zh_nav(tool, f'/{tool}/'), s, count=1)
-    s = nav.apply(s, 'zh', tool)   # the Tools menu in Chinese
-    s = FOOTER_RE.sub(lambda m: zh_footer(tool), s, count=1)
-    # Yandex Metrika (Voice to Text) is there for the Russian audience of the English page only
-    s = re.sub(r'\n    <!-- Yandex Metrika counter -->.*?</noscript>\n', '\n', s, flags=re.S)
-    out = ROOT / 'zh' / tool / 'index.html'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(s, encoding='utf-8')
-    leftovers(out, s)
-
+# Chinese translations and page configuration for scripts/build_i18n.py.
+CODE = 'zh'
+HTML_LANG = 'zh-CN'
+OG_LOCALE = 'zh_CN'
+OG_PREFIX = 'zh-'
+PAGES = ['converter', 'volume-booster', 'text-to-speech', 'audio-joiner', 'audio-compressor',
+         'audio-trimmer', 'audio-speed-changer', 'voice-to-text', 'vocal-remover', 'slowed-reverb']
+BUILT = PAGES[1:]
+HAND_MADE = [('converter', '/converter/'), ('home', '/')]
+MAIN_ARIA = '主导航'
+FOOTER_ARIA = '全部工具'
+FOOTER_SUFFIX = '开发。'
+FOOTER_ITEMS = [('converter', '转换器'), ('voice-to-text', '语音转文字'), ('text-to-speech', '文字转语音'), ('audio-trimmer', '剪辑'),
+                ('audio-speed-changer', '变速'), ('volume-booster', '音量增强'), ('audio-joiner', '合并'), ('audio-compressor', '压缩'),
+                ('vocal-remover', '人声消除'), ('slowed-reverb', '慢速混响')]
+FOOTER_TEXT = '在浏览器中运行的免费开源音频工具。由'
+FOOTER_META = [('/about/', '关于'), ('/changelog/', '更新日志'), ('/privacy/', '隐私政策'), ('/terms/', '使用条款')]
+SUPPORT_TEXT = '支持本项目'
 
 ALLOWED = {'AudioTools.dev', 'AudioTools', 'GitHub', 'DevToolKit.site', 'Boosty', 'Roman Gordienko', 'MP3', 'WAV', 'FLAC', 'OGG',
            'M4A', 'AAC', 'WebM', 'ZIP', 'Web Audio API', 'Web Speech Synthesis API', 'Speech Synthesis API', 'dBFS', 'kbps', 'TTS', 'EN', 'Google', 'Chrome', 'Safari', 'Edge', 'Windows', 'macOS', 'Android', 'LAME', 'WebAssembly', 'PCM', 'Firefox', 'Opus', 'opus', 'Telegram', 'WhatsApp', 'iPhone',
@@ -108,36 +23,6 @@ ALLOWED = {'AudioTools.dev', 'AudioTools', 'GitHub', 'DevToolKit.site', 'Boosty'
            'Speech recognition error:', 'Failed to start recognition:', 'Small', 'Turbo', 'WebGPU', 'Nightcore', 'TikTok', 'slowed + reverb', 'Demucs', 'MUSDB18', 'ONNX Runtime', 'SCNet', 'SCNet-large', 'Mel-RoFormer'}
 
 
-def leftovers(path, s):
-    """English words left in visible text, attributes and UI strings of a Chinese page."""
-    body = re.sub(r'<svg.*?</svg>', '', s[s.index('<body'):], flags=re.S)
-    body = re.sub(r'<select class="lang-select" id="langSelect".*?</select>', '', body, flags=re.S)   # language names are in their own language
-    code = ''.join(re.findall(r'<script>(.*?)</script>', body, re.S))
-    text = re.sub(r'<[^>]+>', '\n', re.sub(r'<script.*?</script>', '', body, flags=re.S))
-    text += '\n'.join(re.findall(r'(?:title|placeholder|aria-label|alt)="([^"]*)"', body))
-    text += '\n'.join(re.findall(r'content:\s*"([^"]*)"', s))   # CSS-generated text, such as an empty-state hint
-    strings = [t for t in re.findall(r"'([^'\n]*)'", code) if re.search(r'[A-Za-z]{3}', t) and ' ' in t.strip() and not re.search(r'[<>={}()#]', t)]
-    words = set()
-    for chunk in list(text.split('\n')) + strings:
-        for w in re.findall(r'[A-Za-z][A-Za-z\-’\']{3,}', chunk):
-            if not any(w in a for a in ALLOWED):
-                words.add(w)
-    print(f'{path.relative_to(ROOT)}: built' + (f'; English left: {" ".join(sorted(words))}' if words else ''))
-
-
-def update_hand_made(path, current, en_href):
-    """Chinese navigation, footer and tool links on the hand-maintained Chinese pages."""
-    s = path.read_text(encoding='utf-8')
-    body_start = s.index('<body')
-    head, body = s[:body_start], s[body_start:]
-    body = TOOL_HREF_RE.sub(lambda m: f'href="/zh/{m.group(1)}/"', body)
-    body = NAV_RE.sub(lambda m: zh_nav(current, en_href), body, count=1)
-    body = nav.apply(body, 'zh', current)
-    body = FOOTER_RE.sub(lambda m: zh_footer(current), body, count=1)
-    path.write_text(head + body, encoding='utf-8')
-
-
-# ------------------------------------------------------------------ translations
 COMMON = [
     ('<p class="no-touch"><strong>Drop an audio file here</strong></p>', '<p class="no-touch"><strong>将音频文件拖放到此处</strong></p>'),
     ('<button type="button" class="dz-choose">Choose file</button>', '<button type="button" class="dz-choose">选择文件</button>'),
@@ -1003,21 +888,5 @@ TABLES = {
      '<div class="faq-item"><div class="faq-q">也能分离鼓和贝斯吗？</div><div class="faq-a">可以，在电脑上：开始前勾选“同时分离鼓和贝斯”。您还会得到其余乐器的单独音轨，以及去掉鼓或去掉贝斯的版本，方便跟着演奏。用时相同，但占用更多内存，所以手机上只分离人声和伴奏。</div></div>'),
     ('<div class="faq-item"><div class="faq-q">Can I change the key of the instrumental?</div><div class="faq-a">Yes. In the practice mix under the results, move the key up or down by up to four semitones, keep a little of the original voice as a guide if you like, and download the mix. The tempo stays the same.</div></div>',
      '<div class="faq-item"><div class="faq-q">可以给伴奏升降调吗？</div><div class="faq-a">可以。在结果下方的“练习混音”中，最多可升高或降低四个半音，还可以保留一点原唱作参考，然后下载混音。速度保持不变。</div></div>'),
-
 ],
 }
-
-
-def main():
-    for tool in BUILT:
-        build(tool, TABLES[tool] + key_facts.translations(tool))   # the Key facts block comes from key_facts.py
-    english_page('converter')
-    update_hand_made(ROOT / 'zh' / 'converter' / 'index.html', 'converter', '/converter/')
-    update_hand_made(ROOT / 'zh' / 'index.html', 'home', '/')
-    nav.main()   # the bar and the Tools menu, in Chinese, on every page
-    # FAQ JSON-LD is copied in English; rebuild it from the translated, visible FAQ
-    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'seo_sync.py')], check=True)
-
-
-if __name__ == '__main__':
-    main()

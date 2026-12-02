@@ -3,16 +3,17 @@
 limits. Assistants and search engines quote these lines, so each fact comes from the tool's code or its FAQ.
 
 Edit the facts here, then run:
-    python3 scripts/key_facts.py      # writes the block into the English tool pages and zh/converter/
-    python3 scripts/build_zh.py       # the other Chinese pages (it takes the translations from FACTS)
-    python3 scripts/build_landing.py  # format and stem pages copy the block from their base page
+    python3 scripts/key_facts.py       # writes the block into the English tool pages and zh/converter/
+    python3 scripts/build_i18n.py zh   # the other Chinese pages (it takes the translations from FACTS)
+    python3 scripts/build_i18n.py es   # Spanish pages with translated facts
+    python3 scripts/build_landing.py   # format and stem pages copy the block from their base page
 llms-full.txt (scripts/build_llms_full.py) reads the English blocks from the pages.
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TITLE = {'en': 'Key facts', 'zh': '要点'}
+TITLE = {'en': 'Key facts', 'zh': '要点', 'es': 'Datos clave'}
 
 FACTS = {
 'converter': {
@@ -28,6 +29,12 @@ FACTS = {
            ('在哪里运行', '在您的浏览器中，使用其内置编解码器和 WebAssembly。文件绝不上传。'),
            ('离线', '页面和编码器加载完成后即可离线使用。'),
            ('限制', '暂不支持 AC-3（DVD）音轨。较旧的浏览器只能处理约 100–200 MB 的文件。')],
+    'es': [('Qué hace', 'Convierte audio, o la pista de sonido de un video, a otro formato. Varios archivos a la vez, guardados por separado o en un ZIP.'),
+           ('Entrada', 'Audio MP3, M4A, AAC, WAV, FLAC, OGG y WebM; video MP4, MOV, MKV, WebM y MPEG.'),
+           ('Salida', 'MP3 o M4A a 128–320 kbps; WAV o FLAC sin pérdida.'),
+           ('Dónde se ejecuta', 'En tu navegador, con sus códecs integrados y WebAssembly. Los archivos nunca se suben.'),
+           ('Sin conexión', 'Funciona sin conexión una vez cargados la página y sus codificadores.'),
+           ('Límites', 'No admite sonido AC-3 (DVD). Los navegadores antiguos admiten archivos de hasta unos 100–200 MB.')],
 },
 'voice-to-text': {
     'en': [('What it does', 'Turns audio files, recordings and voice messages into text; live dictation writes down speech as you talk.'),
@@ -54,6 +61,11 @@ FACTS = {
            ('在哪里运行', 'Web Speech Synthesis API。系统声音在您的设备上运行；标有“在线”的声音（例如 Chrome 的“Google”声音）由浏览器厂商处理。'),
            ('输出', '通过扬声器播放。暂不支持把语音保存为音频文件。'),
            ('价格', '免费，无需注册，没有长度限制。')],
+    'es': [('Qué hace', 'Lee texto en voz alta, con velocidad y tono ajustables.'),
+           ('Voces', 'Las voces de tu navegador y sistema operativo; Chrome suele ofrecer más de 50 en varios idiomas. No se descarga nada.'),
+           ('Dónde se ejecuta', 'Web Speech Synthesis API. Las voces del sistema se ejecutan en tu dispositivo; las marcadas como «online», como las voces de Google en Chrome, las procesa el proveedor del navegador.'),
+           ('Salida', 'Se reproduce por los altavoces. No está disponible guardar la voz como archivo de audio.'),
+           ('Precio', 'Gratis, sin registro ni límite de longitud.')],
 },
 'audio-trimmer': {
     'en': [('What it does', 'Cuts a part out of an audio file: drag the handles on the waveform or type exact times, listen, then save.'),
@@ -122,6 +134,12 @@ FACTS = {
            ('在哪里运行', '在您的浏览器中，使用 ONNX Runtime Web（WebAssembly）。歌曲绝不上传。'),
            ('模型', 'SCNet，开源，权重采用 MIT 许可，只下载一次：快速 13 MB；更干净（SCNet-large）45 MB，适用于 8 GB 及以上内存的电脑。'),
            ('限制', '在电脑上用时是歌曲时长的几倍，在手机上更长。在手机上，超过约 8 分钟的歌曲可能内存不足。')],
+    'es': [('Qué hace', 'Separa una canción en la instrumental y la voz; en un ordenador, también la batería, el bajo y el resto.'),
+           ('Entrada', 'MP3, M4A, WAV, FLAC, OGG o la pista de sonido de un video.'),
+           ('Salida', 'MP3 (192 kbps) o WAV, y una mezcla de práctica con el nivel de voz y la tonalidad (±4 semitonos) que elijas.'),
+           ('Dónde se ejecuta', 'En tu navegador, con ONNX Runtime Web (WebAssembly). La canción nunca se sube.'),
+           ('Modelo', 'SCNet, de código abierto y con pesos MIT, se descarga una vez: Rápido, 13 MB; Más limpio (SCNet-large), 45 MB, para ordenadores con 8 GB de memoria o más.'),
+           ('Límites', 'En un ordenador tarda varias veces la duración de la canción, y más en un teléfono. En un teléfono, las canciones de más de unos 8 minutos pueden agotar la memoria.')],
 },
 'slowed-reverb': {
     'en': [('What it does', 'Makes slowed + reverb, sped-up and nightcore versions of a song; speed, reverb and room size change while it plays.'),
@@ -164,9 +182,9 @@ def write(path, block):
     path.write_text(s, encoding='utf-8')
 
 
-def translations(tool):
-    """For build_zh.py: the English block and its Chinese version."""
-    return [(render(tool, 'en'), render(tool, 'zh'))]
+def translations(tool, lang='zh'):
+    """For build_i18n.py: the English block and its localized version."""
+    return [(render(tool, 'en'), render(tool, lang))]
 
 
 def main():

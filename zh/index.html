@@ -9,6 +9,9 @@
     <meta name="description" content="免费在线音频工具：格式转换、音频剪辑、语音转文字、文字转语音、音频合并、音量增强。完全在浏览器中处理，无需上传，开源免费。">
     <meta name="keywords" content="音频转换器, 在线音频工具, 语音转文字, 文字转语音, MP3转换, 音频剪辑, 音量增强, 音频合并, 免费音频工具">
     <link rel="canonical" href="https://audiotools.dev/zh/">
+    <link rel="alternate" hreflang="en" href="https://audiotools.dev/">
+    <link rel="alternate" hreflang="es" href="https://audiotools.dev/es/">
+    <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AudioTools.dev">
     <meta property="og:locale" content="zh_CN">
@@ -23,9 +26,6 @@
     <meta name="twitter:title" content="免费在线音频工具 — 转换、剪辑、语音转文字 | AudioTools">
     <meta name="twitter:description" content="8个免费音频工具，完全在浏览器中处理。无需上传，100%开源。">
     <meta name="twitter:image" content="https://audiotools.dev/og/zh.png">
-    <link rel="alternate" hreflang="en" href="https://audiotools.dev/">
-    <link rel="alternate" hreflang="zh" href="https://audiotools.dev/zh/">
-    <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -324,7 +324,14 @@
                 <a href="/zh/vocal-remover/">人声消除</a>
                 <a href="/zh/voice-to-text/">语音转文字</a>
                 <a href="/zh/text-to-speech/">文字转语音</a>
-                <a href="/" class="at-lang" hreflang="en" lang="en">EN</a>
+                <details class="at-lang" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+                    <summary aria-label="语言">中文</summary>
+                    <ul class="at-lang-list" aria-label="语言">
+                        <li><a href="/" hreflang="en" lang="en">English</a></li>
+                        <li><a href="/zh/" hreflang="zh" lang="zh" aria-current="page">中文</a></li>
+                        <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+                    </ul>
+                </details>
             </div>
             <details class="at-menu" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
                 <summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>工具</span></summary>
@@ -340,6 +347,7 @@
                     <li><a href="/zh/audio-joiner/">音频合并</a></li>
                     <li><a href="/zh/audio-compressor/">音频压缩</a></li>
                     <li class="at-menu-all"><a href="/zh/" aria-current="page">全部工具</a></li>
+                    <li class="at-menu-lang"><span>语言</span><div><a href="/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh" lang="zh" aria-current="page">中文</a><a href="/es/" hreflang="es" lang="es">Español</a></div></li>
                 </ul>
             </details>
         </div>

@@ -18,6 +18,9 @@
     <meta name="description" content="Free audio tools that run in your browser: convert, trim, join, boost, change speed, compress, remove vocals, text to speech and voice to text. No upload.">
     <meta name="keywords" content="audio tools online, audio converter, voice to text, text to speech, audio trimmer, mp3 converter, audio editor online, free audio tools, browser audio processing">
     <link rel="canonical" href="https://audiotools.dev/">
+    <link rel="alternate" hreflang="en" href="https://audiotools.dev/">
+    <link rel="alternate" hreflang="es" href="https://audiotools.dev/es/">
+    <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AudioTools.dev">
     <meta property="og:locale" content="en_US">
@@ -234,9 +237,6 @@
         .faq-q { font-weight: 700; font-size: 17px; margin-bottom: 6px; }
         .faq-a { font-size: 15px; color: var(--text2); line-height: 1.6; }
     </style>
-    <link rel="alternate" hreflang="en" href="https://audiotools.dev/">
-    <link rel="alternate" hreflang="zh" href="https://audiotools.dev/zh/">
-    <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/">
     <link rel="help" href="/llms.txt" type="text/plain" title="LLM info">
 </head>
 <body>
@@ -248,7 +248,14 @@
                 <a href="/vocal-remover/">Vocal Remover</a>
                 <a href="/voice-to-text/">Voice to Text</a>
                 <a href="/text-to-speech/">Text to Speech</a>
-                <a href="/zh/" class="at-lang" hreflang="zh" lang="zh">中文</a>
+                <details class="at-lang" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+                    <summary aria-label="Language">EN</summary>
+                    <ul class="at-lang-list" aria-label="Language">
+                        <li><a href="/" hreflang="en" lang="en" aria-current="page">English</a></li>
+                        <li><a href="/zh/" hreflang="zh" lang="zh">中文</a></li>
+                        <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+                    </ul>
+                </details>
             </div>
             <details class="at-menu" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
                 <summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tools</span></summary>
@@ -264,6 +271,7 @@
                     <li><a href="/audio-joiner/">Audio Joiner</a></li>
                     <li><a href="/audio-compressor/">Audio Compressor</a></li>
                     <li class="at-menu-all"><a href="/" aria-current="page">All tools</a></li>
+                    <li class="at-menu-lang"><span>Language</span><div><a href="/" hreflang="en" lang="en" aria-current="page">English</a><a href="/zh/" hreflang="zh" lang="zh">中文</a><a href="/es/" hreflang="es" lang="es">Español</a></div></li>
                 </ul>
             </details>
         </div>

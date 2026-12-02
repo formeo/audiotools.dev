@@ -44,9 +44,16 @@ h1, h2 { font-stretch: 115%; letter-spacing: -0.015em; }
 .at-nav-links a { color: var(--ink); text-decoration: none; font-size: 15px; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .at-nav-links a:hover { color: var(--accent); }
 .at-nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); }
-.at-nav-links .at-lang { font-size: 13px; padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 999px; }
+.at-nav-links .at-lang { position: relative; font-size: 13px; }
+.at-lang summary { padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); cursor: pointer; list-style: none; user-select: none; }
+.at-lang summary::-webkit-details-marker { display: none; }
+.at-lang summary:hover, .at-lang[open] summary { color: var(--accent); border-color: var(--accent); }
+.at-lang-list { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; min-width: 150px; margin: 0; padding: 8px; list-style: none; background: var(--surface); border: 1.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.at-lang-list a { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; white-space: nowrap; }
+.at-lang-list a:hover { background: var(--surface2); }
+.at-menu-lang { display: none; }
 
-/* the "Tools" menu (scripts/nav.py): every tool; on phones the only navigation besides the logo and language */
+/* the "Tools" menu (scripts/nav.py): every tool and, on phones, the language choices */
 .at-logo { margin-right: auto; }
 .at-menu { position: relative; }
 .at-menu summary { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 14px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 15px; color: var(--ink); cursor: pointer; list-style: none; user-select: none; }
@@ -60,12 +67,16 @@ h1, h2 { font-stretch: 115%; letter-spacing: -0.015em; }
 .at-menu-all { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--border); }
 @media (max-width: 860px) {
     .at-nav-inner { flex-wrap: nowrap; gap: 12px; }
-    .at-nav-links > a:not(.at-lang) { display: none; }
+    .at-nav .at-nav-links > a, .at-nav .at-nav-links > .at-lang { display: none; }
     .at-menu-list { width: min(360px, calc(100vw - 32px)); grid-template-columns: 1fr 1fr; }
     .at-menu-all { grid-column: 1 / -1; }
+    .at-menu-lang { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; padding: 8px 12px 0; border-top: 1px solid var(--border); }
+    .at-menu-lang > span { color: var(--text2); font-size: 13px; }
+    .at-menu-lang > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+    .at-menu-lang a { min-height: 36px; padding: 0 8px; font-size: 13px; }
 }
-@media (max-width: 370px) {
-    /* the smallest phones: the logo shrinks and the menu keeps only its icon (the word stays for screen readers) */
+@media (max-width: 430px) {
+    /* narrow phones: the logo shrinks and the menu keeps only its icon (the word stays for screen readers) */
     .at-logo { font-size: 17px; gap: 8px; }
     .at-nav-inner { gap: 8px; }
     .at-menu summary { padding: 4px 12px; }

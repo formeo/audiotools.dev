@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#EEF1F0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-62ZJNZFRES"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-62ZJNZFRES');
+    </script>
+
+    <title>Texto a voz online — Lector gratis sin registro | AudioTools.dev</title>
+    <meta name="description" content="Texto a voz online gratis: voces naturales en más de 50 idiomas, con velocidad, tono y volumen ajustables. Sin registro ni límites, funciona en tu navegador.">
+    <meta name="keywords" content="texto a voz online, tts gratis, convertir texto a voz, leer texto en voz alta, texto a audio, sintetizador de voz, lector de texto online, voz natural">
+    <link rel="canonical" href="https://audiotools.dev/es/text-to-speech/">
+    <link rel="alternate" hreflang="en" href="https://audiotools.dev/text-to-speech/">
+    <link rel="alternate" hreflang="zh" href="https://audiotools.dev/zh/text-to-speech/">
+    <link rel="alternate" hreflang="es" href="https://audiotools.dev/es/text-to-speech/">
+    <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/text-to-speech/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AudioTools.dev">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:url" content="https://audiotools.dev/es/text-to-speech/">
+    <meta property="og:title" content="Texto a voz online — Lector TTS gratuito">
+    <meta property="og:description" content="Texto a voz online gratis: voces naturales en más de 50 idiomas. Sin registro, funciona en tu navegador.">
+    <meta property="og:image" content="https://audiotools.dev/og/text-to-speech.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Texto a voz online — Lector TTS gratuito">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Texto a voz online — Lector TTS gratuito">
+    <meta name="twitter:description" content="Texto a voz online gratis: voces naturales en más de 50 idiomas. Sin registro, funciona en tu navegador.">
+    <meta name="twitter:image" content="https://audiotools.dev/og/text-to-speech.png">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "inLanguage": "es",
+        "name": "Texto a voz — AudioTools.dev",
+        "url": "https://audiotools.dev/es/text-to-speech/",
+        "description": "Herramienta gratuita de texto a voz online compatible con más de 50 idiomas. Usa la API de síntesis de voz del navegador; AudioTools.dev no tiene servidor.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Roman Gordienko", "url": "https://github.com/formeo" },
+        "isPartOf": {"@type": "WebSite", "name": "AudioTools.dev", "url": "https://audiotools.dev"},
+        "dateModified": "2026-12-02"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "¿Esta herramienta de texto a voz es gratuita?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Sí, es completamente gratuita y no tiene límites. Usa la API de síntesis de voz integrada en tu navegador, por lo que no genera costes de servidor ni restricciones de uso."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Puedo descargar la voz como archivo de audio?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Esta herramienta no ofrece descarga de audio: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. Si necesitas conservar el sonido, puedes capturarlo con un programa de grabación del sistema."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Qué voces e idiomas están disponibles?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Las voces disponibles dependen de tu navegador y sistema operativo. Chrome suele ofrecer la mayor variedad (más de 50), seguido de Safari y Edge. Windows, macOS y Android proporcionan sus propias voces del sistema."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Mi texto se envía a un servidor?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No se envía a nosotros: AudioTools.dev no tiene backend. Las voces del sistema funcionan en tu dispositivo; las marcadas como «online», como las voces «Google» de Chrome, las procesa el proveedor del navegador. Elige una voz del sistema para máxima privacidad."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+        .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+        .tool-area { padding: 28px; margin-bottom: 32px; }
+
+        textarea { width: 100%; min-height: 160px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; font-family: inherit; font-size: 15px; color: var(--text); resize: vertical; outline: none; line-height: 1.6; }
+        textarea:focus { border-color: var(--green); }
+        textarea::placeholder { color: var(--text2); }
+
+        .controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin: 16px 0; align-items: end; }
+        label { display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+        select, input[type="range"] { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 14px; outline: none; }
+        select:focus { border-color: var(--green); }
+
+        .range-group { display: flex; flex-direction: column; }
+        .range-row { display: flex; align-items: center; gap: 8px; }
+        .range-row input[type="range"] { flex: 1; accent-color: var(--green); padding: 0; border: none; background: transparent; height: 24px; }
+        .range-val { font-size: 13px; color: var(--green); font-weight: 700; min-width: 36px; text-align: center; }
+
+        .btn-row { display: flex; gap: 10px; margin-top: 16px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; transition: all 0.2s; border: none; cursor: pointer; }
+        .btn-primary { background: var(--green); color: #fff; flex: 1; justify-content: center; }
+        .btn-primary:hover { background: var(--green2); }
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { border-color: var(--accent); }
+        .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        .char-count { font-size: 12px; color: var(--text2); text-align: right; margin-top: 6px; }
+        .status { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 13px; display: none; }
+        .status.speaking { display: block; background: rgba(35, 70, 245, 0.1); border: 1px solid rgba(35, 70, 245, 0.2); color: var(--green); }
+        .status.error { display: block; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: var(--red); }
+
+        @media (max-width: 600px) {
+            .controls { grid-template-columns: 1fr; }
+            .btn-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="at-nav" aria-label="Navegación principal">
+        <div class="at-nav-inner">
+            <a href="/es/" class="at-logo"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true"><path class="g-acc" d="M1 10h4l2-7 3 14 3-11 3 8 2-4h9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>AudioTools.dev</a>
+            <div class="at-nav-links">
+                <a href="/es/converter/">Conversor</a>
+                <a href="/es/vocal-remover/">Quitar voz</a>
+                <a href="/voice-to-text/">Voz a texto</a>
+                <a href="/es/text-to-speech/" aria-current="page">Texto a voz</a>
+                <details class="at-lang" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+                    <summary aria-label="Idioma">ES</summary>
+                    <ul class="at-lang-list" aria-label="Idioma">
+                        <li><a href="/text-to-speech/" hreflang="en" lang="en">English</a></li>
+                        <li><a href="/zh/text-to-speech/" hreflang="zh" lang="zh">中文</a></li>
+                        <li><a href="/es/text-to-speech/" hreflang="es" lang="es" aria-current="page">Español</a></li>
+                    </ul>
+                </details>
+            </div>
+            <details class="at-menu" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+                <summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Herramientas</span></summary>
+                <ul class="at-menu-list" aria-label="Todas las herramientas">
+                    <li><a href="/es/converter/">Conversor</a></li>
+                    <li><a href="/es/vocal-remover/">Quitar voz</a></li>
+                    <li><a href="/voice-to-text/">Voz a texto</a></li>
+                    <li><a href="/es/text-to-speech/" aria-current="page">Texto a voz</a></li>
+                    <li><a href="/volume-booster/">Volumen</a></li>
+                    <li><a href="/audio-trimmer/">Recortar audio</a></li>
+                    <li><a href="/audio-speed-changer/">Velocidad</a></li>
+                    <li><a href="/slowed-reverb/">Slowed + Reverb</a></li>
+                    <li><a href="/audio-joiner/">Unir audio</a></li>
+                    <li><a href="/audio-compressor/">Comprimir audio</a></li>
+                    <li class="at-menu-all"><a href="/es/">Todas las herramientas</a></li>
+                    <li class="at-menu-lang"><span>Idioma</span><div><a href="/text-to-speech/" hreflang="en" lang="en">English</a><a href="/zh/text-to-speech/" hreflang="zh" lang="zh">中文</a><a href="/es/text-to-speech/" hreflang="es" lang="es" aria-current="page">Español</a></div></li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <svg class="hero-glyph" viewBox="0 0 160 56" aria-hidden="true"><path class="g-ink" d="M4 16 H54 M4 28 H62 M4 40 H40"/><path class="g-acc" d="M78 28 C86 10 94 10 102 28 S118 46 126 28 S142 10 150 28"/></svg>
+            <h1>Texto a voz</h1>
+            <p>Convierte texto en voz natural en más de 50 idiomas: gratis, sin registro y en tu navegador</p>
+        </section>
+
+        <div class="tool-area">
+            <textarea id="textInput" placeholder="Escribe o pega tu texto aquí…" maxlength="10000">AudioTools es una colección gratuita y de código abierto de herramientas de audio que funcionan completamente en tu navegador. Sin subidas ni cuentas, con total privacidad.</textarea>
+            <div class="char-count"><span id="charCount">0</span> / 10 000 caracteres</div>
+
+            <div class="controls">
+                <div>
+                    <label>Voz</label>
+                    <select id="voiceSelect"><option>Cargando voces…</option></select>
+                </div>
+                <div>
+                    <label>Idioma</label>
+                    <select id="langFilter"><option value="">Todos los idiomas</option></select>
+                </div>
+                <div class="range-group">
+                    <label>Velocidad</label>
+                    <div class="range-row">
+                        <input type="range" id="rateSlider" min="0.25" max="3" step="0.25" value="1">
+                        <span class="range-val" id="rateVal">1×</span>
+                    </div>
+                </div>
+            </div>
+            <div class="controls" style="grid-template-columns: 1fr 1fr;">
+                <div class="range-group">
+                    <label>Tono</label>
+                    <div class="range-row">
+                        <input type="range" id="pitchSlider" min="0" max="2" step="0.1" value="1">
+                        <span class="range-val" id="pitchVal">1.0</span>
+                    </div>
+                </div>
+                <div class="range-group">
+                    <label>Volumen</label>
+                    <div class="range-row">
+                        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+                        <span class="range-val" id="volumeVal">100%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" id="speakBtn" onclick="speak()">Leer en voz alta</button>
+                <button class="btn btn-secondary" id="pauseBtn" onclick="pauseResume()" style="display:none;">Pausar</button>
+                <button class="btn btn-danger" id="stopBtn" onclick="stop()" style="display:none;">Detener</button>
+            </div>
+
+            <div class="status" id="status"></div>
+        </div>
+
+        <section class="seo-content">
+            <h2>Conversor de texto a voz online gratuito</h2>
+            <p>AudioTools Texto a voz convierte cualquier texto escrito en voz natural directamente en tu navegador. Usa la <strong>Web Speech Synthesis API</strong>, una tecnología integrada que ofrece voces en decenas de idiomas. AudioTools.dev no tiene servidor: tu texto solo llega al motor de voz de tu navegador.</p>
+
+            <h3>Cómo funciona</h3>
+            <p>Escribe o pega el texto, selecciona una voz y un idioma, ajusta la velocidad y el tono y haz clic en «Leer en voz alta». El motor de voz del navegador procesa el texto y lo reproduce por los altavoces. Tu texto nunca se envía a AudioTools.dev. La mayoría de las voces funcionan en tu dispositivo; las marcadas como «online» en la lista (por ejemplo, las voces «Google» de Chrome) las procesa el proveedor del navegador.</p>
+
+            <h3>Idiomas compatibles</h3>
+            <p>Las voces disponibles dependen del navegador y del sistema operativo. La mayoría de los navegadores modernos ofrecen más de 50 voces en los principales idiomas, como inglés (de Estados Unidos, Reino Unido y Australia), español, francés, alemán, italiano, portugués, ruso, japonés, chino (mandarín y cantonés), coreano, hindi y árabe, entre muchos otros.</p>
+
+            <h3>Usos habituales</h3>
+            <ul>
+                <li>Corrección: escucha tus textos para detectar errores que pasan inadvertidos al leer</li>
+                <li>Aprendizaje de idiomas: escucha la pronunciación correcta en cualquier idioma</li>
+                <li>Accesibilidad: escucha artículos y documentos en lugar de leerlos</li>
+                <li>Creación de contenido: revisa guiones de locución antes de grabarlos</li>
+                <li>Multitarea: escucha textos mientras haces otras tareas</li>
+            </ul>
+
+            <h3>Privacidad y seguridad</h3>
+            <p>Todo el proceso de texto a voz ocurre en tu navegador mediante la Web Speech Synthesis API. Tu texto nunca se envía a los servidores de AudioTools.dev: no hay backend y no se almacena nada. Es la misma tecnología que usa el navegador para sus funciones integradas de lectura en voz alta.</p>
+
+            <p>¿Buscas lo contrario? Prueba <a href="/voice-to-text/">Voz a texto</a> para transcribir voz, o el <a href="/es/converter/">conversor de audio</a> para cambiar de formato.</p>
+        </section>
+
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">Datos clave</h2>
+            <dl>
+                <div><dt>Qué hace</dt><dd>Lee texto en voz alta, con velocidad y tono ajustables.</dd></div>
+                <div><dt>Voces</dt><dd>Las voces de tu navegador y sistema operativo; Chrome suele ofrecer más de 50 en varios idiomas. No se descarga nada.</dd></div>
+                <div><dt>Dónde se ejecuta</dt><dd>Web Speech Synthesis API. Las voces del sistema se ejecutan en tu dispositivo; las marcadas como «online», como las voces de Google en Chrome, las procesa el proveedor del navegador.</dd></div>
+                <div><dt>Salida</dt><dd>Se reproduce por los altavoces. No está disponible guardar la voz como archivo de audio.</dd></div>
+                <div><dt>Precio</dt><dd>Gratis, sin registro ni límite de longitud.</dd></div>
+            </dl>
+        </section>
+
+        <section class="faq">
+            <h2>Preguntas frecuentes</h2>
+            <div class="faq-item">
+                <div class="faq-q">¿Esta herramienta de texto a voz es gratuita?</div>
+                <div class="faq-a">Sí, es completamente gratuita y no tiene límites. Usa la API de síntesis de voz integrada en tu navegador, por lo que no genera costes de servidor ni restricciones de uso.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">¿Puedo descargar la voz como archivo de audio?</div>
+                <div class="faq-a">Esta herramienta no ofrece descarga de audio: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. Si necesitas conservar el sonido, puedes capturarlo con un programa de grabación del sistema.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">¿Qué voces e idiomas están disponibles?</div>
+                <div class="faq-a">Las voces disponibles dependen de tu navegador y sistema operativo. Chrome suele ofrecer la mayor variedad (más de 50), seguido de Safari y Edge. Windows, macOS y Android proporcionan sus propias voces del sistema.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">¿Mi texto se envía a un servidor?</div>
+                <div class="faq-a">No se envía a nosotros: AudioTools.dev no tiene backend. Las voces del sistema funcionan en tu dispositivo; las marcadas como «online», como las voces «Google» de Chrome, las procesa el proveedor del navegador. Elige una voz del sistema para máxima privacidad.</div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="at-footer">
+        <div class="at-footer-inner">
+            <nav class="at-footer-tools" aria-label="Todas las herramientas"><a href="/es/converter/">Conversor</a><a href="/voice-to-text/">Voz a texto</a><a href="/es/text-to-speech/" aria-current="page">Texto a voz</a><a href="/audio-trimmer/">Recorte</a><a href="/audio-speed-changer/">Velocidad</a><a href="/volume-booster/">Volumen</a><a href="/audio-joiner/">Unir</a><a href="/audio-compressor/">Compresor</a><a href="/es/vocal-remover/">Quitar voz</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
+            <p><a href="/es/">AudioTools.dev</a> — Herramientas de audio gratuitas y de código abierto que se ejecutan en tu navegador. Desarrollado por <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> </p>
+            <p class="at-footer-meta"><a href="/about/">Acerca de</a><a href="/changelog/">Novedades</a><a href="/privacy/">Privacidad</a><a href="/terms/">Términos</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
+            <p><a class="at-support" href="/donate/">Apoya el proyecto</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const synth = window.speechSynthesis;
+        const textInput = document.getElementById('textInput');
+        const voiceSelect = document.getElementById('voiceSelect');
+        const langFilter = document.getElementById('langFilter');
+        const rateSlider = document.getElementById('rateSlider');
+        const pitchSlider = document.getElementById('pitchSlider');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const rateVal = document.getElementById('rateVal');
+        const pitchVal = document.getElementById('pitchVal');
+        const volumeVal = document.getElementById('volumeVal');
+        const charCount = document.getElementById('charCount');
+        const status = document.getElementById('status');
+        const speakBtn = document.getElementById('speakBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+
+        let voices = [];
+        const PAGE_LANG = document.documentElement.lang.split('-')[0];   // the Chinese page starts on Chinese voices
+        const ONLINE = PAGE_LANG === 'zh' ? ' · 在线' : ' · online';
+        let speaking = false;
+
+        function loadVoices() {
+            voices = synth.getVoices();
+            if (!voices.length) return;
+
+            const langs = [...new Set(voices.map(v => v.lang.split('-')[0]))].sort();
+            langFilter.innerHTML = '<option value="">Todos los idiomas</option>' +
+                langs.map(l => `<option value="${l}">${new Intl.DisplayNames([PAGE_LANG], {type:'language'}).of(l) || l} (${l})</option>`).join('');
+            if (PAGE_LANG !== 'en' && langs.includes(PAGE_LANG)) langFilter.value = PAGE_LANG;
+            populateVoices();
+        }
+
+        function populateVoices() {
+            const filter = langFilter.value;
+            const filtered = filter ? voices.filter(v => v.lang.startsWith(filter)) : voices;
+            voiceSelect.innerHTML = filtered.map((v, i) => {
+                const idx = voices.indexOf(v);
+                return `<option value="${idx}">${v.name} (${v.lang})${v.localService ? '' : ONLINE}${v.default ? ' ★' : ''}</option>`;
+            }).join('');
+        }
+
+        langFilter.addEventListener('change', populateVoices);
+
+        synth.onvoiceschanged = loadVoices;
+        loadVoices();
+
+        rateSlider.addEventListener('input', () => rateVal.textContent = rateSlider.value + '×');
+        pitchSlider.addEventListener('input', () => pitchVal.textContent = parseFloat(pitchSlider.value).toFixed(1));
+        volumeSlider.addEventListener('input', () => volumeVal.textContent = Math.round(volumeSlider.value * 100) + '%');
+        textInput.addEventListener('input', () => charCount.textContent = textInput.value.length);
+        charCount.textContent = textInput.value.length;
+
+        function setStatus(msg, type) {
+            status.textContent = msg;
+            status.className = 'status ' + type;
+        }
+
+        function speak() {
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            synth.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            const vi = parseInt(voiceSelect.value);
+            if (voices[vi]) utter.voice = voices[vi];
+            utter.rate = parseFloat(rateSlider.value);
+            utter.pitch = parseFloat(pitchSlider.value);
+            utter.volume = parseFloat(volumeSlider.value);
+
+            utter.onstart = () => {
+                speaking = true;
+                speakBtn.style.display = 'none';
+                pauseBtn.style.display = '';
+                stopBtn.style.display = '';
+                pauseBtn.textContent = 'Pausar';
+                setStatus('Leyendo…', 'speaking');
+            };
+            utter.onend = () => {
+                speaking = false;
+                speakBtn.style.display = '';
+                pauseBtn.style.display = 'none';
+                stopBtn.style.display = 'none';
+                status.className = 'status';
+                toolSuccess('text-to-speech', status);
+            };
+            utter.onerror = (e) => {
+                speaking = false;
+                speakBtn.style.display = '';
+                pauseBtn.style.display = 'none';
+                stopBtn.style.display = 'none';
+                if (e.error !== 'canceled') setStatus('Error: ' + e.error, 'error');
+            };
+
+            synth.speak(utter);
+        }
+
+        function pauseResume() {
+            if (synth.paused) {
+                synth.resume();
+                pauseBtn.textContent = 'Pausar';
+                setStatus('Leyendo…', 'speaking');
+            } else {
+                synth.pause();
+                pauseBtn.textContent = 'Reanudar';
+                setStatus('En pausa', 'speaking');
+            }
+        }
+
+        function stop() {
+            synth.cancel();
+            speaking = false;
+            speakBtn.style.display = '';
+            pauseBtn.style.display = 'none';
+            stopBtn.style.display = 'none';
+            status.className = 'status';
+        }
+
+        if (!('speechSynthesis' in window)) {
+            setStatus('Tu navegador no admite la síntesis de voz. Prueba Chrome, Edge o Safari.', 'error');
+            speakBtn.disabled = true;
+        }
+    </script>
+    <script src="/support.js"></script>
+    <script src="/donate.js"></script>
+</body>
+</html>

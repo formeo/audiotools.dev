@@ -122,6 +122,23 @@ async function unitTests() {
     chinese.api.suggestByText('去掉主唱');
     await new Promise((resolve) => setTimeout(resolve, 10));
     assert.ok(chinese.elements.assistantResults.children[1].span.textContent.includes('先用 Fast'));
+
+    const spanish = boot(() => { throw new Error('Spanish rule matches must not load the model'); }, 'es');
+    assert.deepEqual(spanish.api.parseSettings('comprime a 10 MB')['audio-compressor'], { targetMB: 10 });
+    assert.equal(spanish.api.parseSettings('convertir a flac').converter.format, 'flac');
+    assert.deepEqual(spanish.api.parseSettings('conserva los primeros 30 s')['audio-trimmer'], { start: 0, end: 30 });
+    spanish.api.suggestByText('quitar la voz de esta canción');
+    assert.equal(spanish.elements.assistantResults.children[0].bold.textContent, 'Quitar voz');
+    assert.ok(spanish.elements.assistantResults.children[0].span.textContent.includes('Empieza con Rápido'));
+    spanish.api.suggestByText('convertir mp4 a mp3');
+    assert.equal(spanish.elements.assistantResults.children[0].bold.textContent, 'Conversor de audio');
+    assert.equal(spanish.api.TOOLS.converter.url, '/es/converter/');
+    spanish.api.suggestByText('leer este texto en voz alta');
+    assert.equal(spanish.elements.assistantResults.children[0].bold.textContent, 'Texto a voz');
+    assert.equal(spanish.api.TOOLS['text-to-speech'].url, '/es/text-to-speech/');
+    spanish.api.suggestByText('conserva los primeros 30 s');
+    assert.equal(spanish.api.TOOLS['audio-trimmer'].url, '/audio-trimmer/', 'untranslated tools must use English URLs');
+    assert.equal(spanish.scripts.length, 0, 'Spanish rule matches and unrelated text must not fetch the model');
 }
 
 function holdoutTests(path, api) {
