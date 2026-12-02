@@ -205,3 +205,50 @@ h1, h2 { font-stretch: 115%; letter-spacing: -0.015em; }
 .conversions a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
 .conversions a:hover { color: var(--accent2); border-color: var(--accent2); }
 @media (max-width: 600px) { .conversions a { min-height: 44px; } }
+
+/* ---------- support: the dialog (/donate.js) and the line after a result (/support.js) ---------- */
+.donate { margin: auto; padding: 0; border: 0; background: transparent; max-width: calc(100vw - 32px); width: 540px; overflow: visible; color: var(--text); }
+.donate::backdrop { background: rgba(21, 25, 28, 0.55); }
+.donate-box { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 18px; }
+.donate-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.donate h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; font-stretch: 115%; letter-spacing: -0.015em; line-height: 1.15; }
+.donate-sub { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text2); }
+.donate-x { flex: none; width: 44px; height: 44px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.donate-pay { display: flex; gap: 20px; align-items: center; }
+.donate-qr { flex: none; width: 185px; height: 185px; border: 1.5px solid var(--ink); border-radius: 12px; }
+.donate-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.donate-net { font-size: 14px; font-weight: 700; }
+.donate-addr { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; line-height: 1.5; word-break: break-all; background: var(--surface2); border-radius: 10px; padding: 10px 12px; }
+.donate-copy { align-self: flex-start; min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.donate-copy:hover { background: var(--green2); }
+.donate-copy[hidden] { display: none; }
+.donate-warn { margin: 0; padding: 12px 14px; border: 1.5px solid var(--orange); border-radius: 10px; background: #FFF7ED; color: #7C2D12; font-size: 14px; line-height: 1.5; }
+.donate-card { margin: 0; font-size: 14px; color: var(--text2); }
+.donate-card a { color: var(--accent2); font-weight: 600; }
+.donate-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.donate-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text2); }
+.donate-later { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface2); color: var(--text); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.donate-later:hover, .donate-x:hover { border-color: var(--accent); }
+@media (max-width: 600px) {
+    /* a sheet from the bottom of the screen */
+    .donate { width: 100%; max-width: 100%; margin: auto 0 0; }
+    .donate-box { border-radius: 20px 20px 0 0; box-shadow: none; border-width: 1.5px 0 0; padding: 18px 16px 20px; gap: 12px; max-height: 94vh; overflow-y: auto; }
+    .donate h2 { font-size: 22px; }
+    .donate-pay { flex-direction: column; align-items: stretch; }
+    .donate-qr { align-self: center; width: 148px; height: 148px; }
+    .donate-warn { font-size: 13px; padding: 10px 12px; }
+    .donate-addr { font-size: 13px; padding: 8px 10px; }   /* one line at 360 px */
+    .donate-copy { align-self: stretch; min-height: 48px; }
+    .donate-foot { flex-direction: column-reverse; align-items: stretch; }
+}
+.at-support-box { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 12px 14px; background: var(--surface2); border-radius: 14px; font-size: 14px; line-height: 1.45; color: var(--text); text-align: left; }
+.at-support-box svg { flex: none; }
+.at-support-box p { margin: 0; flex: 1; }
+.at-support-box button { flex: none; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.at-support-box button:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 600px) {
+    .at-support-box { flex-wrap: wrap; }
+    .at-support-box svg { display: none; }
+    .at-support-box p { flex-basis: 100%; }
+    .at-support-box button { flex: 1; }
+}

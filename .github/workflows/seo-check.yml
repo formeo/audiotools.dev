@@ -26,3 +26,14 @@ jobs:
             echo '::error::The word "AI" appeared on a Text to Speech page; see the comment in seo-check.yml.'
             exit 1
           fi
+
+  donate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install opencv-python-headless pytest
+      - name: Support dialog — address, QR, no requests to other sites
+        run: pytest -q tests/

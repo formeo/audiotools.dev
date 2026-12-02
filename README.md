@@ -37,7 +37,8 @@ audiotools.dev/
 ├── vendor/mpg123/          ← mpg123 MP1/MP2/MP3 decoder in WebAssembly (wrapper MIT, mpg123 LGPL-2.1)
 ├── batch.js                ← Several files at once: per-file list + ZIP download (Converter, Compressor)
 ├── audio-export.js         ← MP3 (192 kbps) or WAV download for edited audio
-├── support.js              ← GA4 events + support line after a successful result
+├── support.js              ← GA4 events + support line after a successful result (once a session)
+├── donate.js, donate.json  ← Support dialog on every page: USDT (TRC20) address from donate.json, QR in img/, Boosty link; tests/test_donate.py
 ├── voice-to-text/whisper-worker.js ← Whisper in a Web Worker
 ├── about/, changelog/, privacy/, terms/, 404.html
 ├── sitemap.xml, robots.txt, llms.txt
