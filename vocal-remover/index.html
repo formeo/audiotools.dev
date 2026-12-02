@@ -151,7 +151,6 @@
         .stems-opt[hidden],.msg[hidden],.notify[hidden],.btn[hidden]{display:none}
         .msg{font-size:14px;margin:12px 0;padding:10px 12px;border-radius:8px;background:var(--surface2);color:var(--text)}
         .msg.error{color:var(--red)}
-        .msg .btn{margin-left:8px;padding:8px 14px}
         .notify{text-align:center;margin-top:4px}
         #longHint + .next-actions,#errorMsg + .next-actions{margin-bottom:16px}
         .linklike{background:none;border:0;color:var(--accent2);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
@@ -262,7 +261,7 @@
                     <label class="q-opt" id="qLarge"><input type="radio" name="quality" value="scnet-large"><b>Cleaner</b><span>SCNet-large · 45 MB · less voice left, about 3–4 times longer · for computers</span></label>
                     <label class="q-opt" id="qRoformer" hidden><input type="radio" name="quality" value="mel-roformer"><b>Best (test)</b><span>Mel-RoFormer · 464 MB from Hugging Face · graphics card (WebGPU)</span></label>
                 </div>
-                <label class="stems-opt" id="stemsOpt" hidden><input type="checkbox" id="stemsChk"> Also split the drums and the bass <span>· the same time, more memory</span></label>
+                <label class="stems-opt" id="stemsOpt" hidden><input type="checkbox" id="stemsChk"> Also split the drums and the bass <span>(no extra time, needs more memory)</span></label>
                 <p class="note" id="note">This takes a few times longer than the song itself on a computer, and longer still on a phone. The first time, the separation model downloads once (13 MB).</p>
                 <p class="msg" id="longHint" hidden>This song is long for a phone and may not finish. Try 30 seconds first, cut out the part you need, or use a computer.</p>
                 <div class="btn-row">
@@ -278,7 +277,7 @@
                 </div>
 
                 <div id="result" class="hidden">
-                    <p class="msg" id="previewNote" hidden>A 30-second preview. <button class="btn btn-primary" id="fullBtn" type="button" onclick="run()">Separate the whole song</button></p>
+                    <p class="msg" id="previewNote" hidden>This is a 30-second preview. To separate the whole song, click “Remove vocals”.</p>
                     <div class="lanes">
                         <div class="lane">
                             <svg viewBox="0 0 160 56" aria-hidden="true"><path class="g-ink" d="M4 38 C12 26 20 26 28 38 S44 50 52 38 S68 26 76 38 S92 50 100 38 S116 26 124 38 S140 50 156 38"/></svg>
@@ -296,7 +295,7 @@
                             <div class="lane-play"><audio id="mixAudio" controls></audio><button class="btn btn-secondary" id="mixBtn">Download</button></div>
                             <div class="mix-controls">
                                 <label>Voice <input type="range" id="voiceVol" min="0" max="100" step="5" value="0"> <output id="voiceOut">0%</output></label>
-                                <label>Key <select id="keySel"><option value="-4">−4</option><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option></select></label>
+                                <label>Key <select id="keySel"><option value="-4">−4</option><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>Original</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option></select></label>
                                 <span class="mix-status" id="mixStatus" aria-live="polite"></span>
                             </div>
                         </div>

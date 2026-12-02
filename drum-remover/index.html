@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#EEF1F0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-62ZJNZFRES"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-62ZJNZFRES');
+    </script>
+
+    <title>Drum Remover — Remove Drums from a Song, Free | AudioTools.dev</title>
+    <meta name="description" content="Remove the drums from any song to play along, or keep the drums alone. Free, no account, no upload — the song is split on your computer.">
+    <meta name="keywords" content="drum remover, remove drums from song, drumless track, drumless backing track, extract drums from song, drum isolation, play along drums, no upload">
+    <link rel="canonical" href="https://audiotools.dev/drum-remover/">
+    <link rel="alternate" hreflang="en" href="https://audiotools.dev/drum-remover/">
+    <link rel="alternate" hreflang="zh" href="https://audiotools.dev/zh/drum-remover/">
+    <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/drum-remover/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AudioTools.dev">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://audiotools.dev/drum-remover/">
+    <meta property="og:title" content="Drum Remover — Drumless Tracks, No Upload">
+    <meta property="og:description" content="Remove the drums from any song to play along, or keep the drums alone. Free, no account, no upload — the song is split on your computer.">
+    <meta property="og:image" content="https://audiotools.dev/og/vocal-remover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Drum Remover — Drumless Tracks, No Upload">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Drum Remover — Drumless Tracks, No Upload">
+    <meta name="twitter:description" content="Remove the drums from any song to play along, or keep the drums alone. Free, no account, no upload — the song is split on your computer.">
+    <meta name="twitter:image" content="https://audiotools.dev/og/vocal-remover.png">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Drum Remover — AudioTools.dev","url":"https://audiotools.dev/drum-remover/","description":"Remove the drums from any song to play along, or keep the drums alone. Free, no account, no upload — the song is split on your computer.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I remove the drums from a song?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Drop the song here, keep “Also split the drums and the bass” ticked and start. Under “More stems”, download “Without drums” as MP3 or WAV. It is free, with no account."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I get only the drums?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. “Drums” under “More stems” is the drum track on its own."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is my song uploaded to a server?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. The separation model runs in your browser; only the model file is downloaded, once. The song never leaves your computer."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does it work on a phone?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The page works on a phone, but there it splits only the vocals and the instrumental, because the drums need more memory than a phone browser usually has. Use a computer to remove the drums."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why can I still hear some cymbals?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A separation model estimates the drums; it cannot know them exactly. Cymbals and reverb can leave faint traces, especially in live recordings. Cleaner, on a computer, leaves less."
+                }
+            }
+        ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+        .container{max-width:860px;margin:0 auto;padding:0 20px}
+
+        .tool-area{padding:28px;margin-bottom:32px}
+        .drop-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:48px;text-align:center;cursor:pointer;transition:all .2s}
+        .drop-zone:hover,.drop-zone.dragover{border-color:var(--green);background:rgba(35, 70, 245, 0.04)}
+        .drop-zone p{color:var(--text2);font-size:14px;margin-top:8px}
+        .drop-icon{font-size:36px}
+        input[type="file"]{display:none}
+
+        .file-info{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border-radius:8px;margin-bottom:16px}
+        .file-name{font-weight:600;font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .file-meta{font-size:12px;color:var(--text2);white-space:nowrap}
+        .file-remove{background:none;border:none;color:var(--red);font-size:18px;cursor:pointer;padding:4px}
+        .note{font-size:13px;color:var(--text2);margin-bottom:16px}
+        .quality{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+        .q-opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);cursor:pointer;text-align:left}
+        .q-opt input{position:absolute;opacity:0;pointer-events:none}
+        .q-opt b{font-size:15px;color:var(--ink)}
+        .q-opt span{font-size:12px;color:var(--text2)}
+        .q-opt:has(input:checked){border-color:var(--accent);background:#EEF1FE}
+        .q-opt:has(input:checked) b{color:var(--accent)}
+        .q-opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+        .q-opt[hidden],.quality[hidden]{display:none}
+        .retry{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:14px;color:var(--text2)}
+        .retry[hidden]{display:none}
+        .stems-opt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px;margin-bottom:12px;cursor:pointer}
+        .stems-opt span{font-size:12px;color:var(--text2)}
+        .stems-opt[hidden],.msg[hidden],.notify[hidden],.btn[hidden]{display:none}
+        .msg{font-size:14px;margin:12px 0;padding:10px 12px;border-radius:8px;background:var(--surface2);color:var(--text)}
+        .msg.error{color:var(--red)}
+        .notify{text-align:center;margin-top:4px}
+        #longHint + .next-actions,#errorMsg + .next-actions{margin-bottom:16px}
+        .linklike{background:none;border:0;color:var(--accent2);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
+        .mix-controls{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px}
+        .mix-controls label{display:flex;align-items:center;gap:8px}
+        .mix-controls input[type="range"]{width:140px}
+        .mix-status{font-size:13px;color:var(--text2)}
+        .more-stems summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:15px;color:var(--ink);background:var(--surface)}
+        .more-stems .lane{grid-template-columns:minmax(0,1fr);border-top:1px solid var(--border)}
+
+        .btn-row{display:flex;gap:10px}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;transition:all .2s;border:none;cursor:pointer}
+        .btn-primary{background:var(--green);color:#fff}
+        .btn-primary:hover{background:var(--green2)}
+        .btn-primary:disabled{opacity:.4;cursor:not-allowed}
+        .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+        .btn-secondary:hover{border-color:var(--accent)}
+
+        .progress-wrap{margin-top:20px}
+        .progress-bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+        .progress-fill{height:100%;width:0;background:var(--green);transition:width .3s}
+        .progress-bar.indeterminate .progress-fill{width:30%;animation:slide 1.4s ease-in-out infinite}
+        @keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+        .progress-text{text-align:center;font-size:13px;color:var(--text2);margin-top:8px}
+
+        /* the two results, stacked like tracks in an editor; each lane's mark is its half of the hero glyph */
+        .lanes{margin-top:20px;border:1.5px solid var(--ink);border-radius:var(--radius);overflow:hidden}
+        .lane{display:grid;grid-template-columns:56px 1fr;gap:4px 16px;align-items:center;padding:16px 18px;background:var(--surface)}
+        .lane + .lane{border-top:1px solid var(--border)}
+        .lane svg{grid-row:span 2;width:56px;height:20px;fill:none;stroke-width:2.4;stroke-linecap:round}
+        .lane-title{font-size:15px;font-weight:700;color:var(--ink)}
+        .lane-title span{font-weight:400;color:var(--text2)}
+        .lane-play{display:flex;gap:10px;align-items:center}
+        .lane audio{flex:1;min-width:0;height:40px}
+        .lane .btn{padding:10px 18px}
+        .hidden{display:none!important}
+        .compare { border-collapse: collapse; width: 100%; font-size: 14px; margin: 12px 0 20px; }
+        .compare th, .compare td { border: 1.5px solid var(--ink); padding: 8px 12px; text-align: left; }
+        .compare th { background: var(--surface2); }
+
+        @media(max-width:600px){
+            .tool-area{padding:20px}
+            .drop-zone{padding:32px 16px}
+            .btn-row{flex-direction:column}
+            .lane{grid-template-columns:minmax(0,1fr)}
+            .lane svg{grid-row:auto}
+            .lane-play{flex-direction:column;align-items:stretch}
+            .lane audio{flex:none;width:100%}
+            .mix-controls{grid-column:auto}
+        }
+    </style>
+</head>
+<body data-view="nodrums">
+    <nav class="at-nav" aria-label="Main">
+        <div class="at-nav-inner">
+            <a href="/" class="at-logo"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true"><path class="g-acc" d="M1 10h4l2-7 3 14 3-11 3 8 2-4h9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>AudioTools.dev</a>
+            <div class="at-nav-links">
+                <a href="/converter/">Converter</a>
+                <a href="/vocal-remover/">Vocal Remover</a>
+                <a href="/voice-to-text/">Voice to Text</a>
+                <a href="/text-to-speech/">Text to Speech</a>
+                <a href="/zh/drum-remover/" class="at-lang" hreflang="zh" lang="zh">中文</a>
+            </div>
+            <details class="at-menu" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+                <summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tools</span></summary>
+                <ul class="at-menu-list" aria-label="All tools">
+                    <li><a href="/converter/">Converter</a></li>
+                    <li><a href="/vocal-remover/">Vocal Remover</a></li>
+                    <li><a href="/voice-to-text/">Voice to Text</a></li>
+                    <li><a href="/text-to-speech/">Text to Speech</a></li>
+                    <li><a href="/volume-booster/">Volume Booster</a></li>
+                    <li><a href="/audio-trimmer/">Audio Trimmer</a></li>
+                    <li><a href="/audio-speed-changer/">Speed Changer</a></li>
+                    <li><a href="/slowed-reverb/">Slowed + Reverb</a></li>
+                    <li><a href="/audio-joiner/">Audio Joiner</a></li>
+                    <li><a href="/audio-compressor/">Audio Compressor</a></li>
+                    <li class="at-menu-all"><a href="/">All tools</a></li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <svg class="hero-glyph" viewBox="0 0 160 56" aria-hidden="true"><path class="g-acc" stroke-dasharray="2 7" d="M4 16 C20 6 36 6 52 16 S84 26 100 16 S132 6 156 16"/><path class="g-ink" d="M4 38 C12 26 20 26 28 38 S44 50 52 38 S68 26 76 38 S92 50 100 38 S116 26 124 38 S140 50 156 38"/></svg>
+            <h1>Drum Remover</h1>
+            <p>Take the drums out of a song to play along — or keep only the drums. On your computer, never uploaded.</p>
+        </section>
+
+        <div class="tool-area">
+            <div class="drop-zone" id="dropZone" onclick="fileInput.click()">
+                <div class="drop-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></div>
+                <p class="no-touch"><strong>Drop a song here</strong></p>
+                <button type="button" class="dz-choose">Choose a song</button>
+                <p>MP3, M4A, WAV, FLAC, OGG or a video — processed on your device, never uploaded</p>
+            </div>
+            <input type="file" id="fileInput" accept="audio/*,video/*">
+            <p class="msg error" id="errorMsg" role="alert" hidden></p>
+
+            <div id="panel" class="hidden">
+                <div class="file-info">
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-meta" id="fileMeta"></span>
+                    <button class="file-remove" onclick="reset()" title="Remove">✕</button>
+                </div>
+                <div class="quality" role="radiogroup" aria-label="Quality">
+                    <label class="q-opt"><input type="radio" name="quality" value="scnet" checked><b>Fast</b><span>SCNet · 13 MB · a few times the song's length</span></label>
+                    <label class="q-opt" id="qLarge"><input type="radio" name="quality" value="scnet-large"><b>Cleaner</b><span>SCNet-large · 45 MB · less voice left, about 3–4 times longer · for computers</span></label>
+                    <label class="q-opt" id="qRoformer" hidden><input type="radio" name="quality" value="mel-roformer"><b>Best (test)</b><span>Mel-RoFormer · 464 MB from Hugging Face · graphics card (WebGPU)</span></label>
+                </div>
+                <label class="stems-opt" id="stemsOpt" hidden><input type="checkbox" id="stemsChk"> Also split the drums and the bass <span>(no extra time, needs more memory)</span></label>
+                <p class="note" id="note">This takes a few times longer than the song itself on a computer, and longer still on a phone. The first time, the separation model downloads once (13 MB).</p>
+                <p class="msg" id="longHint" hidden>This song is long for a phone and may not finish. Try 30 seconds first, cut out the part you need, or use a computer.</p>
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="runBtn" onclick="run()" style="flex:1;">Remove vocals</button>
+                    <button class="btn btn-secondary" id="previewBtn" type="button" onclick="run(0, true)">Try 30 seconds first</button>
+                    <button class="btn btn-secondary" onclick="reset()">Reset</button>
+                </div>
+
+                <div class="progress-wrap hidden" id="progressWrap">
+                    <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+                    <div class="progress-text" id="progressText" aria-live="polite"></div>
+                    <p class="notify" id="notifyRow" hidden><button type="button" class="linklike" id="notifyBtn">Notify me when it’s done</button></p>
+                </div>
+
+                <div id="result" class="hidden">
+                    <p class="msg" id="previewNote" hidden>This is a 30-second preview. To separate the whole song, click “Remove vocals”.</p>
+                    <div class="lanes">
+                        <div class="lane">
+                            <svg viewBox="0 0 160 56" aria-hidden="true"><path class="g-ink" d="M4 38 C12 26 20 26 28 38 S44 50 52 38 S68 26 76 38 S92 50 100 38 S116 26 124 38 S140 50 156 38"/></svg>
+                            <div class="lane-title">Instrumental <span>— the song without vocals</span></div>
+                            <div class="lane-play"><audio id="instAudio" controls></audio><button class="btn btn-primary" id="instBtn">Download</button></div>
+                        </div>
+                        <div class="lane">
+                            <svg viewBox="0 0 160 56" aria-hidden="true"><path class="g-acc" stroke-dasharray="2 7" d="M4 16 C20 6 36 6 52 16 S84 26 100 16 S132 6 156 16"/></svg>
+                            <div class="lane-title">Vocals <span>— the voice on its own</span></div>
+                            <div class="lane-play"><audio id="vocAudio" controls></audio><button class="btn btn-secondary" id="vocBtn">Download</button></div>
+                        </div>
+                        <div class="lane">
+                            <svg viewBox="0 0 160 56" aria-hidden="true"><path class="g-ink" d="M4 38 C12 26 20 26 28 38 S44 50 52 38 S68 26 76 38 S92 50 100 38 S116 26 124 38 S140 50 156 38"/><path class="g-acc" stroke-dasharray="2 7" d="M4 16 C20 6 36 6 52 16 S84 26 100 16 S132 6 156 16"/></svg>
+                            <div class="lane-title">Practice mix <span>— keep a little of the voice as a guide, or change the key</span></div>
+                            <div class="lane-play"><audio id="mixAudio" controls></audio><button class="btn btn-secondary" id="mixBtn">Download</button></div>
+                            <div class="mix-controls">
+                                <label>Voice <input type="range" id="voiceVol" min="0" max="100" step="5" value="0"> <output id="voiceOut">0%</output></label>
+                                <label>Key <select id="keySel"><option value="-4">−4</option><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>Original</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option></select></label>
+                                <span class="mix-status" id="mixStatus" aria-live="polite"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="lanes more-stems hidden" id="stemsBox">
+                        <summary>More stems: drums, bass and the rest</summary>
+                        <div class="lane"><div class="lane-title">Drums</div><div class="lane-play"><audio id="drumsAudio" controls></audio><button class="btn btn-secondary" id="drumsBtn">Download</button></div></div>
+                        <div class="lane"><div class="lane-title">Bass</div><div class="lane-play"><audio id="bassAudio" controls></audio><button class="btn btn-secondary" id="bassBtn">Download</button></div></div>
+                        <div class="lane"><div class="lane-title">Other <span>— guitars, keys and the rest</span></div><div class="lane-play"><audio id="otherAudio" controls></audio><button class="btn btn-secondary" id="otherBtn">Download</button></div></div>
+                        <div class="lane"><div class="lane-title">Without drums <span>— to play the drums along</span></div><div class="lane-play"><audio id="nodrumsAudio" controls></audio><button class="btn btn-secondary" id="nodrumsBtn">Download</button></div></div>
+                        <div class="lane"><div class="lane-title">Without bass <span>— to play the bass along</span></div><div class="lane-play"><audio id="nobassAudio" controls></audio><button class="btn btn-secondary" id="nobassBtn">Download</button></div></div>
+                    </details>
+                    <label class="out-format">Format <select id="outFormat"><option value="mp3" selected>MP3 · 192 kbps</option><option value="wav">WAV · lossless</option></select></label>
+                    <p class="retry" id="retry" hidden>Can you still hear the voice? <button class="btn btn-secondary" id="retryBtn" type="button">Try Cleaner</button></p>
+                </div>
+            </div>
+        </div>
+
+        <section class="seo-content">
+            <h2>Make a drumless track, free and without uploading the song</h2>
+            <p>Drum Remover splits a song with SCNet, an open-source separation model, and gives you the song without its drums — a backing track for drummers — and the drums on their own. The vocals, the bass and the rest come as separate files too. It runs in your browser, so the song never leaves your computer; there is no account and no limit on the number of songs.</p>
+            <h3>How to remove the drums from a song</h3>
+            <ol>
+                <li>Drop a song on the box above: MP3, M4A, WAV, FLAC, OGG, or a video.</li>
+                <li>Keep “Also split the drums and the bass” ticked and click “Remove vocals”: the same pass separates the drums. The first time, the model downloads once (13 MB).</li>
+                <li>Under “More stems”, play or download “Without drums”, or the drums alone, as MP3 or WAV.</li>
+            </ol>
+            <h3>What drummers use it for</h3>
+            <ul>
+                <li><strong>Playing along</strong> — the drumless track keeps the vocals, the bass and the other instruments, so you take the drummer’s place.</li>
+                <li><strong>Learning a part</strong> — the drums alone are easier to follow. To slow them down without changing the pitch, continue in the <a href="/audio-speed-changer/">audio speed changer</a>.</li>
+                <li><strong>Covers and lessons</strong> — record yourself over the original band, or show a pupil the part on its own.</li>
+            </ul>
+            <h3>Computer or phone?</h3>
+            <p>Splitting the drums keeps four parts of the whole song in memory, so it runs on computers; on a phone this page makes the vocals and the instrumental only. On a computer it takes as long as removing the vocals: the model works out all four parts in every pass anyway.</p>
+            <h3>How clean is it?</h3>
+            <p>A separation model estimates the drums, so faint cymbals or reverb can stay in the drumless track, most often in live recordings and heavily processed mixes. For less of them, choose <strong>Cleaner</strong> (SCNet-large); it takes three to four times as long.</p>
+            <h3>Privacy</h3>
+            <p>The song is decoded and split in your browser with ONNX Runtime Web; only the model file is downloaded, once. AudioTools.dev has no server that could receive your audio.</p>
+            <h3>Related tools</h3>
+            <ul class="conversions"><li><a href="/vocal-remover/">Vocal Remover</a></li><li><a href="/stem-splitter/">Stem Splitter</a></li><li><a href="/audio-speed-changer/">Speed Changer</a></li></ul>
+        </section>
+
+        <section class="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item"><div class="faq-q">How do I remove the drums from a song?</div><div class="faq-a">Drop the song here, keep “Also split the drums and the bass” ticked and start. Under “More stems”, download “Without drums” as MP3 or WAV. It is free, with no account.</div></div>
+            <div class="faq-item"><div class="faq-q">Can I get only the drums?</div><div class="faq-a">Yes. “Drums” under “More stems” is the drum track on its own.</div></div>
+            <div class="faq-item"><div class="faq-q">Is my song uploaded to a server?</div><div class="faq-a">No. The separation model runs in your browser; only the model file is downloaded, once. The song never leaves your computer.</div></div>
+            <div class="faq-item"><div class="faq-q">Does it work on a phone?</div><div class="faq-a">The page works on a phone, but there it splits only the vocals and the instrumental, because the drums need more memory than a phone browser usually has. Use a computer to remove the drums.</div></div>
+            <div class="faq-item"><div class="faq-q">Why can I still hear some cymbals?</div><div class="faq-a">A separation model estimates the drums; it cannot know them exactly. Cymbals and reverb can leave faint traces, especially in live recordings. Cleaner, on a computer, leaves less.</div></div>
+        </section>
+    </div>
+
+    <footer class="at-footer">
+        <div class="at-footer-inner">
+            <nav class="at-footer-tools" aria-label="All tools"><a href="/converter/">Converter</a><a href="/voice-to-text/">Voice to Text</a><a href="/text-to-speech/">Text to Speech</a><a href="/audio-trimmer/">Trimmer</a><a href="/audio-speed-changer/">Speed Changer</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-joiner/">Joiner</a><a href="/audio-compressor/">Compressor</a><a href="/vocal-remover/">Vocal Remover</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
+            <p><a href="/">AudioTools.dev</a> — free, open-source audio tools that run in your browser. Built by <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a>.</p>
+            <p class="at-footer-meta"><a href="/about/">About</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
+            <p><a class="at-support" href="https://boosty.to/formeo" rel="noopener">Support the project on Boosty</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Models (MIT weights), checked by SHA-256. SCNet and SCNet-large are served from this site (see
+        // /vendor/neural/README.md) and run on the CPU. Mel-RoFormer (vocals SDR 12.1 against SCNet-large's 11.0 and
+        // SCNet's 9.9, as measured by @audio/neural-separate) is too big for this site and is written for the graphics card:
+        // it is fetched from Hugging Face and shown only with ?model=mel-roformer, until it has been tried on more GPUs.
+        const MODELS = {
+            scnet: { name: 'scnet', url: '/vendor/neural/scnet.int8.onnx', sha256: '3f049a0e4ce3c08264a6212a50445ba77f02a517cd4c6dc86cbe1ca130176d67', mb: 13, device: 'wasm',
+                note: 'This takes a few times longer than the song itself on a computer, and longer still on a phone. The first time, the separation model downloads once (13 MB).' },
+            // step 0.75: each sample in 1.33 segments, not 2 — 1.6× faster for 0.13 dB less (measured on a 20 s song with
+            // known stems: 294 s against 476 s, SDR 20.86 against 20.99); 1.0 was faster still but leaves no crossfade
+            'scnet-large': { name: 'scnet-large', step: 0.75, url: '/vendor/neural/scnet-large.int8.onnx', sha256: '7ab296cefe396a0ff651c3d08c969b6bb762f0e45ae517c1a3e9199872bb18d0', mb: 45, device: 'wasm',
+                note: 'Cleaner leaves less of the voice in the instrumental, but takes three to four times as long as Fast, and needs a computer with 8 GB of memory or more. The first time, its model downloads once (45 MB).' },
+            'mel-roformer': { name: 'mel-roformer', url: 'https://huggingface.co/audiojs/mel-roformer/resolve/c1aba02c00a0bee852d6754fe6ede8164f90a4b3/mel-roformer.fp16.onnx',
+                sha256: 'adcbbb826f12453fbb86652b503242d565a9c81cdef1bca2fe0e54752eba91ef', mb: 464, device: 'webgpu',
+                note: 'A test: the best model for vocals, on the graphics card. The first time it downloads 464 MB from Hugging Face. If it stalls, use Cleaner.' },
+        };
+        let MODEL = MODELS.scnet;
+        const quality = () => document.querySelector('input[name="quality"]:checked').value;
+        // Cleaner needs about 4 GB of memory while it works: not offered on phones and tablets
+        const bigMachine = !matchMedia('(pointer: coarse)').matches && !(navigator.deviceMemory && navigator.deviceMemory < 8);
+        document.getElementById('qLarge').hidden = !bigMachine;
+        if (new URLSearchParams(location.search).get('model') === 'mel-roformer' && navigator.gpu) document.getElementById('qRoformer').hidden = false;
+        document.querySelector('.quality').hidden = document.querySelectorAll('.q-opt:not([hidden])').length < 2;   // nothing to choose: no choice shown
+        // Drums, bass and other: SCNet computes them anyway; keeping them needs memory, so computers only, and not
+        // for Mel-RoFormer, which has vocals alone. The stem pages (/stem-splitter/, /drum-remover/) tick it in advance.
+        const stemsOpt = document.getElementById('stemsOpt'), stemsChk = document.getElementById('stemsChk');
+        const VIEW = document.body.dataset.view;   // 'stems' or 'nodrums' on the stem pages
+        const showStemsOpt = () => { stemsOpt.hidden = !bigMachine || quality() === 'mel-roformer'; };
+        showStemsOpt();
+        if (VIEW) stemsChk.checked = true;
+        document.querySelectorAll('input[name="quality"]').forEach((r) => r.addEventListener('change', () => {
+            document.getElementById('note').textContent = MODELS[quality()].note;
+            showStemsOpt();
+        }));
+        const RATE = 44100;   // SCNet's rate: the song is decoded at it, so nothing is resampled again
+
+        // Analytics: where people give up. Only the model, rough durations, the device type and the stage are sent —
+        // never the file name or anything from the song.
+        const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params); };
+        const DEVICE = matchMedia('(pointer: coarse)').matches ? 'mobile' : 'desktop';
+        const minutes = (s) => (s < 120 ? '<2' : s < 240 ? '2-4' : s < 360 ? '4-6' : s < 600 ? '6-10' : '10+');
+        const rtfBucket = (r) => (r < 1 ? '<1' : r < 2 ? '1-2' : r < 4 ? '2-4' : r < 8 ? '4-8' : '8+');
+        async function cached(m) {
+            try { return (await caches.match(new URL(m.url, location.href).href)) ? 'yes' : 'no'; } catch (e) { return 'no'; }
+        }
+
+        // While it works the tab title shows the progress, so the reader can switch tabs; when it is done in a hidden
+        // tab: a short tone, and a notification if they asked for one.
+        const TITLE = document.title;
+        const errorMsg = document.getElementById('errorMsg'), longHint = document.getElementById('longHint');
+        const previewBtn = document.getElementById('previewBtn'), notifyRow = document.getElementById('notifyRow');
+        let toneCtx = null;
+        function showError(text) { errorMsg.textContent = text; errorMsg.hidden = false; }
+        function announceDone() {
+            document.title = (document.hidden ? '✓ ' : '') + TITLE;
+            if (!document.hidden) return;
+            try {
+                const t = toneCtx.currentTime, o = toneCtx.createOscillator(), g = toneCtx.createGain();
+                o.frequency.value = 880;
+                g.gain.setValueAtTime(0.08, t);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+                o.connect(g).connect(toneCtx.destination);
+                o.start(t); o.stop(t + 0.4);
+            } catch (e) { /* no sound: the title still says it */ }
+            try { if (window.Notification && Notification.permission === 'granted') new Notification('Vocal Remover', { body: 'Your song is ready.' }); } catch (e) { /* Android needs a service worker for this */ }
+        }
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && !job) document.title = TITLE; });
+        document.getElementById('notifyBtn').addEventListener('click', () => {
+            Promise.resolve(Notification.requestPermission()).then(() => { notifyRow.hidden = true; });   // older Safari: a callback API
+        });
+        window.addEventListener('beforeunload', (e) => { if (job) { e.preventDefault(); e.returnValue = ''; } });
+        window.addEventListener('pagehide', () => {
+            if (job) track('vr_abandon', { model: MODEL.name, progress: job.start ? Math.floor(job.fraction * 4) * 25 + '%' : 'loading', device: DEVICE, preview: job.preview ? 'yes' : 'no' });
+        });
+
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const panel = document.getElementById('panel');
+        const runBtn = document.getElementById('runBtn');
+        const progressWrap = document.getElementById('progressWrap');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const result = document.getElementById('result');
+
+        let song = null, fileBase = 'song', worker = null, job = null, urls = [];
+        let res = null;   // the last result: { inst, voc } channels, { drums, bass, other } when split, preview or not
+
+        // Several CPU threads need cross-origin isolation, which only headers give: /coi-sw.js adds them. Browsers with
+        // COEP "credentialless" (Chromium, Firefox; window.chrome / window.netscape tell them apart from Safari) get it;
+        // the first visit reloads once, before a song is chosen. Safari runs on one thread.
+        // The script of a worker is served by the service worker whose scope covers the URL of that worker, and every
+        // worker of an isolated page needs the headers: the separation worker (/vocal-remover/) and the thread workers of
+        // ONNX Runtime (/vendor/neural/), so those scopes and the scope of every page built from this one (the stem
+        // pages, in either language) are registered from each of them.
+        const COI_SCOPES = ['/vocal-remover/', '/zh/vocal-remover/', '/stem-splitter/', '/zh/stem-splitter/', '/drum-remover/', '/zh/drum-remover/', '/vendor/neural/'];
+        if ('serviceWorker' in navigator && (window.chrome || window.netscape)) {
+            // listening before registering: the page can be claimed before all three registrations resolve
+            if (!crossOriginIsolated && !navigator.serviceWorker.controller)   // controlled yet not isolated: no reload loop
+                navigator.serviceWorker.addEventListener('controllerchange', () => { if (!song && !job) location.reload(); }, { once: true });
+            COI_SCOPES.forEach((scope) => navigator.serviceWorker.register('/coi-sw.js', { scope }).catch(() => {}));
+        }
+        // Threads only when the scripts every thread needs are served isolated; otherwise one thread.
+        async function threadCount() {
+            if (!crossOriginIsolated) return 1;
+            try {
+                const regs = await Promise.all(['/vocal-remover/', '/vendor/neural/'].map((s) => navigator.serviceWorker.getRegistration(s)));
+                if (!regs.every((r) => r && r.active)) return 1;
+            } catch (e) { return 1; }
+            // up to 8: the model's work splits well over threads (1.8× from one thread to two); one core is left for the page
+            const cores = navigator.hardwareConcurrency || 1;
+            return Math.max(1, Math.min(8, cores > 4 ? cores - 1 : cores));
+        }
+        const START_TIMEOUT = 45000;   // the model not started by then with threads: start it again on one thread
+
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); });
+        fileInput.addEventListener('change', () => { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+        const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+        const timeLeft = (s) => (s < 60 ? 'less than a minute left' : 'about ' + Math.round(s / 60) + ' min left');
+
+        async function handleFile(file) {
+            if (!file || job) return;
+            let buf;
+            errorMsg.hidden = true;
+            const next = document.getElementById('next-actions'); if (next) next.remove();
+            readingFile(dropZone, true);
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: RATE });
+                buf = await ctx.decodeAudioData(await file.arrayBuffer());
+                ctx.close();
+            } catch (e) {
+                showError('Could not read this file. Convert it to MP3 or WAV first, then try again.');
+                offerNext('vocal-remover', errorMsg, file, ['converter']);
+                track('vr_error', { model: '-', stage: 'decode', device: DEVICE });
+                return;
+            } finally {
+                readingFile(dropZone, false);
+            }
+            song = buf;
+            fileBase = (file.name || 'song').replace(/\.[^.]+$/, '');
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileMeta').textContent = fmt(buf.duration) + ' · ' + (file.size / 1048576).toFixed(1) + ' MB';
+            dropZone.classList.add('hidden');
+            panel.classList.remove('hidden');
+            result.classList.add('hidden');
+            runBtn.disabled = false;
+            previewBtn.hidden = buf.duration < 45;   // a short song is its own preview
+            previewBtn.disabled = false;
+            // On a phone a long song may run out of memory: say so before, with the ways around it
+            longHint.hidden = !(DEVICE === 'mobile' && buf.duration > 8 * 60);
+            if (!longHint.hidden) offerNext('vocal-remover', longHint, file, ['audio-trimmer']);
+            track('vr_file', { duration: minutes(buf.duration), device: DEVICE });
+        }
+
+        // fraction 0–1 fills the bar; null animates it (working, amount unknown)
+        function setProgress(text, fraction) {
+            progressWrap.classList.remove('hidden');
+            progressText.textContent = text;
+            progressBar.classList.toggle('indeterminate', fraction === null);
+            progressFill.style.width = fraction === null ? '' : Math.round(fraction * 100) + '%';
+            document.title = fraction === null ? TITLE : Math.round(fraction * 100) + '% · ' + TITLE;
+        }
+
+        // SCNet runs on the CPU (WebAssembly). Its LSTMs gain nothing on WebGPU (the package's own default), and on
+        // WebGPU the session could stall before the first part.
+        // preview: 30 seconds from about a third into the song (often a chorus), always with Fast
+        async function run(threads, preview) {
+            if (!song || job) return;
+            preview = preview === true;
+            runBtn.disabled = previewBtn.disabled = true;
+            errorMsg.hidden = true;
+            result.classList.add('hidden');
+            MODEL = preview ? MODELS.scnet : MODELS[quality()];
+            const stems = !preview && !stemsOpt.hidden && stemsChk.checked;
+            document.getElementById('retry').hidden = true;
+            toneCtx = toneCtx || new (window.AudioContext || window.webkitAudioContext)();   // made on the click, so it may play later
+            const from = preview ? Math.round(Math.max(0, Math.min(song.duration * 0.3, song.duration - 30)) * song.sampleRate) : 0;
+            const length = preview ? Math.min(song.length - from, 30 * song.sampleRate) : song.length;
+            job = { start: 0, fraction: 0, t0: Date.now(), preview, stems, seconds: length / song.sampleRate,
+                    threads: MODEL.device === 'webgpu' ? 1 : threads || await threadCount() };
+            const runInfo = { model: MODEL.name, duration: minutes(song.duration), device: DEVICE, preview: preview ? 'yes' : 'no', stems: stems ? 'yes' : 'no' };
+            cached(MODEL).then((c) => track('vr_start', { ...runInfo, threads: job ? job.threads : 0, cached: c }));
+            notifyRow.hidden = !(window.Notification && Notification.permission === 'default');
+            setProgress('Preparing…', null);
+            worker = worker || new Worker('/vocal-remover/separate-worker.js', { type: 'module' });
+            worker.onmessage = ({ data }) => {
+                if (data.type === 'download') {
+                    const mb = data.loaded / 1048576;
+                    setProgress(`Downloading the model (first time only): ${mb.toFixed(1)} of ${MODEL.mb} MB…`, Math.min(0.99, mb / MODEL.mb));
+                } else if (data.type === 'loading') {
+                    setProgress('Starting the model…', null);
+                    if (MODEL.device === 'webgpu') watch(GPU_STALL);
+                    else if (job.threads > 1) watch(START_TIMEOUT);
+                } else if (data.type === 'part') {
+                    clearTimeout(job.timer);
+                    if (MODEL.device === 'webgpu') watch(GPU_STALL);   // each part, too: a graphics card can stall mid-way
+                    if (!job.start) job.start = Date.now();
+                    job.fraction = data.done / data.total;
+                    const left = data.done ? (Date.now() - job.start) / data.done * (data.total - data.done) / 1000 : 0;
+                    setProgress(data.done ? `Separating… part ${data.done + 1} of ${data.total} · ${timeLeft(left)}` : `Separating… part 1 of ${data.total}`, data.done / data.total);
+                } else if (data.type === 'done') {
+                    track('vr_done', { ...runInfo, rtf: rtfBucket((Date.now() - job.t0) / 1000 / job.seconds) });
+                    job = null;
+                    showResult(data, preview);
+                    announceDone();
+                } else if (MODEL.device === 'webgpu') {   // the test model did not download or start: the best CPU model instead
+                    clearTimeout(job.timer);
+                    worker.terminate(); worker = null; job = null;
+                    useCpuModel();
+                    track('vr_fallback', { from: 'mel-roformer', to: quality() });
+                    run();
+                } else {
+                    track('vr_error', { model: MODEL.name, stage: data.stage, device: DEVICE });
+                    job = null;
+                    document.title = TITLE;
+                    progressWrap.classList.add('hidden');
+                    runBtn.disabled = previewBtn.disabled = false;
+                    showError('Separation failed: ' + data.message);
+                }
+            };
+            const channels = Array.from({ length: song.numberOfChannels }, (_, c) => song.getChannelData(c).slice(from, from + length));
+            worker.postMessage({ channels, sampleRate: song.sampleRate, model: MODEL, threads: job.threads, stems }, channels.map((c) => c.buffer));
+        }
+
+        // Nothing heard from the worker for a while: start again. Threads that never start → one thread; a graphics card
+        // that stalls → the best model for the CPU.
+        const GPU_STALL = 180000;
+        function watch(ms) {
+            clearTimeout(job.timer);
+            job.timer = setTimeout(() => {
+                if (!job) return;
+                const gpuStalled = MODEL.device === 'webgpu', preview = job.preview;
+                if (!gpuStalled && job.start) return;   // threads started fine
+                worker.terminate(); worker = null; job = null;
+                if (gpuStalled) useCpuModel();
+                track('vr_fallback', gpuStalled ? { from: 'mel-roformer', to: quality() } : { from: 'threads', to: 'one-thread' });
+                run(gpuStalled ? 0 : 1, preview);
+            }, ms);
+        }
+        function useCpuModel() {
+            const fallback = bigMachine ? 'scnet-large' : 'scnet';
+            document.querySelector(`input[name="quality"][value="${fallback}"]`).checked = true;
+            document.getElementById('note').textContent = MODELS[fallback].note;
+        }
+
+        // After Fast, one click runs the same song through Cleaner
+        document.getElementById('retryBtn').addEventListener('click', () => {
+            document.querySelector('input[name="quality"][value="scnet-large"]').checked = true;
+            document.getElementById('note').textContent = MODELS['scnet-large'].note;
+            run();
+        });
+
+        function toBuffer(channels) {
+            const b = new AudioBuffer({ length: channels[0].length, numberOfChannels: channels.length, sampleRate: song.sampleRate });
+            channels.forEach((c, i) => b.copyToChannel(c, i));
+            return b;
+        }
+
+        // One track in the result: its player gets the WAV, its button downloads MP3 or WAV
+        function showTrack(id, channels, name) {
+            const buffer = toBuffer(channels), wav = new Blob([encodeWAV(buffer)], { type: 'audio/wav' });
+            const url = URL.createObjectURL(wav);
+            urls.push(url);
+            document.getElementById(id + 'Audio').src = url;
+            const btn = document.getElementById(id + 'Btn'), format = document.getElementById('outFormat');
+            btn.onclick = () => { track('vr_download', { stem: id, format: format.value }); downloadAudio(buffer, wav, format, name, btn); };
+            return { buffer, wav, url, name };
+        }
+
+        function showResult(d, preview) {
+            urls.forEach((u) => URL.revokeObjectURL(u));
+            urls = [];
+            progressWrap.classList.add('hidden');
+            runBtn.disabled = previewBtn.disabled = false;
+            const base = fileBase + (preview ? '_preview' : '');
+            res = { inst: d.instrumental, voc: d.vocals, stems: d.drums ? d : null, base, shifted: null, built: false };
+            res.instTrack = showTrack('inst', d.instrumental, base + '_instrumental');
+            showTrack('voc', d.vocals, base + '_vocals');
+            resetMix();
+            document.getElementById('previewNote').hidden = !preview;
+            const box = document.getElementById('stemsBox');
+            box.open = false;
+            box.classList.toggle('hidden', !res.stems);
+            result.classList.remove('hidden');
+            if (res.stems && VIEW) box.open = true;   // the stem pages show them straight away
+            document.getElementById('retry').hidden = preview || !(MODEL.name === 'scnet' && bigMachine);
+            if (preview) return;   // a preview is not a result yet: no support line, no "continue with"
+            toolSuccess('vocal-remover', document.getElementById('outFormat').parentElement);
+            offerNext('vocal-remover', document.getElementById('outFormat').parentElement, new File([res.instTrack.wav], res.instTrack.name + '.wav', { type: 'audio/wav' }), ['audio-speed-changer', 'audio-trimmer']);
+        }
+
+        // Practice mix: instrumental + voice at the chosen level, in the chosen key. At 0% and key 0 it is the
+        // instrumental itself. A key change runs in /vocal-remover/pitch-worker.js; the last key is kept.
+        const mixAudio = document.getElementById('mixAudio'), voiceVol = document.getElementById('voiceVol'), keySel = document.getElementById('keySel');
+        const mixStatus = document.getElementById('mixStatus'), mixBtn = document.getElementById('mixBtn');
+        let pitchWorker = null, mix = null, mixUrl = null;
+        function setMix(url, buffer, wav) {
+            const t = mixAudio.currentTime, playing = !mixAudio.paused;
+            if (mixUrl && mixUrl !== res.instTrack.url) URL.revokeObjectURL(mixUrl);
+            mixUrl = url;
+            mixAudio.src = url;
+            mixAudio.addEventListener('loadedmetadata', () => { mixAudio.currentTime = t; if (playing) mixAudio.play(); }, { once: true });
+            mix = { buffer, wav };
+        }
+        function resetMix() {
+            voiceVol.value = 0; keySel.value = '0';
+            voiceVol.disabled = keySel.disabled = mixBtn.disabled = false;
+            document.getElementById('voiceOut').textContent = '0%';
+            mixStatus.textContent = '';
+            if (mixUrl) URL.revokeObjectURL(mixUrl);   // the previous result's
+            mixUrl = null;
+            setMix(res.instTrack.url, res.instTrack.buffer, res.instTrack.wav);
+        }
+        function shifted(r, k) {   // r: the result it is for, so a late answer never lands on a newer one
+            if (!k) return Promise.resolve({ inst: r.inst, voc: r.voc });
+            if (r.shifted && r.shifted.key === k) return Promise.resolve(r.shifted);
+            return new Promise((resolve) => {
+                pitchWorker = pitchWorker || new Worker('/vocal-remover/pitch-worker.js');
+                pitchWorker.onmessage = ({ data }) => {
+                    if (data.type !== 'done') return;
+                    r.shifted = { key: k, inst: data.tracks[0], voc: data.tracks[1] };
+                    resolve(r.shifted);
+                };
+                pitchWorker.postMessage({ tracks: [r.inst, r.voc], sampleRate: song.sampleRate, semitones: k });
+            });
+        }
+        async function renderMix() {
+            const v = +voiceVol.value, k = +keySel.value;
+            document.getElementById('voiceOut').textContent = v + '%';
+            if (!v && !k) { setMix(res.instTrack.url, res.instTrack.buffer, res.instTrack.wav); return; }
+            voiceVol.disabled = keySel.disabled = mixBtn.disabled = true;
+            if (k && !(res.shifted && res.shifted.key === k)) mixStatus.textContent = 'Changing the key…';
+            const r = res, { inst, voc } = await shifted(r, k), g = v / 100;
+            if (res !== r) return;   // a new result or a reset came in meanwhile
+            const buffer = toBuffer(inst.map((c, ch) => c.map((x, i) => x + g * voc[ch][i])));
+            const wav = new Blob([encodeWAV(buffer)], { type: 'audio/wav' });
+            setMix(URL.createObjectURL(wav), buffer, wav);
+            voiceVol.disabled = keySel.disabled = mixBtn.disabled = false;
+            mixStatus.textContent = '';
+        }
+        voiceVol.addEventListener('input', () => { document.getElementById('voiceOut').textContent = voiceVol.value + '%'; });
+        voiceVol.addEventListener('change', renderMix);
+        keySel.addEventListener('change', () => { track('vr_key', { semitones: keySel.value }); renderMix(); });
+        mixBtn.addEventListener('click', () => {
+            const v = +voiceVol.value, k = +keySel.value, format = document.getElementById('outFormat');
+            const name = res.base + '_mix_voice' + v + (k ? '_key' + (k > 0 ? '+' : '') + k : '');
+            track('vr_download', { stem: 'mix', format: format.value });
+            downloadAudio(mix.buffer, mix.wav, format, name, mixBtn);
+        });
+
+        // Drums, bass, other and the two "play along" tracks, made when the reader opens the list
+        const add3 = (a, b, c) => a.map((x, ch) => x.map((v, i) => v + b[ch][i] + c[ch][i]));
+        document.getElementById('stemsBox').addEventListener('toggle', (e) => {
+            if (!e.target.open || !res || !res.stems || res.built) return;
+            res.built = true;
+            const s = res.stems;
+            showTrack('drums', s.drums, res.base + '_drums');
+            showTrack('bass', s.bass, res.base + '_bass');
+            showTrack('other', s.other, res.base + '_other');
+            showTrack('nodrums', add3(s.vocals, s.bass, s.other), res.base + '_no_drums');
+            showTrack('nobass', add3(s.vocals, s.drums, s.other), res.base + '_no_bass');
+            track('vr_stems_open', { view: VIEW || 'tool' });
+        });
+
+        function encodeWAV(audioBuffer) {
+            const ch = audioBuffer.numberOfChannels, sr = audioBuffer.sampleRate, len = audioBuffer.length;
+            const ab = new ArrayBuffer(44 + len * ch * 2);
+            const view = new DataView(ab);
+            const s = (o, str) => { for (let i = 0; i < str.length; i++) view.setUint8(o + i, str.charCodeAt(i)); };
+            s(0, 'RIFF'); view.setUint32(4, 36 + len * ch * 2, true); s(8, 'WAVE'); s(12, 'fmt ');
+            view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, ch, true);
+            view.setUint32(24, sr, true); view.setUint32(28, sr * ch * 2, true); view.setUint16(32, ch * 2, true);
+            view.setUint16(34, 16, true); s(36, 'data'); view.setUint32(40, len * ch * 2, true);
+            const data = Array.from({ length: ch }, (_, c) => audioBuffer.getChannelData(c));
+            let offset = 44;
+            for (let i = 0; i < len; i++) {
+                for (let c = 0; c < ch; c++) {
+                    const v = Math.max(-1, Math.min(1, data[c][i]));
+                    view.setInt16(offset, v < 0 ? v * 0x8000 : v * 0x7FFF, true);
+                    offset += 2;
+                }
+            }
+            return ab;
+        }
+
+        function reset() {
+            if (job) { clearTimeout(job.timer); worker.terminate(); worker = null; job = null; }
+            if (pitchWorker) { pitchWorker.terminate(); pitchWorker = null; }
+            song = null; res = null;
+            urls.forEach((u) => URL.revokeObjectURL(u));
+            if (mixUrl) URL.revokeObjectURL(mixUrl);
+            urls = []; mixUrl = null;
+            ['instAudio', 'vocAudio', 'mixAudio', 'drumsAudio', 'bassAudio', 'otherAudio', 'nodrumsAudio', 'nobassAudio'].forEach((id) => { const a = document.getElementById(id); a.pause(); a.removeAttribute('src'); });
+            fileInput.value = '';
+            document.title = TITLE;
+            errorMsg.hidden = longHint.hidden = true;
+            panel.classList.add('hidden');
+            result.classList.add('hidden');
+            progressWrap.classList.add('hidden');
+            dropZone.classList.remove('hidden');
+            const next = document.getElementById('next-actions'); if (next) next.remove();
+        }
+    </script>
+    <script src="/audio-export.js"></script>
+    <script src="/support.js"></script>
+    <script src="/assistant.js"></script>
+</body>
+</html>
