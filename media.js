@@ -8,6 +8,8 @@ import {
 } from '/vendor/mediabunny/mediabunny.min.mjs';
 
 const V = '/vendor/mediabunny/';
+const ES = document.documentElement.lang.startsWith('es');
+const T = (en, es) => (ES ? es : en);
 const MP3_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
 const AAC_RATES = [44100, 48000];
 
@@ -24,7 +26,7 @@ const FORMATS = {
 const registered = {};
 function ensureEncoder(fmt) {
     const f = FORMATS[fmt];
-    if (!f) throw new Error('Unknown format: ' + fmt);
+    if (!f) throw new Error(T('Unknown format: ', 'Formato desconocido: ') + fmt);
     if (!f.register) return Promise.resolve();
     return (registered[fmt] ??= canEncodeAudio(f.codec).catch(() => false).then((ok) => ok || f.register()));
 }
@@ -43,7 +45,7 @@ const openInput = (file) => new Input({ source: new BlobSource(file), formats: A
 export async function probe(file) {
     const input = openInput(file);
     const track = await input.getPrimaryAudioTrack();
-    if (!track) throw new Error('No audio track in this file');
+    if (!track) throw new Error(T('No audio track in this file', 'Este archivo no contiene ninguna pista de audio'));
     return {
         duration: await input.computeDuration(),
         sampleRate: track.sampleRate,
@@ -58,14 +60,14 @@ export async function convertFile(file, { format, bitrate, sampleRate, onProgres
     await ensureEncoder(format);
     const input = openInput(file);
     const track = await input.getPrimaryAudioTrack();
-    if (!track) throw new Error('No audio track in this file');
+    if (!track) throw new Error(T('No audio track in this file', 'Este archivo no contiene ninguna pista de audio'));
     const output = new Output({ format: FORMATS[format].make(), target: new BufferTarget() });
     const conversion = await Conversion.init({
         input, output, tracks: 'primary',
         video: { discard: true },
         audio: { codec: FORMATS[format].codec, bitrate, forceTranscode: true, ...fit(format, sampleRate || track.sampleRate, track.numberOfChannels) },
     });
-    if (!conversion.isValid) throw new Error(conversion.discardedTracks.map((t) => t.reason).join(', ') || 'Cannot convert this file');
+    if (!conversion.isValid) throw new Error(conversion.discardedTracks.map((t) => t.reason).join(', ') || T('Cannot convert this file', 'No se puede convertir este archivo'));
     if (onProgress) conversion.onProgress = onProgress;
     await conversion.execute();
     return new Blob([output.target.buffer], { type: FORMATS[format].mime });

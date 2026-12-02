@@ -5,7 +5,8 @@
 // The file is read in pieces, so a long recording is never loaded whole; only its audio is kept.
 
 const ZH = () => document.documentElement.lang.startsWith('zh');
-const msg = (en, zh) => (ZH() ? zh : en);
+const ES = () => document.documentElement.lang.startsWith('es');
+const msg = (en, zh, es) => (ZH() ? zh : ES() ? es : en);
 
 // A program stream starts with a pack header: 00 00 01 BA
 export async function isMpegPs(file) {
@@ -43,7 +44,7 @@ export async function extractAudio(file, onProgress) {
         }
         if (id < 0xBB) { i += id === 0xB9 ? 4 : 1; continue; }   // end code, or not a packet: keep looking
         if (!(await need(6))) break;
-        const len = (buf[i + 4] << 8) | buf[i + 5];
+        const len = (buf[i + 4] << 8) | (buf[i + 5]);
         if (!(await need(6 + len))) break;
         if ((id >= 0xC0 && id <= 0xDF) || id === 0xBD) {   // MPEG audio, or private stream 1 (AC-3, LPCM, subtitles)
             const end = i + 6 + len;
@@ -88,8 +89,8 @@ export async function decodeMpegPs(file, ctx, onProgress) {
     const { audio, hasAc3 } = await extractAudio(file, onProgress);
     if (!audio.length) {
         throw new Error(hasAc3
-            ? msg("This MPEG file has AC-3 (Dolby Digital) sound, which the browser can't decode yet.", '此 MPEG 文件的声音是 AC-3（杜比数字）格式，浏览器暂时无法解码。')
-            : msg('No audio track was found in this MPEG file.', '此 MPEG 文件中没有找到音轨。'));
+            ? msg("This MPEG file has AC-3 (Dolby Digital) sound, which the browser can't decode yet.", '此 MPEG 文件的声音是 AC-3（杜比数字）格式，浏览器暂时无法解码。', 'Este archivo MPEG tiene sonido AC-3 (Dolby Digital), que el navegador todavía no puede decodificar.')
+            : msg('No audio track was found in this MPEG file.', '此 MPEG 文件中没有找到音轨。', 'No se encontró ninguna pista de audio en este archivo MPEG.'));
     }
     if (layerOf(audio) === 3) {
         try { return await ctx.decodeAudioData(audio.slice().buffer); } catch (e) { /* mpg123 below */ }
@@ -109,7 +110,7 @@ export async function decodeMpegPs(file, ctx, onProgress) {
             rate = r.sampleRate;
             channels = Math.max(channels, r.channelData.length);
         }
-        if (!total) throw new Error(msg('Could not decode the sound of this MPEG file.', '无法解码此 MPEG 文件的声音。'));
+        if (!total) throw new Error(msg('Could not decode the sound of this MPEG file.', '无法解码此 MPEG 文件的声音。', 'No se pudo decodificar el sonido de este archivo MPEG.'));
         const out = new AudioBuffer({ length: total, numberOfChannels: channels, sampleRate: rate });
         for (let c = 0; c < channels; c++) {
             const dst = out.getChannelData(c);
