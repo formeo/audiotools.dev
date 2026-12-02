@@ -44,7 +44,7 @@ export async function extractAudio(file, onProgress) {
         }
         if (id < 0xBB) { i += id === 0xB9 ? 4 : 1; continue; }   // end code, or not a packet: keep looking
         if (!(await need(6))) break;
-        const len = (buf[i + 4] << 8) | (buf[i + 5]);
+        const len = (buf[i + 4] << 8) | buf[i + 5];
         if (!(await need(6 + len))) break;
         if ((id >= 0xC0 && id <= 0xDF) || id === 0xBD) {   // MPEG audio, or private stream 1 (AC-3, LPCM, subtitles)
             const end = i + 6 + len;
