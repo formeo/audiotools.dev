@@ -1,0 +1,328 @@
+# AudioTools.dev — full text of the tool pages
+
+> Free, MIT-licensed audio tools that run in the browser: nothing is uploaded, no sign-up, no usage limits.
+> This file is generated from the pages by scripts/build_llms_full.py. The short index is https://audiotools.dev/llms.txt.
+
+## Vocal Remover
+
+https://audiotools.dev/vocal-remover/
+
+Split a song into the music and the vocals — for karaoke, practice or a remix. Runs on your device; the song is never uploaded
+
+Key facts:
+- What it does: Splits a song into the instrumental and the vocals; on a computer, also the drums, the bass and the rest.
+- Input: MP3, M4A, WAV, FLAC, OGG, or the soundtrack of a video.
+- Output: MP3 (192 kbps) or WAV, and a practice mix with the voice level and the key (±4 semitones) you choose.
+- Where it runs: In your browser, with ONNX Runtime Web (WebAssembly). The song is never uploaded.
+- Model: SCNet, open source with MIT weights, downloaded once: Fast 13 MB; Cleaner (SCNet-large) 45 MB, for computers with 8 GB of memory or more.
+- Limits: Takes a few times longer than the song on a computer, longer on a phone. On a phone, songs over about 8 minutes may run out of memory.
+
+Frequently asked questions:
+
+Q: How do I remove vocals from a song for free?
+A: Drop the song here and click Remove vocals. When it finishes, download the instrumental as MP3 or WAV. It is free, with no account and no limit.
+
+Q: Is my song uploaded to a server?
+A: No. The separation model runs in your browser; only the model file is downloaded, once. The song never leaves your device.
+
+Q: Can I get the vocals only (acapella)?
+A: Yes. You get two files: the instrumental and the vocals. Download either or both.
+
+Q: Does it work on a phone?
+A: Yes, in current Chrome and Safari, but it is several times slower than on a computer and needs free memory. For long songs, use a computer.
+
+Q: Why can I still hear some of the voice?
+A: A separation model estimates the voice; it cannot know it exactly. Reverb, backing vocals and loud notes can leave faint traces, especially in live or heavily processed recordings. Cleaner, on a computer, leaves less of the voice.
+
+Q: Is this a free alternative to Moises or LALAL.AI?
+A: Yes, for vocal removal. You get the instrumental and the acapella with no account, no song limit and no upload — the separation runs on your device. Paid services add more stem types and mobile apps; on a computer this page also splits the drums and the bass.
+
+Q: Can I separate the drums and the bass too?
+A: Yes, on a computer: tick “Also split the drums and the bass” before you start. You also get everything else on its own, and the song without the drums or without the bass, to play along. It takes the same time but more memory, so phones get vocals and music only.
+
+Q: Can I change the key of the instrumental?
+A: Yes. In the practice mix under the results, move the key up or down by up to four semitones, keep a little of the original voice as a guide if you like, and download the mix. The tempo stays the same.
+
+## Audio Converter Online
+
+https://audiotools.dev/converter/
+
+Convert audio, or the soundtrack of a video, to MP3, M4A, WAV or FLAC right in your browser. No upload, no registration, 100% free.
+
+Key facts:
+- What it does: Converts audio, or the soundtrack of a video, to another format. Several files at once, saved one by one or as a ZIP.
+- Input: MP3, M4A, AAC, WAV, FLAC, OGG and WebM audio; MP4, MOV, MKV, WebM and MPEG video.
+- Output: MP3 or M4A at 128–320 kbps; WAV or FLAC, lossless.
+- Where it runs: In your browser, with its built-in codecs and WebAssembly. Files are never uploaded.
+- Offline: Works offline once the page and its encoders have loaded.
+- Limits: AC-3 (DVD) sound is not supported. Older browsers handle files up to about 100–200 MB.
+
+Frequently asked questions:
+
+Q: Is my audio file uploaded to a server?
+A: No. All conversion happens directly in your browser, using its built-in codecs and WebAssembly. Your files never leave your device. There is no server-side processing — check the network tab in DevTools to verify.
+
+Q: How is this different from converters that upload your file?
+A: Upload converters send the file to their server, convert it there and send it back. Here the conversion runs in your browser, so the file stays on your device, with no size quota, no queue and no account. The speed depends on your device: a long video takes longer on an old phone than on a computer.
+
+Q: What is the maximum file size?
+A: The converter reads the file in pieces instead of loading it whole, so large audio files and long videos work in current browsers. Older browsers decode the whole file in memory, which limits them to roughly 100–200 MB. For very large files, consider using our CLI tool: go-audio-converter — a pure Go converter with no file size limits.
+
+Q: What audio quality can I expect?
+A: WAV and FLAC are lossless: FLAC keeps the same sound in a file about half the size. MP3 and M4A at 192 kbps sound high quality for most uses, and you can choose up to 320 kbps.
+
+Q: Can I convert several files at once?
+A: Yes. Drop or select several files: they are converted one after another, and you can download each one or all of them as a ZIP.
+
+Q: Does it work offline?
+A: The converter works offline once the page and its encoders have loaded. Bookmark this page for quick access.
+
+Q: Can I use a command-line tool instead?
+A: Yes! Our open source go-audio-converter is a pure Go audio converter — no FFmpeg, no CGO, single binary. It supports WAV, MP3, FLAC conversion and runs on any platform including as WebAssembly.
+
+## Voice to Text
+
+https://audiotools.dev/voice-to-text/
+
+Turn recordings, voice messages and live speech into text — free, with private on-device transcription
+
+Key facts:
+- What it does: Turns audio files, recordings and voice messages into text; live dictation writes down speech as you talk.
+- Input: Audio and video files, a recording from the microphone, WhatsApp and Telegram voice messages (.opus, .ogg).
+- Output: Text to copy, a .txt file, or .srt subtitles with timestamps.
+- Where it runs: Private mode: Whisper in your browser (WebAssembly, or WebGPU when available); the audio is never uploaded. Live dictation uses the browser’s speech engine, which in Chrome and Safari sends audio to Google or Apple.
+- Model: OpenAI Whisper (MIT license), downloaded once and kept by the browser: Base about 80 MB, Small about 250 MB (more with WebGPU), Turbo about 1.6 GB (WebGPU only). Where Hugging Face is unreachable, Base loads from AudioTools.dev.
+- Languages: About 100 in Private mode; 60+ in live dictation, depending on the browser.
+
+Frequently asked questions:
+
+Q: How do I convert a voice recording to text?
+A: Choose the language, click “Transcribe file” in Private mode and pick the recording. Whisper transcribes it in your browser, then you can copy the text or download it as a .txt file.
+
+Q: Can I transcribe WhatsApp or Telegram voice messages?
+A: Yes. Save the voice message from the chat (an .opus or .ogg file) and open it with “Transcribe file”. It is transcribed on your device and never uploaded.
+
+Q: Is my voice data sent to a server?
+A: Not in Private mode: Whisper runs in your browser and your audio never leaves your device. Live dictation uses the browser's speech engine, which in Chrome and Safari sends audio to Google or Apple. AudioTools.dev has no backend and stores nothing.
+
+Q: How is this different from transcription services that upload your audio?
+A: Those services send the recording to their servers. In Private mode, Whisper runs in your browser, so the audio stays on your device, with no account and no limit on minutes. The model downloads once (80–250 MB), and on a slow or old device transcription takes longer than on a server.
+
+Q: Is it free? Is there a length limit?
+A: It is free with no limits. Long recordings simply take longer, depending on your device and the model you choose.
+
+Q: Which languages are supported?
+A: Private mode (Whisper) understands about 100 languages. Live dictation supports 60+ languages; the list depends on your browser.
+
+Q: Does it work on mobile?
+A: Yes. Both modes work in Chrome on Android and Safari on iPhone. Private mode downloads the model once (80–250 MB), so use Wi-Fi the first time.
+
+Q: How accurate is the transcription?
+A: For clear speech, Base is good enough for notes and drafts. Small makes noticeably fewer mistakes, especially in languages other than English, and Turbo (on a computer with WebGPU) is the most accurate. Background noise, music and several people talking at once lower accuracy.
+
+## Text to Speech
+
+https://audiotools.dev/text-to-speech/
+
+Convert text to natural speech in 50+ languages — free, no sign-up, runs in your browser
+
+Key facts:
+- What it does: Reads text aloud, with adjustable speed and pitch.
+- Voices: The voices of your browser and operating system; Chrome usually offers 50+ in many languages. Nothing is downloaded.
+- Where it runs: Web Speech Synthesis API. System voices run on your device; voices marked “online”, such as Chrome’s Google voices, are processed by the browser vendor.
+- Output: Plays through your speakers. Saving the speech as an audio file is not available.
+- Price: Free, with no sign-up and no length limit.
+
+Frequently asked questions:
+
+Q: Is this text-to-speech tool free?
+A: Yes, completely free with no limits. It uses your browser's built-in Speech Synthesis API, so there are no server costs and no restrictions on usage.
+
+Q: Can I download the speech as an audio file?
+A: The Web Speech Synthesis API plays audio directly through your speakers. For downloadable audio, you can use screen recording software to capture the output. We may add a download feature in a future update.
+
+Q: Which voices and languages are available?
+A: Available voices depend on your browser and operating system. Chrome typically offers the most voices (50+), followed by Safari and Edge. Windows, macOS, and Android each provide their own set of system voices.
+
+Q: Is my text sent to a server?
+A: Not to us: AudioTools.dev has no backend. System voices run on your device; voices marked “online”, such as Chrome's “Google” voices, are processed by the browser vendor, so pick a system voice for full privacy.
+
+## Audio Speed Changer
+
+https://audiotools.dev/audio-speed-changer/
+
+Slow down or speed up any audio file — MP3, M4A, WAV — without changing the pitch
+
+Key facts:
+- What it does: Slows down or speeds up audio from 0.25× to 4× and keeps the pitch (WSOLA time-stretching).
+- Input: MP3, M4A/AAC, WAV, FLAC, OGG, WebM.
+- Output: MP3 (192 kbps) or WAV.
+- Where it runs: In your browser, with the Web Audio API. The file is never uploaded.
+
+Frequently asked questions:
+
+Q: How do I slow down an audio file without changing the pitch?
+A: Drop the file here, choose a speed below 1x (for example 0.75x) and click Apply & Process. WSOLA time-stretching keeps the original pitch; download the result as MP3 or WAV.
+
+Q: Can I slow down an M4A or WAV file?
+A: Yes. MP3, M4A/AAC, WAV, FLAC, OGG and WebM all work. The result is saved as MP3 or WAV.
+
+Q: What speed is best for learning a song?
+A: Start at 0.5x–0.75x and raise the speed as the part becomes comfortable. The pitch stays the same, so you can play along in the original key.
+
+Q: Can I speed up a podcast or voice message?
+A: Yes. Choose 1.25x–2x and download the result. A 60-minute recording takes 40 minutes at 1.5x.
+
+Q: Is my audio uploaded?
+A: No. Everything happens in your browser using the Web Audio API.
+
+## Slowed + Reverb
+
+https://audiotools.dev/slowed-reverb/
+
+Make slowed + reverb, sped-up and nightcore versions of a song — hear every change as you make it, nothing uploaded
+
+Key facts:
+- What it does: Makes slowed + reverb, sped-up and nightcore versions of a song; speed, reverb and room size change while it plays.
+- Settings: Speed 0.5×–1.5×, and the pitch follows the speed, as on a record. Reverb 0–100%, room 1–8 seconds.
+- Input: MP3, M4A, WAV, FLAC, OGG, or the soundtrack of a video.
+- Output: MP3 (192 kbps) or WAV.
+- Where it runs: In your browser, with the Web Audio API. The song is never uploaded.
+
+Frequently asked questions:
+
+Q: How do I make a slowed and reverb song?
+A: Drop the song on this page, click the “Slowed + reverb” preset, listen and adjust the speed and reverb, then click “Make the file” and download the MP3 or WAV.
+
+Q: What speed is used for slowed + reverb?
+A: Usually 0.8× to 0.9×. The preset uses 0.85× with 35% reverb in a 4-second room; slower than 0.75× starts to sound muddy.
+
+Q: Can I make a sped-up or nightcore version?
+A: Yes. Choose “Sped up” (1.25×) or “Nightcore” (1.3× with a little reverb), or set any speed up to 1.5×.
+
+Q: Does slowing the song down change its pitch?
+A: Yes, on purpose: the pitch follows the speed, as on a record. To slow a song down without changing the pitch, use the audio speed changer.
+
+Q: Is my song uploaded?
+A: No. Everything happens in your browser using the Web Audio API; the song never leaves your device.
+
+Q: Can I post the result on TikTok or YouTube?
+A: The file is yours to save and play. Whether you may publish it depends on the rights to the original song, as with any remix.
+
+## Audio Trimmer
+
+https://audiotools.dev/audio-trimmer/
+
+Cut and trim audio files in your browser — visual waveform, no upload, 100% private
+
+Key facts:
+- What it does: Cuts a part out of an audio file: drag the handles on the waveform or type exact times, listen, then save.
+- Input: Any format your browser plays: MP3, WAV, FLAC, OGG, AAC, M4A, WebM.
+- Output: MP3 (192 kbps) or WAV.
+- Where it runs: In your browser, with the Web Audio API. The file is never uploaded.
+
+Frequently asked questions:
+
+Q: How do I trim an audio file online?
+A: Drop or select your file, drag the blue start and red end handles on the waveform, then click "Cut & Download". The trimmed file saves as MP3 or WAV.
+
+Q: Is my audio uploaded to a server?
+A: No. Everything runs in your browser using Web Audio API. Your file stays on your device at all times.
+
+Q: What formats can I trim?
+A: Any format your browser supports: MP3, WAV, FLAC, OGG, AAC, M4A, WebM. Output is MP3 or WAV.
+
+## Audio Joiner Online
+
+https://audiotools.dev/audio-joiner/
+
+Join MP3s, voice messages and other audio into one track — reorder, crossfade, no upload
+
+Key facts:
+- What it does: Joins audio files one after another into one track, in the order you set, with an optional crossfade of up to 3 seconds.
+- Input: MP3, WAV, M4A, FLAC, OGG and Opus, mixed in any combination.
+- Output: MP3 (192 kbps) or WAV.
+- Where it runs: In your browser, with the Web Audio API. Files are never uploaded.
+- Limits: No fixed number of files: your device’s memory is the limit. Playing two files at the same time (overlay) is not available.
+
+Frequently asked questions:
+
+Q: How do I merge MP3 files into one?
+A: Add the MP3 files, arrange them in order, optionally set a crossfade, then click Merge & Download. You get one MP3 or WAV file, made in your browser.
+
+Q: How do I combine two audio files?
+A: Add both files, put them in the order you want and click Merge & Download: the second file plays right after the first. A crossfade blends the end of the first into the start of the second.
+
+Q: Can I overlay two audio files so they play at the same time?
+A: Not yet. Audio Joiner plays files one after another; mixing tracks on top of each other, such as a voice over music, is not available yet.
+
+Q: Can I merge different formats?
+A: Yes. MP3, WAV, M4A, FLAC, OGG and Opus can be mixed in one merge. Each file is decoded by your browser and the result is saved as MP3 or WAV.
+
+Q: Can I combine WhatsApp or Telegram voice messages?
+A: Yes. Save the voice messages from the chat (they are .opus or .ogg files) and add them here. Chrome, Edge and Firefox play these files; some older Safari versions do not.
+
+Q: Does merging reduce audio quality?
+A: Saving as WAV keeps the decoded audio unchanged. Saving as MP3 re-encodes it at 192 kbps, which sounds the same as the original for speech and most music.
+
+Q: Is there a limit on the number of files?
+A: No fixed limit. The only limit is your device's memory, since all tracks are held in it while merging.
+
+Q: Is my audio uploaded?
+A: No. All merging happens in your browser using the Web Audio API.
+
+## Compress Audio Files
+
+https://audiotools.dev/audio-compressor/
+
+Make MP3, WAV and other audio files smaller — choose the bitrate, see the size first, no upload
+
+Key facts:
+- What it does: Makes audio files smaller by re-encoding them to MP3, and shows the expected size first. One file or a batch, saved as a ZIP.
+- Input: MP3, WAV, M4A, FLAC, OGG.
+- Output: MP3 at 64–320 kbps; the sample rate kept, or 44.1, 22.05 or 16 kHz.
+- Typical size: About 1 MB per minute at 128 kbps, 0.5 MB per minute at 64 kbps.
+- Where it runs: In your browser, with the LAME MP3 encoder compiled to WebAssembly. Files are never uploaded.
+
+Frequently asked questions:
+
+Q: How do I reduce the size of an MP3 file?
+A: Re-encode it at a lower bitrate. Drop the MP3 here, pick 128 kbps or 64 kbps, and download the smaller file. Lowering the sample rate to 22050 Hz shrinks voice recordings further.
+
+Q: How much smaller will my file be?
+A: About 1 MB per minute at 128 kbps and 0.5 MB per minute at 64 kbps. A WAV file usually becomes 5 to 20 times smaller. The tool shows the estimate before you compress.
+
+Q: Does compression affect quality?
+A: Lossy compression removes some data. At 192 kbps or higher, most listeners cannot tell the difference from the original; for speech, 64 kbps is enough.
+
+Q: Can I compress several files at once?
+A: Yes. Drop several files: all of them are compressed with the same settings, and you can download each one or all of them as a ZIP.
+
+Q: Which sample rate should I use for voice?
+A: 22050 Hz keeps speech clear and makes the file smaller. 16000 Hz is the smallest and still fine for speech, but not for music.
+
+Q: Is my audio uploaded?
+A: No. All compression happens in your browser.
+
+## Volume Booster
+
+https://audiotools.dev/volume-booster/
+
+Increase, decrease, or normalize audio volume — with a visual level meter, no upload
+
+Key facts:
+- What it does: Raises or lowers the volume by up to 500%, or normalizes the loudest peak to −1 dBFS without clipping.
+- Input: Audio files your browser plays: MP3, WAV, M4A, FLAC, OGG and others.
+- Output: MP3 (192 kbps) or WAV.
+- Where it runs: In your browser, with the Web Audio API. The file is never uploaded.
+
+Frequently asked questions:
+
+Q: How much can I boost audio volume?
+A: Up to 500% (5x). For best results use Normalize, which finds the optimal level without clipping.
+
+Q: What is audio normalization?
+A: It analyzes the peak volume and scales the file so the loudest part reaches a target level (−1 dBFS), maximizing loudness without distortion.
+
+Q: Is my audio uploaded?
+A: No. Everything happens in your browser using the Web Audio API.
