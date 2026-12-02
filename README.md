@@ -17,6 +17,7 @@ Privacy-first audio tools that run entirely in your browser. No uploads, no acco
 | **Audio Joiner** | [/audio-joiner/](https://audiotools.dev/audio-joiner/) | Web Audio API, crossfade |
 | **Audio Compressor** | [/audio-compressor/](https://audiotools.dev/audio-compressor/) | Web Audio API + Mediabunny MP3 |
 | **Vocal Remover** | [/vocal-remover/](https://audiotools.dev/vocal-remover/) | SCNet, or SCNet-large as "Cleaner" on computers (MIT weights), via [@audio/neural-separate](https://github.com/audiojs/neural) on ONNX Runtime Web (WebAssembly) |
+| **Stem Splitter / Drum Remover** | [/stem-splitter/](https://audiotools.dev/stem-splitter/), [/drum-remover/](https://audiotools.dev/drum-remover/) | The Vocal Remover with drums, bass and other kept (built by `scripts/build_landing.py`); practice mix key change in `vocal-remover/pitch-worker.js` (WSOLA + resampling) |
 | **Slowed + Reverb** | [/slowed-reverb/](https://audiotools.dev/slowed-reverb/) | Web Audio API: playback rate (pitch follows) and a ConvolverNode with a generated room |
 
 Chinese pages: [/zh/](https://audiotools.dev/zh/) and a /zh/ version of every tool, for example [/zh/converter/](https://audiotools.dev/zh/converter/) and [/zh/voice-to-text/](https://audiotools.dev/zh/voice-to-text/).
@@ -70,7 +71,7 @@ audiotools.dev/
 - CI (`.github/workflows/seo-check.yml`) runs `scripts/seo_sync.py --check` and fails if the markup and the visible FAQ drift apart.
 - `python3 scripts/build_zh.py` rebuilds the Chinese tool pages (all tools except the converter, which is maintained by hand) from the English ones with the translation tables in the script, and keeps hreflang, the 中文/EN switch and the Chinese navigation in step. It stops if an English string it translates has changed, and runs `scripts/seo_sync.py` at the end.
 - `python3 scripts/nav.py` writes the navigation of every page, English and Chinese: the bar with the main tools, the "Tools" menu with all of them and the footer's list of tools (on phones only the logo, the language switch and the menu are left). `build_zh.py` and `build_landing.py` run it; CI runs `nav.py --check`. To add a tool, add it to `TOOLS` and `FOOTER` there.
-- `python3 scripts/build_landing.py` rebuilds the format pages (`/mp4-to-mp3/`, `/video-to-mp3/`, `/mp3-to-wav/`, `/wav-to-mp3/` and their `/zh/` versions) from the converter pages: same code, own copy and FAQ, output format preselected via `<body data-default-format>`. Run it after changing a converter page; it also refreshes the "Popular conversions" links on the converters and runs `seo_sync.py`.
+- `python3 scripts/build_landing.py` rebuilds the format pages (`/mp4-to-mp3/`, `/video-to-mp3/`, `/mp3-to-wav/`, `/wav-to-mp3/` and their `/zh/` versions) from the converter pages, and the stem pages (`/stem-splitter/`, `/drum-remover/` and their `/zh/` versions) from the Vocal Remover pages (run `build_zh.py` first): same code, own copy and FAQ, output format preselected via `<body data-default-format>`. Run it after changing a converter page; it also refreshes the "Popular conversions" links on the converters and runs `seo_sync.py`.
 - Social preview images live in `og/` (1200×630, one per tool).
 
 ## Deployment

@@ -6,6 +6,10 @@
 Each page is the converter page (converter/index.html or zh/converter/index.html) with its own head, heading,
 text and FAQ, and the output format chosen in advance (<body data-default-format>). The converter code is not
 copied by hand: after changing the converter, run this script again.
+
+The stem pages (/stem-splitter/, /drum-remover/ and their /zh/ versions) are built the same way from the Vocal
+Remover (vocal-remover/index.html and zh/vocal-remover/index.html, so run build_zh.py first), with "Also split the
+drums and the bass" ticked and the stems opened after the result (<body data-view>).
 """
 import re
 import subprocess
@@ -362,6 +366,201 @@ def build(slug, lang):
     print('built', out.relative_to(ROOT))
 
 
+# ---------- stem pages: the Vocal Remover with drums and bass split ----------
+
+STEM_PAGES = {
+'stem-splitter': {'view': 'stems', 'en': {
+    'title': 'Stem Splitter Online — Free, No Upload | AudioTools.dev',
+    'description': 'Split a song into vocals, drums, bass and the rest in your browser. Free, no account, no upload — the song never leaves your computer.',
+    'keywords': 'stem splitter, stem separator, split song into stems, separate drums bass vocals, music stem separation, stem splitter online free, no upload',
+    'og_title': 'Stem Splitter — Vocals, Drums, Bass, No Upload',
+    'app': 'Stem Splitter',
+    'h1': 'Stem Splitter',
+    'lead': 'Split a song into vocals, drums, bass and the rest — on your computer, without uploading it.',
+    'body': """<h2>Split a song into stems, free and without uploading it</h2>
+            <p>Stem Splitter separates a song into four parts: the vocals, the drums, the bass and everything else (guitars, keys, strings). It runs SCNet, an open-source separation model trained on the MUSDB18 music collection, in your browser. The song stays on your computer: nothing is uploaded, there is no account and no limit on the number of songs.</p>
+            <h3>How to split a song into stems</h3>
+            <ol>
+                <li>Drop a song on the box above: MP3, M4A, WAV, FLAC, OGG, or a video.</li>
+                <li>Keep “Also split the drums and the bass” ticked and click “Remove vocals”. The first time, the model downloads once (13 MB).</li>
+                <li>Open “More stems” under the results and download the parts you need, as MP3 or WAV.</li>
+            </ol>
+            <h3>What you get</h3>
+            <ul>
+                <li><strong>Vocals</strong> and the <strong>instrumental</strong> — the voice alone and the song without it.</li>
+                <li><strong>Drums</strong>, <strong>bass</strong> and <strong>other</strong> — each part on its own, for remixes, samples or learning a part.</li>
+                <li><strong>Without drums</strong> and <strong>without bass</strong> — the song with one part taken out, to play that part along.</li>
+            </ul>
+            <h3>Computer or phone?</h3>
+            <p>Keeping four parts of a whole song needs more memory than the vocals alone, so the drums and the bass are split on computers; on a phone this page makes the vocals and the instrumental. The time is the same as for the vocals alone: the model works out all four parts in every pass anyway, and the page keeps them instead of discarding them.</p>
+            <h3>How clean are the stems?</h3>
+            <p>A separation model estimates each part, so a stem can keep faint traces of the others, most often on loud passages, in live recordings and in heavily processed mixes. Everything the model does not count as vocals, drums or bass goes to “other”. For less bleed, choose <strong>Cleaner</strong> (SCNet-large); it takes three to four times as long.</p>
+            <h3>Privacy</h3>
+            <p>The song is decoded and split in your browser with ONNX Runtime Web; only the model file is downloaded, once. AudioTools.dev has no server that could receive your audio.</p>""",
+    'faq': [('How do I split a song into stems for free?', 'Drop the song here, keep “Also split the drums and the bass” ticked and start. Under the results, open “More stems” and download the vocals, drums, bass and the rest as MP3 or WAV. It is free, with no account.'),
+            ('Is my song uploaded to a server?', 'No. The separation model runs in your browser; only the model file is downloaded, once. The song never leaves your computer.'),
+            ('Which stems do I get?', 'Vocals, drums, bass and other (everything else), plus the instrumental and the song without the drums or without the bass.'),
+            ('Does it work on a phone?', 'The page works on a phone, but there it splits only the vocals and the instrumental: four parts of a whole song need more memory than a phone browser usually has. Use a computer for the drums and the bass.'),
+            ('Can I get the guitar or the piano on its own?', 'No. The model knows four sources: vocals, drums, bass and other. Guitar, piano, strings and synths all go to “other”.')],
+}, 'zh': {
+    'title': '音轨分离 — 免费分离人声、鼓和贝斯，无需上传 | AudioTools.dev',
+    'description': '在浏览器中把歌曲分离为人声、鼓、贝斯和其他乐器。免费、无需账号、无需上传——歌曲不会离开您的电脑。',
+    'keywords': '音轨分离, 歌曲分轨, 分离鼓, 分离贝斯, 人声分离, 伴奏提取, 在线分轨, 免费, 无需上传',
+    'og_title': '音轨分离 — 人声、鼓、贝斯，无需上传',
+    'app': '音轨分离',
+    'h1': '音轨分离',
+    'lead': '把歌曲分成人声、鼓、贝斯和其他乐器——在您的电脑上完成，无需上传。',
+    'body': """<h2>免费分离歌曲音轨，无需上传</h2>
+            <p>音轨分离会把一首歌分成四部分：人声、鼓、贝斯和其余所有乐器（吉他、键盘、弦乐等）。它在浏览器中运行在 MUSDB18 音乐数据集上训练的开源分离模型 SCNet。歌曲始终留在您的电脑上：不上传任何内容，无需账号，歌曲数量不限。</p>
+            <h3>如何把歌曲分离成音轨</h3>
+            <ol>
+                <li>把歌曲拖到上面的框中：MP3、M4A、WAV、FLAC、OGG 或视频。</li>
+                <li>保持勾选“同时分离鼓和贝斯”，点击“消除人声”。首次使用时会下载一次模型（13 MB）。</li>
+                <li>在结果下方展开“更多音轨”，把需要的部分下载为 MP3 或 WAV。</li>
+            </ol>
+            <h3>您会得到什么</h3>
+            <ul>
+                <li><strong>人声</strong>和<strong>伴奏</strong>——单独的人声，以及去掉人声的歌曲。</li>
+                <li><strong>鼓</strong>、<strong>贝斯</strong>和<strong>其他</strong>——每个部分单独一轨，可用于混音、采样或扒谱。</li>
+                <li><strong>去掉鼓</strong>和<strong>去掉贝斯</strong>——去掉其中一个部分的歌曲，方便跟着演奏。</li>
+            </ul>
+            <h3>电脑还是手机？</h3>
+            <p>保留整首歌的四个部分比只保留人声需要更多内存，所以鼓和贝斯只在电脑上分离；在手机上，本页面只生成人声和伴奏。所需时间与只分离人声相同：模型每一次计算本来就会得出全部四个部分，页面只是把它们保留下来，而不是丢掉。</p>
+            <h3>分离得有多干净？</h3>
+            <p>分离模型只能估计每个部分，所以某一轨可能残留其他部分的轻微痕迹，常见于响亮的段落、现场录音和经过大量处理的混音。模型不认为是人声、鼓或贝斯的声音都会归入“其他”。想减少串音，请选择<strong>更干净</strong>（SCNet-large），用时约为三到四倍。</p>
+            <h3>隐私</h3>
+            <p>歌曲在您的浏览器中用 ONNX Runtime Web 解码和分离，只会下载一次模型文件。AudioTools.dev 没有可以接收您音频的服务器。</p>""",
+    'faq': [('如何免费把歌曲分离成音轨？', '把歌曲拖到这里，保持勾选“同时分离鼓和贝斯”，然后开始。在结果下方展开“更多音轨”，把人声、鼓、贝斯和其他乐器下载为 MP3 或 WAV。完全免费，无需账号。'),
+            ('我的歌曲会上传到服务器吗？', '不会。分离模型在您的浏览器中运行，只会下载一次模型文件。歌曲绝不离开您的电脑。'),
+            ('会得到哪些音轨？', '人声、鼓、贝斯和其他（其余所有乐器），以及伴奏和去掉鼓或去掉贝斯的版本。'),
+            ('手机上能用吗？', '页面在手机上可以使用，但只分离人声和伴奏：整首歌的四个部分需要的内存通常超过手机浏览器所能提供的。要分离鼓和贝斯，请用电脑。'),
+            ('能单独分离吉他或钢琴吗？', '不能。模型只认识四种来源：人声、鼓、贝斯和其他。吉他、钢琴、弦乐和合成器都归入“其他”。')],
+}},
+'drum-remover': {'view': 'nodrums', 'en': {
+    'title': 'Drum Remover — Remove Drums from a Song, Free | AudioTools.dev',
+    'description': 'Remove the drums from any song to play along, or keep the drums alone. Free, no account, no upload — the song is split on your computer.',
+    'keywords': 'drum remover, remove drums from song, drumless track, drumless backing track, extract drums from song, drum isolation, play along drums, no upload',
+    'og_title': 'Drum Remover — Drumless Tracks, No Upload',
+    'app': 'Drum Remover',
+    'h1': 'Drum Remover',
+    'lead': 'Take the drums out of a song to play along — or keep only the drums. On your computer, never uploaded.',
+    'body': """<h2>Make a drumless track, free and without uploading the song</h2>
+            <p>Drum Remover splits a song with SCNet, an open-source separation model, and gives you the song without its drums — a backing track for drummers — and the drums on their own. The vocals, the bass and the rest come as separate files too. It runs in your browser, so the song never leaves your computer; there is no account and no limit on the number of songs.</p>
+            <h3>How to remove the drums from a song</h3>
+            <ol>
+                <li>Drop a song on the box above: MP3, M4A, WAV, FLAC, OGG, or a video.</li>
+                <li>Keep “Also split the drums and the bass” ticked and click “Remove vocals”: the same pass separates the drums. The first time, the model downloads once (13 MB).</li>
+                <li>Under “More stems”, play or download “Without drums”, or the drums alone, as MP3 or WAV.</li>
+            </ol>
+            <h3>What drummers use it for</h3>
+            <ul>
+                <li><strong>Playing along</strong> — the drumless track keeps the vocals, the bass and the other instruments, so you take the drummer’s place.</li>
+                <li><strong>Learning a part</strong> — the drums alone are easier to follow. To slow them down without changing the pitch, continue in the <a href="/audio-speed-changer/">audio speed changer</a>.</li>
+                <li><strong>Covers and lessons</strong> — record yourself over the original band, or show a pupil the part on its own.</li>
+            </ul>
+            <h3>Computer or phone?</h3>
+            <p>Splitting the drums keeps four parts of the whole song in memory, so it runs on computers; on a phone this page makes the vocals and the instrumental only. On a computer it takes as long as removing the vocals: the model works out all four parts in every pass anyway.</p>
+            <h3>How clean is it?</h3>
+            <p>A separation model estimates the drums, so faint cymbals or reverb can stay in the drumless track, most often in live recordings and heavily processed mixes. For less of them, choose <strong>Cleaner</strong> (SCNet-large); it takes three to four times as long.</p>
+            <h3>Privacy</h3>
+            <p>The song is decoded and split in your browser with ONNX Runtime Web; only the model file is downloaded, once. AudioTools.dev has no server that could receive your audio.</p>""",
+    'faq': [('How do I remove the drums from a song?', 'Drop the song here, keep “Also split the drums and the bass” ticked and start. Under “More stems”, download “Without drums” as MP3 or WAV. It is free, with no account.'),
+            ('Can I get only the drums?', 'Yes. “Drums” under “More stems” is the drum track on its own.'),
+            ('Is my song uploaded to a server?', 'No. The separation model runs in your browser; only the model file is downloaded, once. The song never leaves your computer.'),
+            ('Does it work on a phone?', 'The page works on a phone, but there it splits only the vocals and the instrumental, because the drums need more memory than a phone browser usually has. Use a computer to remove the drums.'),
+            ('Why can I still hear some cymbals?', 'A separation model estimates the drums; it cannot know them exactly. Cymbals and reverb can leave faint traces, especially in live recordings. Cleaner, on a computer, leaves less.')],
+}, 'zh': {
+    'title': '去鼓伴奏 — 免费去掉歌曲里的鼓，无需上传 | AudioTools.dev',
+    'description': '去掉任意歌曲中的鼓，方便跟着打鼓；也可以只保留鼓声。免费、无需账号、无需上传——歌曲在您的电脑上分离。',
+    'keywords': '去鼓, 去鼓伴奏, 无鼓伴奏, 去掉歌曲里的鼓, 提取鼓声, 鼓分离, 打鼓伴奏, 免费, 无需上传',
+    'og_title': '去鼓伴奏 — 无鼓伴奏，无需上传',
+    'app': '去鼓伴奏',
+    'h1': '去鼓伴奏',
+    'lead': '去掉歌曲里的鼓，跟着打鼓——或者只保留鼓声。在您的电脑上完成，绝不上传。',
+    'body': """<h2>免费制作无鼓伴奏，无需上传歌曲</h2>
+            <p>去鼓伴奏用开源分离模型 SCNet 分离歌曲，给您去掉鼓的歌曲（鼓手的练习伴奏）和单独的鼓声。人声、贝斯和其他乐器也会作为单独的文件提供。它在浏览器中运行，歌曲绝不离开您的电脑；无需账号，歌曲数量不限。</p>
+            <h3>如何去掉歌曲里的鼓</h3>
+            <ol>
+                <li>把歌曲拖到上面的框中：MP3、M4A、WAV、FLAC、OGG 或视频。</li>
+                <li>保持勾选“同时分离鼓和贝斯”，点击“消除人声”：同一次计算就会分离出鼓。首次使用时会下载一次模型（13 MB）。</li>
+                <li>在“更多音轨”中试听或下载“去掉鼓”，或者单独的鼓声，格式为 MP3 或 WAV。</li>
+            </ol>
+            <h3>鼓手用它做什么</h3>
+            <ul>
+                <li><strong>跟着演奏</strong>——无鼓伴奏保留了人声、贝斯和其他乐器，由您来担任鼓手。</li>
+                <li><strong>扒鼓谱</strong>——单独的鼓声更容易听清。想放慢而不变调，可以继续用<a href="/zh/audio-speed-changer/">音频变速</a>。</li>
+                <li><strong>翻奏和教学</strong>——跟着原乐队录制自己的演奏，或者把鼓的部分单独放给学生听。</li>
+            </ul>
+            <h3>电脑还是手机？</h3>
+            <p>分离鼓需要在内存中保留整首歌的四个部分，所以只在电脑上运行；在手机上，本页面只生成人声和伴奏。在电脑上，用时与消除人声相同：模型每一次计算本来就会得出全部四个部分。</p>
+            <h3>分离得有多干净？</h3>
+            <p>分离模型只能估计鼓声，所以无鼓伴奏里可能残留轻微的镲片或混响，常见于现场录音和经过大量处理的混音。想减少残留，请选择<strong>更干净</strong>（SCNet-large），用时约为三到四倍。</p>
+            <h3>隐私</h3>
+            <p>歌曲在您的浏览器中用 ONNX Runtime Web 解码和分离，只会下载一次模型文件。AudioTools.dev 没有可以接收您音频的服务器。</p>""",
+    'faq': [('如何去掉歌曲里的鼓？', '把歌曲拖到这里，保持勾选“同时分离鼓和贝斯”，然后开始。在“更多音轨”中把“去掉鼓”下载为 MP3 或 WAV。完全免费，无需账号。'),
+            ('可以只要鼓声吗？', '可以。“更多音轨”中的“鼓”就是单独的鼓声。'),
+            ('我的歌曲会上传到服务器吗？', '不会。分离模型在您的浏览器中运行，只会下载一次模型文件。歌曲绝不离开您的电脑。'),
+            ('手机上能用吗？', '页面在手机上可以使用，但只分离人声和伴奏，因为分离鼓需要的内存通常超过手机浏览器所能提供的。要去掉鼓，请用电脑。'),
+            ('为什么还能听到一点镲片声？', '分离模型只能估计鼓声，无法完全精确。镲片和混响可能留下轻微痕迹，尤其是现场录音。在电脑上使用“更干净”，残留更少。')],
+}},
+}
+
+STEM_RELATED = {'en': ('Related tools', [('vocal-remover', 'Vocal Remover'), ('stem-splitter', 'Stem Splitter'), ('drum-remover', 'Drum Remover'), ('audio-speed-changer', 'Speed Changer')]),
+                'zh': ('相关工具', [('vocal-remover', '人声消除'), ('stem-splitter', '音轨分离'), ('drum-remover', '去鼓伴奏'), ('audio-speed-changer', '音频变速')])}
+
+
+def build_stem(slug, lang):
+    page, c = STEM_PAGES[slug], STEM_PAGES[slug][lang]
+    base = ROOT / ('zh/vocal-remover' if lang == 'zh' else 'vocal-remover') / 'index.html'
+    s = base.read_text(encoding='utf-8')
+    url, en_url, zh_url = SITE + path(slug, lang), SITE + path(slug, 'en'), SITE + path(slug, 'zh')
+    e = lambda v: escape(v, quote=True)
+
+    def sub(pattern, repl, count=1):
+        nonlocal s
+        s, n = re.subn(pattern, lambda m: repl, s, count=count, flags=re.S)
+        assert n, f'{slug}/{lang}: no match for {pattern[:60]}'
+
+    sub(r'<title>[^<]*</title>', f'<title>{escape(c["title"], quote=False)}</title>')
+    sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(c["description"])}">')
+    sub(r'<meta name="keywords" content="[^"]*">', f'<meta name="keywords" content="{e(c["keywords"])}">')
+    s = re.sub(r'    <link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', '', s)
+    sub(r'<link rel="canonical" href="[^"]*">\n',
+        f'<link rel="canonical" href="{url}">\n    <link rel="alternate" hreflang="en" href="{en_url}">\n'
+        f'    <link rel="alternate" hreflang="zh" href="{zh_url}">\n    <link rel="alternate" hreflang="x-default" href="{en_url}">\n')
+    for prop, val in [('og:url', url), ('og:title', c['og_title']), ('og:description', c['description']), ('og:image:alt', c['og_title'])]:
+        sub(rf'<meta property="{prop}" content="[^"]*">', f'<meta property="{prop}" content="{e(val)}">')
+    for name, val in [('twitter:title', c['og_title']), ('twitter:description', c['description'])]:
+        sub(rf'<meta name="{name}" content="[^"]*">', f'<meta name="{name}" content="{e(val)}">')
+    # the Vocal Remover's WebApplication markup is on one line: "name", "url", "description" in a row
+    sub(r'"name":"[^"]*","url":"https://audiotools\.dev/(?:zh/)?vocal-remover/","description":"[^"]*"',
+        f'"name":"{c["app"]} — AudioTools.dev","url":"{url}","description":"{c["description"]}"')
+    sub(r'<body>', f'<body data-view="{page["view"]}">')
+    # no current item in the navigation; the language switch goes to the other version of this page
+    s = re.sub(r'(<a href="(?:/zh)?/vocal-remover/") aria-current="page"', r'\1', s)
+    sub(r'<a href="[^"]*" class="at-lang"', f'<a href="{path(slug, "zh" if lang == "en" else "en")}" class="at-lang"')
+    s = re.sub(r'(<section class="hero">.*?)<h1>[^<]*</h1>(\s*)<p>[^<]*</p>',
+               lambda m: m.group(1) + f'<h1>{c["h1"]}</h1>' + m.group(2) + f'<p>{c["lead"]}</p>', s, count=1, flags=re.S)
+    title, links = STEM_RELATED[lang]
+    related = ''.join(f'<li><a href="{path(t, lang)}">{n}</a></li>' for t, n in links if t != slug)
+    faq = ''.join(f'\n            <div class="faq-item"><div class="faq-q">{q}</div><div class="faq-a">{a}</div></div>' for q, a in c['faq'])
+    below = f"""        <section class="seo-content">
+            {c["body"]}
+            <h3>{title}</h3>
+            <ul class="conversions">{related}</ul>
+        </section>
+
+        <section class="faq">
+            <h2>{'常见问题' if lang == 'zh' else 'Frequently asked questions'}</h2>{faq}
+        </section>"""
+    i, j = s.index('        <div class="features">'), s.index('</section>', s.index('<section class="faq">')) + len('</section>')
+    s = s[:i] + below + s[j:]
+    out = ROOT / path(slug, lang).strip('/') / 'index.html'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(s, encoding='utf-8')
+    print('built', out.relative_to(ROOT))
+
+
 def link_from_converters():
     """'Popular conversions' on both converter pages, kept in step with PAGES (idempotent)."""
     for lang, rel, title in [('en', 'converter', 'Popular conversions'), ('zh', 'zh/converter', '常用转换')]:
@@ -379,6 +578,9 @@ def main():
     for slug in PAGES:
         for lang in ('en', 'zh'):
             build(slug, lang)
+    for slug in STEM_PAGES:
+        for lang in ('en', 'zh'):
+            build_stem(slug, lang)
     subprocess.run([sys.executable, str(ROOT / 'scripts' / 'nav.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'scripts' / 'seo_sync.py')], check=True)
 
