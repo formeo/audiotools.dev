@@ -41,7 +41,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","inLanguage": "es","name":"Eliminador de voces — AudioTools.dev","url":"https://audiotools.dev/es/vocal-remover/","description":"Quita la voz de cualquier canción: crea una pista instrumental para karaoke o extrae la voz a capela. Gratis, sin límites, subidas ni registro: la canción nunca sale de tu dispositivo.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
+    {"@context":"https://schema.org","@type":"WebApplication","inLanguage": "es","name":"Eliminador de voces — AudioTools.dev","url":"https://audiotools.dev/es/vocal-remover/","description":"Quita la voz de cualquier canción: crea una pista instrumental para karaoke o extrae la voz a capela. Gratis, sin límites, subidas ni registro: la canción nunca sale de tu dispositivo.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-03"}
     </script>
     <script type="application/ld+json">
     {
@@ -396,7 +396,7 @@
             <nav class="at-footer-tools" aria-label="Todas las herramientas"><a href="/es/converter/">Conversor</a><a href="/voice-to-text/">Voz a texto</a><a href="/es/text-to-speech/">Texto a voz</a><a href="/audio-trimmer/">Recorte</a><a href="/audio-speed-changer/">Velocidad</a><a href="/volume-booster/">Volumen</a><a href="/audio-joiner/">Unir</a><a href="/audio-compressor/">Compresor</a><a href="/es/vocal-remover/" aria-current="page">Quitar voz</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
             <p><a href="/es/">AudioTools.dev</a> — Herramientas de audio gratuitas y de código abierto que se ejecutan en tu navegador. Desarrollado por <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> </p>
             <p class="at-footer-meta"><a href="/about/">Acerca de</a><a href="/changelog/">Novedades</a><a href="/privacy/">Privacidad</a><a href="/terms/">Términos</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
-            <p><a class="at-support" href="/donate/">Apoya el proyecto</a></p>
+            <p><a class="at-support" href="/es/donate/">Apoya el proyecto</a></p>
         </div>
     </footer>
 
@@ -495,7 +495,7 @@
         // worker of an isolated page needs the headers: the separation worker (/vocal-remover/) and the thread workers of
         // ONNX Runtime (/vendor/neural/), so those scopes and the scope of every page built from this one (the stem
         // pages, in either language) are registered from each of them.
-        const COI_SCOPES = ['/vocal-remover/', '/zh/vocal-remover/', '/stem-splitter/', '/zh/stem-splitter/', '/drum-remover/', '/zh/drum-remover/', '/vendor/neural/'];
+        const COI_SCOPES = ['/vocal-remover/', '/zh/vocal-remover/', '/stem-splitter/', '/zh/stem-splitter/', '/drum-remover/', '/zh/drum-remover/', '/es/vocal-remover/', '/vendor/neural/'];
         if ('serviceWorker' in navigator && (window.chrome || window.netscape)) {
             // listening before registering: the page can be claimed before all three registrations resolve
             if (!crossOriginIsolated && !navigator.serviceWorker.controller)   // controlled yet not isolated: no reload loop

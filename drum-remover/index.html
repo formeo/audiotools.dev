@@ -40,7 +40,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"Drum Remover — AudioTools.dev","url":"https://audiotools.dev/drum-remover/","description":"Remove the drums from any song to play along, or keep the drums alone. Free, no account, no upload — the song is split on your computer.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Drum Remover — AudioTools.dev","url":"https://audiotools.dev/drum-remover/","description":"Remove the drums from any song to play along, or keep the drums alone. Free, no account, no upload — the song is split on your computer.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-03"}
     </script>
     <script type="application/ld+json">
     {
@@ -448,7 +448,7 @@
         // worker of an isolated page needs the headers: the separation worker (/vocal-remover/) and the thread workers of
         // ONNX Runtime (/vendor/neural/), so those scopes and the scope of every page built from this one (the stem
         // pages, in either language) are registered from each of them.
-        const COI_SCOPES = ['/vocal-remover/', '/zh/vocal-remover/', '/stem-splitter/', '/zh/stem-splitter/', '/drum-remover/', '/zh/drum-remover/', '/vendor/neural/'];
+        const COI_SCOPES = ['/vocal-remover/', '/zh/vocal-remover/', '/stem-splitter/', '/zh/stem-splitter/', '/drum-remover/', '/zh/drum-remover/', '/es/vocal-remover/', '/vendor/neural/'];
         if ('serviceWorker' in navigator && (window.chrome || window.netscape)) {
             // listening before registering: the page can be claimed before all three registrations resolve
             if (!crossOriginIsolated && !navigator.serviceWorker.controller)   // controlled yet not isolated: no reload loop

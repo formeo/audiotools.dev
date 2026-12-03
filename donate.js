@@ -1,4 +1,4 @@
-// Support: the dialog on every page, and the same address on /donate/ (and /zh/donate/).
+// Support: the dialog on every page, and the same address on /donate/ (and /zh/donate/, /es/donate/).
 // The dialog opens from the footer's "Support the project" link (which goes to /donate/ without JavaScript) and from
 // the button after a result (support.js calls window.openDonate). On /donate/ the page itself shows the address:
 // its [data-donate-address] is filled in and its [data-donate-copy] button copies it.
@@ -8,8 +8,8 @@
 // (footer, success_screen or donate_page).
 (function () {
     const BOOSTY = 'https://boosty.to/formeo';
-    const zh = document.documentElement.lang.startsWith('zh');
-    const T = zh ? {
+    const lang = document.documentElement.lang;
+    const T = lang.startsWith('zh') ? {
         title: '支持 AudioTools.dev',
         sub: '工具保持免费，无需上传、无需注册。用 USDT 打赏可以帮助它继续免费。',
         qr: 'USDT（TRC20）地址二维码',
@@ -20,6 +20,17 @@
         note: '捐赠为自愿行为，不提供任何商品或服务。',
         later: '以后再说', close: '关闭',
         failed: '无法加载地址，请刷新页面后再试。',
+    } : lang.startsWith('es') ? {
+        title: 'Apoya AudioTools.dev',
+        sub: 'Las herramientas siguen siendo gratuitas, sin subir archivos y sin registro. Una propina en USDT ayuda a que sigan así.',
+        qr: 'Código QR de la dirección USDT (TRC20)',
+        net: 'USDT en TRON (TRC20)',
+        copy: 'Copiar dirección', copied: 'Copiada',
+        warn: 'Envía solo USDT en la red TRON (TRC20). Otras monedas o redes enviadas a esta dirección se pierden.',
+        card: '¿Pagas con tarjeta?', boosty: 'Apoyar en Boosty',
+        note: 'Las donaciones son voluntarias. No se entrega ningún bien ni servicio a cambio.',
+        later: 'Quizá más tarde', close: 'Cerrar',
+        failed: 'No se pudo cargar la dirección. Recarga la página e inténtalo de nuevo.',
     } : {
         title: 'Support AudioTools.dev',
         sub: 'The tools stay free, with no uploads and no sign-up. A tip in USDT helps keep them that way.',

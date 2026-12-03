@@ -45,7 +45,7 @@ def localized_footer(config, current):
     tools = ''.join(f'<a href="{href(t)}"{" aria-current=\"page\"" if t == current else ""}>{name}</a>'
                     for t, name in config.FOOTER_ITEMS)
     meta = ''.join(f'<a href="{url}">{label}</a>' for url, label in config.FOOTER_META)
-    support_href = f'/{config.CODE}/donate/' if config.CODE == 'zh' else '/donate/'
+    support_href = f'/{config.CODE}/donate/' if (ROOT / config.CODE / 'donate' / 'index.html').exists() else '/donate/'
     return f'''<footer class="at-footer">
         <div class="at-footer-inner">
             <nav class="at-footer-tools" aria-label="{config.FOOTER_ARIA}">{tools}</nav>

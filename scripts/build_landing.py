@@ -17,7 +17,8 @@ import sys
 from html import escape
 from pathlib import Path
 
-import nav
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nav  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://audiotools.dev'

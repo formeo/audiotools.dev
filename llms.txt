@@ -68,6 +68,7 @@ Full text of every tool page (key facts and FAQ): [llms-full.txt](https://audiot
 - [Conversor de audio](https://audiotools.dev/es/converter/): convierte audio y el sonido de videos a MP3, M4A, WAV o FLAC sin subir archivos.
 - [Convertir MP4 a MP3](https://audiotools.dev/es/mp4-to-mp3/): extrae el audio de un video MP4 y lo guarda como MP3 en el navegador.
 - [Texto a voz](https://audiotools.dev/es/text-to-speech/): lee texto en voz alta con las voces del navegador y controles de velocidad, tono y volumen.
+- [Apoya el proyecto](https://audiotools.dev/es/donate/): donaciones en USDT (TRON, TRC20) o con tarjeta en Boosty; voluntarias, no se vende nada.
 
 ## Key Facts
 
