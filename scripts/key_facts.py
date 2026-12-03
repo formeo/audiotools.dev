@@ -99,6 +99,13 @@ FACTS = {
            ('常见大小', '128 kbps 时每分钟约 1 MB，64 kbps 时每分钟约 0.5 MB。'),
            ('在哪里运行', '在您的浏览器中，使用编译为 WebAssembly 的 LAME MP3 编码器。文件绝不上传。')],
 },
+'audio-mixer': {
+    'en': [('What it does', 'Plays several audio files at the same time and saves them as one file, such as a voice over background music.'),
+           ('Per track', 'Volume 0–200%, start time, fade in and fade out; a track can repeat until the mix ends.'),
+           ('Length', 'Until the longest track ends, or until the first track ends.'),
+           ('Output', 'MP3 (192 kbps) or WAV; lowered automatically if the mix would clip.'),
+           ('Where it runs', 'In your browser, with the Web Audio API. Files are never uploaded.')],
+},
 'volume-booster': {
     'en': [('What it does', 'Raises or lowers the volume by up to 500%, or normalizes the loudest peak to −1 dBFS without clipping.'),
            ('Input', 'Audio files your browser plays: MP3, WAV, M4A, FLAC, OGG and others.'),

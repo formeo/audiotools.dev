@@ -1,8 +1,10 @@
 # 🎵 AudioTools.dev
 
-**Free open source audio processing ecosystem** — [audiotools.dev](https://audiotools.dev)
+**[audiotools.dev](https://audiotools.dev)** — free, open-source audio tools that run entirely in your browser: vocal remover, converter, voice to text, text to speech, trimmer, joiner, mixer, compressor and more. No uploads, no accounts, no usage limits.
 
-Privacy-first audio tools that run entirely in your browser. No uploads, no accounts, no usage limits.
+Try it: [remove vocals from a song](https://audiotools.dev/vocal-remover/) · [convert MP4 to MP3](https://audiotools.dev/mp4-to-mp3/) · [put a voice over music](https://audiotools.dev/audio-mixer/) · [make an audio file smaller](https://audiotools.dev/audio-compressor/)
+
+Every file is processed on your device with the Web Audio API, WebAssembly and ONNX Runtime Web — open the Network tab and check: no request carries your audio.
 
 ## Online Tools
 
@@ -15,6 +17,7 @@ Privacy-first audio tools that run entirely in your browser. No uploads, no acco
 | **Speed Changer** | [/audio-speed-changer/](https://audiotools.dev/audio-speed-changer/) | WSOLA time-stretching |
 | **Volume Booster** | [/volume-booster/](https://audiotools.dev/volume-booster/) | Web Audio API, soft limiter |
 | **Audio Joiner** | [/audio-joiner/](https://audiotools.dev/audio-joiner/) | Web Audio API, crossfade |
+| **Audio Mixer** | [/audio-mixer/](https://audiotools.dev/audio-mixer/) | Web Audio API: one gain envelope per track, rendered with OfflineAudioContext |
 | **Audio Compressor** | [/audio-compressor/](https://audiotools.dev/audio-compressor/) | Web Audio API + Mediabunny MP3 |
 | **Vocal Remover** | [/vocal-remover/](https://audiotools.dev/vocal-remover/) | SCNet, or SCNet-large as "Cleaner" on computers (MIT weights), via [@audio/neural-separate](https://github.com/audiojs/neural) on ONNX Runtime Web (WebAssembly) |
 | **Stem Splitter / Drum Remover** | [/stem-splitter/](https://audiotools.dev/stem-splitter/), [/drum-remover/](https://audiotools.dev/drum-remover/) | The Vocal Remover with drums, bass and other kept (built by `scripts/build_landing.py`); practice mix key change in `vocal-remover/pitch-worker.js` (WSOLA + resampling) |

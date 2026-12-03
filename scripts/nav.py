@@ -28,13 +28,14 @@ TOOLS = [
     ('audio-speed-changer', 'Speed Changer', '音频变速', 'Velocidad'),
     ('slowed-reverb', 'Slowed + Reverb', '慢速混响', 'Slowed + Reverb'),
     ('audio-joiner', 'Audio Joiner', '音频合并', 'Unir audio'),
+    ('audio-mixer', 'Audio Mixer', '音频混音', 'Mezclar audio'),
     ('audio-compressor', 'Audio Compressor', '音频压缩', 'Comprimir audio'),
 ]
 IN_BAR = 4
 FOOTER = [('converter', 'Converter', '转换器', 'Conversor'), ('voice-to-text', 'Voice to Text', '语音转文字', 'Voz a texto'),
           ('text-to-speech', 'Text to Speech', '文字转语音', 'Texto a voz'), ('audio-trimmer', 'Trimmer', '剪辑', 'Recorte'),
           ('audio-speed-changer', 'Speed Changer', '变速', 'Velocidad'), ('volume-booster', 'Volume Booster', '音量增强', 'Volumen'),
-          ('audio-joiner', 'Joiner', '合并', 'Unir'), ('audio-compressor', 'Compressor', '压缩', 'Compresor'),
+          ('audio-joiner', 'Joiner', '合并', 'Unir'), ('audio-mixer', 'Mixer', '混音', 'Mezclar'), ('audio-compressor', 'Compressor', '压缩', 'Compresor'),
           ('vocal-remover', 'Vocal Remover', '人声消除', 'Quitar voz'), ('slowed-reverb', 'Slowed + Reverb', '慢速混响', 'Slowed + Reverb')]
 # Pages built from other ones (scripts/build_landing.py), named for the "Related" line
 LANDINGS = [
@@ -55,7 +56,8 @@ RELATED = {
     'wav-to-mp3': ['mp3-to-wav', 'audio-compressor', 'converter'],
     'mp4-to-mp3': ['video-to-mp3', 'converter', 'audio-trimmer'],
     'video-to-mp3': ['mp4-to-mp3', 'converter', 'voice-to-text'],
-    'audio-joiner': ['audio-trimmer', 'audio-compressor', 'volume-booster'],
+    'audio-joiner': ['audio-mixer', 'audio-trimmer', 'audio-compressor'],
+    'audio-mixer': ['audio-joiner', 'volume-booster', 'audio-trimmer'],
     'audio-trimmer': ['audio-joiner', 'audio-speed-changer', 'volume-booster'],
     'audio-speed-changer': ['slowed-reverb', 'audio-trimmer', 'vocal-remover'],
     'slowed-reverb': ['audio-speed-changer', 'vocal-remover', 'audio-trimmer'],
@@ -72,6 +74,7 @@ RELATED_LABEL = {'en': ('Related tools', 'Related:'), 'zh': ('相关工具', '�
 TASKS = [
     ('audio-compressor', 'Reduce audio file size', '减小音频文件大小', None),
     ('audio-joiner', 'Merge audio files', '合并音频文件', None),
+    ('audio-mixer', 'Put a voice over music', '给人声配背景音乐', None),
     ('mp3-to-wav', 'Convert MP3 to WAV', 'MP3 转 WAV', None),
     ('mp4-to-mp3', 'Convert MP4 to MP3', 'MP4 转 MP3', 'Convertir MP4 a MP3'),
     ('video-to-mp3', 'Extract audio from a video', '从视频中提取音频', None),

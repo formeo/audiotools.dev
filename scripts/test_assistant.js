@@ -123,6 +123,16 @@ async function unitTests() {
     await new Promise((resolve) => setTimeout(resolve, 10));
     assert.ok(chinese.elements.assistantResults.children[1].span.textContent.includes('先用 Fast'));
 
+    const mixing = boot(() => { throw new Error('mixer rule matches must not load the model'); });
+    mixing.api.suggestByText('put my voice over background music');
+    assert.equal(mixing.elements.assistantResults.children[0].bold.textContent, 'Audio Mixer');
+    mixing.api.suggestByText('overlay two audio files');
+    assert.equal(mixing.elements.assistantResults.children[0].bold.textContent, 'Audio Mixer');
+    mixing.api.suggestByText('наложить фоновую музыку на голос');
+    assert.equal(mixing.elements.assistantResults.children[0].bold.textContent, 'Audio Mixer');
+    mixing.api.suggestByText('slowed reverb remix');
+    assert.equal(mixing.elements.assistantResults.children[0].bold.textContent, 'Slowed + Reverb', '"remix" must not match the mixer');
+
     const spanish = boot(() => { throw new Error('Spanish rule matches must not load the model'); }, 'es');
     assert.deepEqual(spanish.api.parseSettings('comprime a 10 MB')['audio-compressor'], { targetMB: 10 });
     assert.equal(spanish.api.parseSettings('convertir a flac').converter.format, 'flac');

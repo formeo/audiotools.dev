@@ -67,7 +67,7 @@
                 "name": "Can I overlay two audio files so they play at the same time?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Not yet. Audio Joiner plays files one after another; mixing tracks on top of each other, such as a voice over music, is not available yet."
+                    "text": "Not in the joiner: it plays files one after another. To play tracks at the same time, such as a voice over music, use the audio mixer."
                 }
             },
             {
@@ -199,6 +199,7 @@
                     <li><a href="/audio-speed-changer/">Speed Changer</a></li>
                     <li><a href="/slowed-reverb/">Slowed + Reverb</a></li>
                     <li><a href="/audio-joiner/" aria-current="page">Audio Joiner</a></li>
+                    <li><a href="/audio-mixer/">Audio Mixer</a></li>
                     <li><a href="/audio-compressor/">Audio Compressor</a></li>
                     <li class="at-menu-all"><a href="/">All tools</a></li>
                     <li class="at-menu-lang"><span>Language</span><div><a href="/audio-joiner/" hreflang="en" lang="en" aria-current="page">English</a><a href="/zh/audio-joiner/" hreflang="zh" lang="zh">中文</a></div></li>
@@ -302,7 +303,7 @@
             <h2>Frequently asked questions</h2>
             <div class="faq-item"><div class="faq-q">How do I merge MP3 files into one?</div><div class="faq-a">Add the MP3 files, arrange them in order, optionally set a crossfade, then click Merge &amp; Download. You get one MP3 or WAV file, made in your browser.</div></div>
             <div class="faq-item"><div class="faq-q">How do I combine two audio files?</div><div class="faq-a">Add both files, put them in the order you want and click Merge &amp; Download: the second file plays right after the first. A crossfade blends the end of the first into the start of the second.</div></div>
-            <div class="faq-item"><div class="faq-q">Can I overlay two audio files so they play at the same time?</div><div class="faq-a">Not yet. Audio Joiner plays files one after another; mixing tracks on top of each other, such as a voice over music, is not available yet.</div></div>
+            <div class="faq-item"><div class="faq-q">Can I overlay two audio files so they play at the same time?</div><div class="faq-a">Not in the joiner: it plays files one after another. To play tracks at the same time, such as a voice over music, use the <a href="/audio-mixer/">audio mixer</a>.</div></div>
             <div class="faq-item"><div class="faq-q">Can I merge different formats?</div><div class="faq-a">Yes. MP3, WAV, M4A, FLAC, OGG and Opus can be mixed in one merge. Each file is decoded by your browser and the result is saved as MP3 or WAV.</div></div>
             <div class="faq-item"><div class="faq-q">Can I combine WhatsApp or Telegram voice messages?</div><div class="faq-a">Yes. Save the voice messages from the chat (they are .opus or .ogg files) and add them here. Chrome, Edge and Firefox play these files; some older Safari versions do not.</div></div>
             <div class="faq-item"><div class="faq-q">Does merging reduce audio quality?</div><div class="faq-a">Saving as WAV keeps the decoded audio unchanged. Saving as MP3 re-encodes it at 192 kbps, which sounds the same as the original for speech and most music.</div></div>
@@ -310,10 +311,10 @@
             <div class="faq-item"><div class="faq-q">Is my audio uploaded?</div><div class="faq-a">No. All merging happens in your browser using the Web Audio API.</div></div>
         </section>
     </div>
-    <nav class="at-related" aria-label="Related tools"><span>Related:</span><a href="/audio-trimmer/">Audio Trimmer</a><a href="/audio-compressor/">Audio Compressor</a><a href="/volume-booster/">Volume Booster</a></nav>
+    <nav class="at-related" aria-label="Related tools"><span>Related:</span><a href="/audio-mixer/">Audio Mixer</a><a href="/audio-trimmer/">Audio Trimmer</a><a href="/audio-compressor/">Audio Compressor</a></nav>
     <footer class="at-footer">
         <div class="at-footer-inner">
-            <nav class="at-footer-tools" aria-label="All tools"><a href="/converter/">Converter</a><a href="/voice-to-text/">Voice to Text</a><a href="/text-to-speech/">Text to Speech</a><a href="/audio-trimmer/">Trimmer</a><a href="/audio-speed-changer/">Speed Changer</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-joiner/" aria-current="page">Joiner</a><a href="/audio-compressor/">Compressor</a><a href="/vocal-remover/">Vocal Remover</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
+            <nav class="at-footer-tools" aria-label="All tools"><a href="/converter/">Converter</a><a href="/voice-to-text/">Voice to Text</a><a href="/text-to-speech/">Text to Speech</a><a href="/audio-trimmer/">Trimmer</a><a href="/audio-speed-changer/">Speed Changer</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-joiner/" aria-current="page">Joiner</a><a href="/audio-mixer/">Mixer</a><a href="/audio-compressor/">Compressor</a><a href="/vocal-remover/">Vocal Remover</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
             <p><a href="/">AudioTools.dev</a> — free, open-source audio tools that run in your browser. Built by <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a>.</p>
             <p class="at-footer-meta"><a href="/about/">About</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
             <p><a class="at-support" href="/donate/">Support the project</a></p>

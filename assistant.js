@@ -222,6 +222,9 @@
         'audio-joiner': { url: toolUrl('audio-joiner'), name: T('Audio Joiner', '音频合并', 'Unir audio'),
             kw: ['join', 'merge', 'combine', 'concatenate', 'several files', 'multiple files', 'joiner', 'merge songs', 'combine songs', '拼成', '合成一个',
                  'склеить', 'склей', 'объедин', 'соедин', 'несколько', '合并', '拼接', '连接', '多个', 'unir', 'combinar', 'fusionar', 'juntar', 'varios archivos', 'varias canciones'] },
+        'audio-mixer': { url: toolUrl('audio-mixer'), name: T('Audio Mixer', '音频混音', 'Mezclar audio'),
+            kw: ['overlay', 'overlap', 'mixer', 'mix audio', 'mix two', 'mix songs', 'mix tracks', 'at the same time', 'on top of', 'background music', 'voice over music', 'music under', 'layer audio', 'layering',
+                 'наложить', 'наложи', 'микш', 'смикшир', 'фоновую музыку', 'фоновой музык', 'музыку на фон', 'одновременно', '混音', '叠加', '背景音乐', '配乐', '同时播放', 'mezclar', 'superponer', 'música de fondo', 'musica de fondo', 'al mismo tiempo'] },
         'audio-speed-changer': { url: toolUrl('audio-speed-changer'), name: T('Speed Changer', '音频变速', 'Cambiador de velocidad'),
             kw: ['speed', 'slow down', 'speed up', 'faster', 'slower', 'tempo', 'playback speed', 'slowmo', '不变调',
                  'скорост', 'замедл', 'ускор', 'темп', '速度', '变速', '放慢', '加快', '加速', '减速', 'velocidad', 'acelerar', 'ralentizar', 'más rápido', 'mas rapido', 'más lento', 'mas lento', 'ralenti'] },
@@ -364,6 +367,7 @@
         'volume-booster': T('Make a quiet recording louder or normalize it', '提高音量或标准化', 'Aumenta el volumen o normaliza la grabación'),
         'audio-trimmer': T('Cut out the part you need', '剪出需要的片段', 'Recorta la parte que necesitas'),
         'audio-joiner': T('Merge several files into one', '将多个文件合并为一个', 'Une varios archivos en uno'),
+        'audio-mixer': T('Play files at the same time, such as a voice over music', '让多个文件同时播放，例如人声配背景音乐', 'Reproduce archivos a la vez, como una voz sobre música'),
         'audio-speed-changer': T('Slow down or speed up without changing pitch', '变速不变调', 'Acelera o ralentiza sin cambiar el tono'),
         'voice-to-text': T('Turn speech into text — Private mode runs Whisper on your device', '语音转文字——隐私模式在本机运行 Whisper', 'Convierte voz en texto; el modo privado ejecuta Whisper en tu dispositivo'),
         'text-to-speech': T('Read text aloud in 50+ languages', '用 50 多种语言朗读文字', 'Lee texto en voz alta en más de 50 idiomas'),
@@ -379,6 +383,7 @@
         fileInfo = null;
         if (files.length > 1) {
             fileInfo = { text: '', items: [{ tool: 'audio-joiner', why: T(`${files.length} files → merge them into one`, `${files.length} 个文件 → 合并为一个`, `${files.length} archivos → unirlos en uno`) },
+                                            { tool: 'audio-mixer', why: T('Play them at the same time, e.g. a voice over music', '让它们同时播放，例如人声配背景音乐', 'Reproducirlos a la vez, p. ej. una voz sobre música') },
                                             { tool: 'converter', why: T(`Convert all ${files.length} at once, download as ZIP`, `一次转换全部 ${files.length} 个，打包下载`, `Convierte los ${files.length} a la vez y descárgalos en ZIP`) },
                                             { tool: 'audio-compressor', why: T(`Make all ${files.length} smaller at once`, `一次压缩全部 ${files.length} 个文件`, `Reduce los ${files.length} archivos a la vez`) }] };
             render(fileInfo.items, 'file');

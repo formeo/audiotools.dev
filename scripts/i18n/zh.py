@@ -95,8 +95,8 @@ TABLES = {
 'audio-joiner': [
     ('<div class="faq-q">How do I combine two audio files?</div><div class="faq-a">Add both files, put them in the order you want and click Merge &amp; Download: the second file plays right after the first. A crossfade blends the end of the first into the start of the second.</div>',
      '<div class="faq-q">如何把两个音频文件合在一起？</div><div class="faq-a">添加两个文件，按想要的顺序排列，点击“合并并下载”：第二个文件会紧接着第一个播放。淡入淡出可以让第一个文件的结尾平滑过渡到第二个文件的开头。</div>'),
-    ('<div class="faq-q">Can I overlay two audio files so they play at the same time?</div><div class="faq-a">Not yet. Audio Joiner plays files one after another; mixing tracks on top of each other, such as a voice over music, is not available yet.</div>',
-     '<div class="faq-q">可以叠加两个音频，让它们同时播放吗？</div><div class="faq-a">暂时不行。音频合并是把文件一个接一个地连起来；把多条音轨叠在一起（例如人声配背景音乐）的功能还没有。</div>'),
+    ('<div class="faq-q">Can I overlay two audio files so they play at the same time?</div><div class="faq-a">Not in the joiner: it plays files one after another. To play tracks at the same time, such as a voice over music, use the <a href="/audio-mixer/">audio mixer</a>.</div>',
+     '<div class="faq-q">可以叠加两个音频，让它们同时播放吗？</div><div class="faq-a">音频合并做不到：它是把文件一个接一个地连起来。想让多条音轨同时播放（例如人声配背景音乐），请使用<a href="/audio-mixer/">音频混音</a>（英文）。</div>'),
     ('"name":"Audio Joiner — AudioTools.dev"',
      '"name":"音频合并 — AudioTools.dev"'),
     ('<p class="no-touch"><strong>Drop audio files here</strong></p>',

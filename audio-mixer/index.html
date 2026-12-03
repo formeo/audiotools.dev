@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#EEF1F0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-62ZJNZFRES"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-62ZJNZFRES');
+    </script>
+    <title>Audio Mixer Online — Overlay Audio Files Free | AudioTools.dev</title>
+    <meta name="description" content="Mix audio files online: put a voice over background music, set each track&#39;s volume, start time and fades, loop the music. Free, no upload, no sign-up.">
+    <meta name="keywords" content="audio mixer online, overlay audio, mix audio files, voice over music, add background music to audio, combine two audio files at the same time, mp3 mixer">
+    <link rel="canonical" href="https://audiotools.dev/audio-mixer/">
+    <link rel="alternate" hreflang="en" href="https://audiotools.dev/audio-mixer/">
+    <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/audio-mixer/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AudioTools.dev">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://audiotools.dev/audio-mixer/">
+    <meta property="og:title" content="Audio Mixer Online — Overlay Audio Files Free">
+    <meta property="og:description" content="Mix audio files online: put a voice over background music, set each track&#39;s volume, start time and fades, loop the music. Free, no upload, no sign-up.">
+    <meta property="og:image" content="https://audiotools.dev/og/home.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Audio Mixer Online — Overlay Audio Files Free">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Audio Mixer Online — Overlay Audio Files Free">
+    <meta name="twitter:description" content="Mix audio files online: put a voice over background music, set each track&#39;s volume, start time and fades, loop the music. Free, no upload, no sign-up.">
+    <meta name="twitter:image" content="https://audiotools.dev/og/home.png">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Audio Mixer — AudioTools.dev","url":"https://audiotools.dev/audio-mixer/","description":"Mix audio files online: put a voice over background music, set each track's volume, start time and fades, loop the music. Free, no upload, no sign-up.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-03"}
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I put a voice over background music?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Add the voice and the music, set the music's volume to about 20–30%, and click Mix & Download. If the music is shorter, tick “Repeat until the mix ends” on it and set the mix length to the voice, the first track."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I overlay two audio files so they play at the same time?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every track you add plays from its own start time, all together, and the result is saved as one MP3 or WAV file."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I make the music quieter than the voice?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Lower the music's volume slider. The volume of each track goes from 0 to 200%, so you can also make a quiet voice louder."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can the music loop until the voice ends?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Tick “Repeat until the mix ends” on the music and choose “Until the first track ends”, with the voice as the first track. A fade out on the music softens the end."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Will the mix clip if both tracks are loud?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. If the mixed result would go over the maximum level, it is lowered just enough to fit before you download it."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is my audio uploaded?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. The files are decoded, mixed and encoded in your browser."
+                }
+            }
+        ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+        .container{max-width:860px;margin:0 auto;padding:0 20px}
+
+        .tool-area{ padding:28px;margin-bottom:32px}
+        .drop-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer;transition:all .2s}
+        .drop-zone:hover,.drop-zone.dragover{border-color:var(--green);background:rgba(35, 70, 245, 0.04)}
+        .drop-zone p{color:var(--text2);font-size:14px;margin-top:8px}
+        .drop-icon{font-size:36px}
+        input[type="file"]{display:none}
+
+        .track-list{list-style:none;margin:18px 0 0}
+        .track{padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
+        .track-head{display:flex;align-items:center;gap:10px}
+        .track-idx{width:22px;height:22px;flex:none;border-radius:6px;background:var(--surface2);color:var(--text2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+        .track-name{flex:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .track-dur{font-size:12px;color:var(--text2);font-family:monospace}
+        .track-btns{display:flex;gap:2px}
+        .track-btns button{background:none;border:none;color:var(--text2);cursor:pointer;font-size:15px;padding:2px 5px;border-radius:4px}
+        .track-btns button:hover{color:var(--text);background:var(--surface2)}
+        .track-btns .rm:hover{color:var(--red)}
+        .add-more{display:inline-block;margin-top:12px;color:var(--green);font-size:13px;font-weight:600;cursor:pointer;background:none;border:none}
+
+        .track-ctrls{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:12px;align-items:end}
+        .track-ctrls label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text2)}
+        .track-ctrls label b{color:var(--text);font-family:monospace}
+        .track-ctrls input[type="number"]{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
+        .track-ctrls input[type="range"]{flex:none;height:6px;min-width:0;width:100%;margin:16px 0}
+        .track-ctrls .tc-loop{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--text)}
+        .tc-loop input{width:18px;height:18px;accent-color:var(--accent)}
+        .mix-opts{margin:20px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:600}
+        .mix-opts select{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:inherit;font-weight:400}
+        @media(max-width:600px){.track-ctrls{grid-template-columns:repeat(3,minmax(0,1fr))}.track-ctrls .tc-vol{grid-column:1/-1}}
+        .xfade{margin:22px 0 4px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+        .xfade label{font-size:14px;font-weight:600}
+        .xfade .xval{color:var(--green);font-weight:700;font-family:monospace}
+        input[type="range"]{flex:1;min-width:160px;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--surface2);outline:none}
+        input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:3px solid var(--bg)}
+        input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:3px solid var(--bg)}
+        .total-line{text-align:center;font-size:13px;color:var(--text2);margin:16px 0 0}
+        .total-line b{color:var(--text)}
+
+        .btn-row{display:flex;gap:10px;margin-top:20px}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;transition:all .2s;border:none;cursor:pointer}
+        .btn-primary{background:var(--green);color: #fff}
+        .btn-primary:hover{background:var(--green2)}
+        .btn-primary:disabled{opacity:.4;cursor:not-allowed}
+        .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+        .btn-secondary:hover{border-color:var(--accent)}
+
+        .progress-wrap{margin-top:18px}
+        .progress-bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+        .progress-fill{height:100%;width:0;background:var(--green);transition:width .15s}
+        .progress-text{text-align:center;font-size:13px;color:var(--text2);margin-top:8px}
+        .result{margin-top:20px;padding:18px;background:var(--bg);border:1px solid var(--green);border-radius:var(--radius)}
+        .result .result-title{font-size:14px;font-weight:700;margin-bottom:12px}
+        .result audio{width:100%;margin-bottom:14px}
+        .hidden{display:none!important}
+
+        @media(max-width:600px){.btn-row{flex-direction:column}}
+    </style>
+</head>
+<body>
+    <nav class="at-nav" aria-label="Main">
+        <div class="at-nav-inner">
+            <a href="/" class="at-logo"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true"><path class="g-acc" d="M1 10h4l2-7 3 14 3-11 3 8 2-4h9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>AudioTools.dev</a>
+            <div class="at-nav-links">
+                <a href="/converter/">Converter</a>
+                <a href="/vocal-remover/">Vocal Remover</a>
+                <a href="/voice-to-text/">Voice to Text</a>
+                <a href="/text-to-speech/">Text to Speech</a>
+            </div>
+            <details class="at-menu" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+                <summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tools</span></summary>
+                <ul class="at-menu-list" aria-label="All tools">
+                    <li><a href="/converter/">Converter</a></li>
+                    <li><a href="/vocal-remover/">Vocal Remover</a></li>
+                    <li><a href="/voice-to-text/">Voice to Text</a></li>
+                    <li><a href="/text-to-speech/">Text to Speech</a></li>
+                    <li><a href="/volume-booster/">Volume Booster</a></li>
+                    <li><a href="/audio-trimmer/">Audio Trimmer</a></li>
+                    <li><a href="/audio-speed-changer/">Speed Changer</a></li>
+                    <li><a href="/slowed-reverb/">Slowed + Reverb</a></li>
+                    <li><a href="/audio-joiner/">Audio Joiner</a></li>
+                    <li><a href="/audio-mixer/" aria-current="page">Audio Mixer</a></li>
+                    <li><a href="/audio-compressor/">Audio Compressor</a></li>
+                    <li class="at-menu-all"><a href="/">All tools</a></li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <svg class="hero-glyph" viewBox="0 0 160 56" aria-hidden="true"><polyline class="g-ink" points="4,20 12,12 20,28 28,8 36,30 44,14 52,26 60,10 68,30 76,12 84,26 92,8 100,30 108,14 116,24 124,10 132,28 140,16 148,22 156,20"/><path class="g-acc" d="M4 42 C18 34 32 34 46 42 S74 50 88 42 S116 34 130 42 S150 48 156 42"/></svg>
+            <h1>Audio Mixer Online</h1>
+            <p>Play several audio files at once — put a voice over music, set each track's volume and start, no upload</p>
+        </section>
+
+        <div class="tool-area">
+            <div class="drop-zone" id="dropZone" onclick="fileInput.click()">
+                <div class="drop-icon"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 30V8M15 17l9-9 9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 30v8a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2v-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+                <p class="no-touch"><strong>Drop the audio files to mix here</strong></p>
+                <button type="button" class="dz-choose">Choose files</button>
+                <p>For example a voice recording and background music — MP3, WAV, M4A, FLAC, OGG. Processed locally, never uploaded.</p>
+            </div>
+            <input type="file" id="fileInput" accept="audio/*" multiple>
+
+            <div id="panel" class="hidden">
+                <ul class="track-list" id="trackList"></ul>
+                <button class="add-more" onclick="fileInput.click()">＋ Add more files</button>
+
+                <div class="mix-opts">
+                    <label for="mixLength">Mix length</label>
+                    <select id="mixLength">
+                        <option value="longest" selected>Until the longest track ends</option>
+                        <option value="first">Until the first track ends</option>
+                    </select>
+                </div>
+                <div class="total-line">Tracks: <b id="trackCount">0</b> · Mix length: <b id="totalDur">0:00</b></div>
+
+                <div class="btn-row">
+                    <button class="btn btn-secondary" id="playBtn" type="button">Play the mix</button>
+                    <button class="btn btn-primary" id="mixBtn" onclick="mix()" style="flex:1;">Mix &amp; Download</button>
+                    <button class="btn btn-secondary" onclick="reset()">Clear</button>
+                </div>
+
+                <div class="progress-wrap hidden" id="progressWrap">
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    <div class="progress-text" id="progressText">Mixing…</div>
+                </div>
+
+                <div class="result hidden" id="result">
+                    <p class="result-title">Mixed — <span id="resultInfo"></span></p>
+                    <audio id="resultAudio" controls></audio>
+                    <label class="out-format">Format <select id="outFormat"><option value="mp3" selected>MP3 · 192 kbps</option><option value="wav">WAV · lossless</option></select></label>
+                    <button class="btn btn-primary" id="downloadBtn" style="width:100%;">Download</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature"><div class="feature-title">Tracks at the same time</div><div class="feature-desc">Layer a voice, music and effects instead of playing them one after another.</div></div>
+            <div class="feature"><div class="feature-title">Volume and start per track</div><div class="feature-desc">Turn the music down under the voice and start each track when you want.</div></div>
+            <div class="feature"><div class="feature-title">Loop and fades</div><div class="feature-desc">Repeat short music until the voice ends, fade it in and out.</div></div>
+            <div class="feature"><div class="feature-title">100% Private</div><div class="feature-desc">All mixing in your browser. Files never leave your device.</div></div>
+        </div>
+
+        <section class="seo-content">
+            <h2>Mix and overlay audio files online</h2>
+            <p>Audio Mixer plays several audio files at the same time and saves them as one file: a voice over background music, two songs layered, or sound effects on top of a recording. Each track has its own volume, start time, fade in and fade out, and a short piece of music can repeat until the rest ends. Everything happens in your browser, so nothing is uploaded.</p>
+            <h3>How to put a voice over background music</h3>
+            <ol>
+                <li>Drop the voice recording and the music on the box above. Put the voice first in the list.</li>
+                <li>Turn the music down: 20–30% usually keeps a voice clear on top of it.</li>
+                <li>If the music is shorter than the voice, tick “Repeat until the mix ends” on the music, and set “Mix length” to “Until the first track ends”.</li>
+                <li>Give the music a fade out of 2–3 seconds so it does not stop abruptly, and press “Play the mix” to check it.</li>
+                <li>Click “Mix &amp; Download” and save the result as MP3 or WAV.</li>
+            </ol>
+            <h3>Start a track later</h3>
+            <p>“Start at” delays a track by the number of seconds you type: let the music play alone for 5 seconds before the voice comes in, or drop a sound effect at 1:12 (72 seconds).</p>
+            <h3>No clipping</h3>
+            <p>Two loud tracks played together can add up to more than the loudest level a file can hold, which sounds like crackling. After mixing, the result is checked, and if it is too loud it is lowered just enough to fit; the result line says by how much.</p>
+            <h3>Mixing or joining?</h3>
+            <p>A mixer plays files at the same time. To play them one after another, as in an audiobook or a list of voice messages, use the <a href="/audio-joiner/">audio joiner</a>. To cut a track before mixing, use the <a href="/audio-trimmer/">audio trimmer</a>; to make a quiet voice louder first, the <a href="/volume-booster/">volume booster</a>.</p>
+            <h3>Limits</h3>
+            <p>All tracks are kept in your device's memory while you mix. Half an hour of audio with a few tracks is fine on most computers and phones; very long mixes are easier on a computer.</p>
+        </section>
+
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">Key facts</h2>
+            <dl>
+                <div><dt>What it does</dt><dd>Plays several audio files at the same time and saves them as one file, such as a voice over background music.</dd></div>
+                <div><dt>Per track</dt><dd>Volume 0–200%, start time, fade in and fade out; a track can repeat until the mix ends.</dd></div>
+                <div><dt>Length</dt><dd>Until the longest track ends, or until the first track ends.</dd></div>
+                <div><dt>Output</dt><dd>MP3 (192 kbps) or WAV; lowered automatically if the mix would clip.</dd></div>
+                <div><dt>Where it runs</dt><dd>In your browser, with the Web Audio API. Files are never uploaded.</dd></div>
+            </dl>
+        </section>
+
+        <section class="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item"><div class="faq-q">How do I put a voice over background music?</div><div class="faq-a">Add the voice and the music, set the music's volume to about 20–30%, and click Mix &amp; Download. If the music is shorter, tick “Repeat until the mix ends” on it and set the mix length to the voice, the first track.</div></div>
+            <div class="faq-item"><div class="faq-q">Can I overlay two audio files so they play at the same time?</div><div class="faq-a">Yes. Every track you add plays from its own start time, all together, and the result is saved as one MP3 or WAV file.</div></div>
+            <div class="faq-item"><div class="faq-q">How do I make the music quieter than the voice?</div><div class="faq-a">Lower the music's volume slider. The volume of each track goes from 0 to 200%, so you can also make a quiet voice louder.</div></div>
+            <div class="faq-item"><div class="faq-q">Can the music loop until the voice ends?</div><div class="faq-a">Yes. Tick “Repeat until the mix ends” on the music and choose “Until the first track ends”, with the voice as the first track. A fade out on the music softens the end.</div></div>
+            <div class="faq-item"><div class="faq-q">Will the mix clip if both tracks are loud?</div><div class="faq-a">No. If the mixed result would go over the maximum level, it is lowered just enough to fit before you download it.</div></div>
+            <div class="faq-item"><div class="faq-q">Is my audio uploaded?</div><div class="faq-a">No. The files are decoded, mixed and encoded in your browser.</div></div>
+        </section>
+    </div>
+    <nav class="at-related" aria-label="Related tools"><span>Related:</span><a href="/audio-joiner/">Audio Joiner</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-trimmer/">Audio Trimmer</a></nav>
+    <footer class="at-footer">
+        <div class="at-footer-inner">
+            <nav class="at-footer-tools" aria-label="All tools"><a href="/converter/">Converter</a><a href="/voice-to-text/">Voice to Text</a><a href="/text-to-speech/">Text to Speech</a><a href="/audio-trimmer/">Trimmer</a><a href="/audio-speed-changer/">Speed Changer</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-joiner/">Joiner</a><a href="/audio-mixer/" aria-current="page">Mixer</a><a href="/audio-compressor/">Compressor</a><a href="/vocal-remover/">Vocal Remover</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
+            <p><a href="/">AudioTools.dev</a> — free, open-source audio tools that run in your browser. Built by <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a>.</p>
+            <p class="at-footer-meta"><a href="/about/">About</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
+            <p><a class="at-support" href="/donate/">Support the project</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const panel = document.getElementById('panel');
+        const trackListEl = document.getElementById('trackList');
+        const lengthEl = document.getElementById('mixLength');
+        const trackCountEl = document.getElementById('trackCount');
+        const totalDurEl = document.getElementById('totalDur');
+        const playBtn = document.getElementById('playBtn');
+        const mixBtn = document.getElementById('mixBtn');
+        const progressWrap = document.getElementById('progressWrap');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const result = document.getElementById('result');
+        const resultAudio = document.getElementById('resultAudio');
+        const resultInfo = document.getElementById('resultInfo');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const L = { volume: 'Volume', start: 'Start at, s', fadeIn: 'Fade in, s', fadeOut: 'Fade out, s',
+            loop: 'Repeat until the mix ends', up: 'Move up', down: 'Move down', remove: 'Remove',
+            play: 'Play the mix', stop: 'Stop', tracks: (n) => n + ' tracks', lowered: (db) => 'lowered by ' + db + ' dB to avoid clipping',
+            decodeFailed: (name) => 'Could not decode "' + name + '". Skipping. Try MP3, WAV, FLAC, OGG or M4A.' };
+        let tracks = [], uid = 0, audioCtx, lastUrl = null, preview = null;
+
+        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('dragover'); addFiles(e.dataTransfer.files); });
+        fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
+        lengthEl.addEventListener('change', changed);
+        playBtn.addEventListener('click', () => (preview ? stopPreview() : startPreview()));
+
+        function fmt(sec){ const m = Math.floor(sec / 60), s = Math.round(sec % 60); return m + ':' + String(s).padStart(2, '0'); }
+        const num = (v) => Math.max(0, parseFloat(v) || 0);
+
+        async function addFiles(fileList){
+            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            readingFile(dropZone, true);
+            for (const file of [...fileList]){
+                try {
+                    const buffer = await audioCtx.decodeAudioData(await file.arrayBuffer());
+                    tracks.push({ id: ++uid, name: file.name, buffer, vol: 100, start: 0, fadeIn: 0, fadeOut: 0, loop: false });
+                } catch (err) {
+                    alert(L.decodeFailed(file.name));
+                }
+            }
+            readingFile(dropZone, false);
+            if (tracks.length){ dropZone.classList.add('hidden'); panel.classList.remove('hidden'); }
+            render();
+        }
+
+        function render(){
+            trackListEl.innerHTML = '';
+            tracks.forEach((t, i) => {
+                const li = document.createElement('li');
+                li.className = 'track';
+                li.innerHTML =
+                    '<div class="track-head"><span class="track-idx">' + (i + 1) + '</span>' +
+                    '<span class="track-name"></span><span class="track-dur">' + fmt(t.buffer.duration) + '</span>' +
+                    '<span class="track-btns"><button type="button" data-a="up" title="' + L.up + '" aria-label="' + L.up + '">▲</button>' +
+                    '<button type="button" data-a="down" title="' + L.down + '" aria-label="' + L.down + '">▼</button>' +
+                    '<button type="button" data-a="rm" class="rm" title="' + L.remove + '" aria-label="' + L.remove + '">✕</button></span></div>' +
+                    '<div class="track-ctrls">' +
+                    '<label class="tc-vol"><span>' + L.volume + ' <b>' + t.vol + '%</b></span><input type="range" data-k="vol" min="0" max="200" step="5" value="' + t.vol + '"></label>' +
+                    '<label><span>' + L.start + '</span><input type="number" data-k="start" min="0" step="0.1" value="' + t.start + '"></label>' +
+                    '<label><span>' + L.fadeIn + '</span><input type="number" data-k="fadeIn" min="0" max="30" step="0.5" value="' + t.fadeIn + '"></label>' +
+                    '<label><span>' + L.fadeOut + '</span><input type="number" data-k="fadeOut" min="0" max="30" step="0.5" value="' + t.fadeOut + '"></label>' +
+                    '<label class="tc-loop"><input type="checkbox" data-k="loop"' + (t.loop ? ' checked' : '') + '> ' + L.loop + '</label>' +
+                    '</div>';
+                li.querySelector('.track-name').textContent = t.name;
+                li.querySelectorAll('[data-k]').forEach((el) => el.addEventListener(el.type === 'range' ? 'input' : 'change', () => {
+                    const k = el.dataset.k;
+                    t[k] = k === 'loop' ? el.checked : num(el.value);
+                    if (k === 'vol') el.previousElementSibling.querySelector('b').textContent = t.vol + '%';
+                    changed();
+                }));
+                li.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => {
+                    const a = b.dataset.a, j = a === 'up' ? i - 1 : i + 1;
+                    if (a === 'rm') tracks.splice(i, 1);
+                    else if (j >= 0 && j < tracks.length) [tracks[i], tracks[j]] = [tracks[j], tracks[i]];
+                    if (!tracks.length) return reset();
+                    render();
+                }));
+                trackListEl.appendChild(li);
+            });
+            changed();
+        }
+
+        // Any change: the preview and the last result no longer match the settings
+        function changed(){
+            stopPreview();
+            result.classList.add('hidden');
+            trackCountEl.textContent = tracks.length;
+            totalDurEl.textContent = fmt(mixLength());
+        }
+
+        const trackEnd = (t) => t.start + t.buffer.duration;
+        // "first": the first track (once, even if it repeats) sets the length; "longest": the last track to end,
+        // not counting repeating ones unless every track repeats
+        function mixLength(){
+            if (!tracks.length) return 0;
+            if (lengthEl.value === 'first') return trackEnd(tracks[0]);
+            const ends = tracks.filter((t) => !t.loop).map(trackEnd);
+            return Math.max(...(ends.length ? ends : tracks.map(trackEnd)));
+        }
+
+        // Schedule every track on ctx: mix time x plays at ctx time t0 + x. Returns the sources (to stop a preview).
+        function schedule(ctx, dest, t0){
+            const end = mixLength(), sources = [];
+            for (const t of tracks){
+                const stop = Math.min(t.loop ? end : trackEnd(t), end);
+                if (stop <= t.start) continue;
+                const src = ctx.createBufferSource(), g = ctx.createGain();
+                src.buffer = t.buffer; src.loop = t.loop;
+                src.connect(g).connect(dest);
+                const v = t.vol / 100, span = stop - t.start;
+                const fi = Math.min(t.fadeIn, span), fo = Math.min(t.fadeOut, span - fi);
+                g.gain.setValueAtTime(fi > 0 ? 0 : v, t0 + t.start);
+                if (fi > 0) g.gain.linearRampToValueAtTime(v, t0 + t.start + fi);
+                if (fo > 0){ g.gain.setValueAtTime(v, t0 + stop - fo); g.gain.linearRampToValueAtTime(0, t0 + stop); }
+                src.start(t0 + t.start);
+                src.stop(t0 + stop);
+                sources.push(src);
+            }
+            return sources;
+        }
+
+        function startPreview(){
+            if (!tracks.length) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const master = audioCtx.createGain();
+            master.connect(audioCtx.destination);
+            const t0 = audioCtx.currentTime + 0.05, end = mixLength();
+            preview = { master, sources: schedule(audioCtx, master, t0) };
+            playBtn.textContent = L.stop;
+            const tick = () => {
+                if (!preview) return;
+                const x = audioCtx.currentTime - t0;
+                if (x >= end) return stopPreview();
+                playBtn.textContent = L.stop + ' · ' + fmt(Math.max(0, x)) + ' / ' + fmt(end);
+                preview.raf = requestAnimationFrame(tick);
+            };
+            tick();
+        }
+        function stopPreview(){
+            if (!preview) return;
+            cancelAnimationFrame(preview.raf);
+            preview.sources.forEach((s) => { try { s.stop(); } catch (e) { /* not started */ } });
+            preview.master.disconnect();
+            preview = null;
+            playBtn.textContent = L.play;
+        }
+
+        async function mix(){
+            if (!tracks.length) return;
+            stopPreview();
+            mixBtn.disabled = true; result.classList.add('hidden');
+            progressWrap.classList.remove('hidden'); progressFill.style.width = '30%'; progressText.textContent = 'Mixing…';
+            try {
+                const sr = audioCtx.sampleRate, end = mixLength();
+                const ctx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, Math.max(1, Math.ceil(end * sr)), sr);
+                schedule(ctx, ctx.destination, 0);
+                const out = await ctx.startRendering();
+                // Lower the whole mix if it goes over full scale, instead of letting it clip
+                let peak = 0;
+                for (let c = 0; c < out.numberOfChannels; c++){ const d = out.getChannelData(c); for (let i = 0; i < d.length; i++){ const a = Math.abs(d[i]); if (a > peak) peak = a; } }
+                let note = '';
+                if (peak > 0.99){
+                    const k = 0.98 / peak;
+                    for (let c = 0; c < out.numberOfChannels; c++){ const d = out.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= k; }
+                    note = '  ·  ' + L.lowered((20 * Math.log10(1 / k)).toFixed(1));
+                }
+                progressFill.style.width = '70%'; progressText.textContent = 'Encoding…';
+                await new Promise((r) => setTimeout(r, 30));
+                const blob = new Blob([encodeWAV(out)], { type: 'audio/wav' });
+                if (lastUrl) URL.revokeObjectURL(lastUrl);
+                lastUrl = URL.createObjectURL(blob);
+                resultAudio.src = lastUrl;
+                resultInfo.textContent = L.tracks(tracks.length) + '  ·  ' + fmt(out.duration) + note;
+                downloadBtn.onclick = () => downloadAudio(out, blob, document.getElementById('outFormat'), 'mix', downloadBtn);
+                progressFill.style.width = '100%';
+                progressWrap.classList.add('hidden'); result.classList.remove('hidden');
+                toolSuccess('audio-mixer', downloadBtn);
+                offerNext('audio-mixer', downloadBtn, new File([blob], 'mix.wav', { type: 'audio/wav' }));
+            } catch (err) {
+                progressWrap.classList.add('hidden');
+                alert(err.message || 'Mixing failed. Please try again.');
+            }
+            mixBtn.disabled = false;
+        }
+
+        function encodeWAV(audioBuffer){
+            const ch = audioBuffer.numberOfChannels, sr = audioBuffer.sampleRate, len = audioBuffer.length;
+            const ab = new ArrayBuffer(44 + len * ch * 2), view = new DataView(ab);
+            const s = (o, str) => { for (let i = 0; i < str.length; i++) view.setUint8(o + i, str.charCodeAt(i)); };
+            s(0, 'RIFF'); view.setUint32(4, 36 + len * ch * 2, true); s(8, 'WAVE'); s(12, 'fmt ');
+            view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, ch, true);
+            view.setUint32(24, sr, true); view.setUint32(28, sr * ch * 2, true); view.setUint16(32, ch * 2, true);
+            view.setUint16(34, 16, true); s(36, 'data'); view.setUint32(40, len * ch * 2, true);
+            const data = [...Array(ch)].map((_, c) => audioBuffer.getChannelData(c));
+            let offset = 44;
+            for (let i = 0; i < len; i++) for (let c = 0; c < ch; c++){ const v = Math.max(-1, Math.min(1, data[c][i])); view.setInt16(offset, v < 0 ? v * 0x8000 : v * 0x7FFF, true); offset += 2; }
+            return ab;
+        }
+
+        function reset(){
+            stopPreview();
+            tracks = []; if (lastUrl){ URL.revokeObjectURL(lastUrl); lastUrl = null; }
+            resultAudio.pause(); resultAudio.removeAttribute('src'); fileInput.value = '';
+            panel.classList.add('hidden'); result.classList.add('hidden'); progressWrap.classList.add('hidden');
+            dropZone.classList.remove('hidden'); trackListEl.innerHTML = '';
+        }
+    </script>
+    <script src="/audio-export.js"></script>
+    <script src="/support.js"></script>
+    <script src="/assistant.js"></script>
+    <script src="/donate.js"></script>
+</body>
+</html>

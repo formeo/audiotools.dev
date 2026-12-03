@@ -14,6 +14,7 @@ Full text of every tool page (key facts and FAQ): [llms-full.txt](https://audiot
 - [Text to Speech](https://audiotools.dev/text-to-speech/): Convert text to natural speech in 50+ languages. Adjustable speed (0.25x-3x), pitch, volume.
 - [Audio Trimmer](https://audiotools.dev/audio-trimmer/): Cut audio files with a visual waveform editor. Drag handles or type exact times, preview, download MP3 (192 kbps) or WAV.
 - [Audio Joiner](https://audiotools.dev/audio-joiner/): Merge audio files one after another into one track, with an optional crossfade of up to 3 s. Drag to reorder. Mixes MP3, WAV, M4A, FLAC, OGG and Opus.
+- [Audio Mixer](https://audiotools.dev/audio-mixer/): Play several audio files at the same time and save them as one: a voice over background music, layered tracks, sound effects. Volume (0–200%), start time, fade in and out per track; short music can repeat until the voice ends; the mix is lowered automatically instead of clipping. MP3 or WAV, no upload.
 - [Volume Booster](https://audiotools.dev/volume-booster/): Increase audio volume up to 500% or normalize to consistent peak level. Soft-clipping.
 - [Audio Speed Changer](https://audiotools.dev/audio-speed-changer/): Slow down or speed up audio. 0.25x to 4x with pitch preservation.
 - [Audio Compressor](https://audiotools.dev/audio-compressor/): Reduce audio file size by adjusting bitrate and sample rate, or fit a file into 8, 10, 16, 20 or 25 MB; one file or a whole batch (ZIP download).
@@ -34,6 +35,7 @@ Full text of every tool page (key facts and FAQ): [llms-full.txt](https://audiot
 - Make a slowed + reverb or nightcore version of a song → https://audiotools.dev/slowed-reverb/
 - Cut a part out of an audio file (ringtone, clip) → https://audiotools.dev/audio-trimmer/
 - Join voice messages or MP3 files into one track → https://audiotools.dev/audio-joiner/
+- Put a voice over background music, or play two audio files at the same time → https://audiotools.dev/audio-mixer/
 - Make an audio file smaller for email or a messenger → https://audiotools.dev/audio-compressor/
 - A recording is too quiet → https://audiotools.dev/volume-booster/
 

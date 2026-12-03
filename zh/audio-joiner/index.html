@@ -67,7 +67,7 @@
                 "name": "可以叠加两个音频，让它们同时播放吗？",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "暂时不行。音频合并是把文件一个接一个地连起来；把多条音轨叠在一起（例如人声配背景音乐）的功能还没有。"
+                    "text": "音频合并做不到：它是把文件一个接一个地连起来。想让多条音轨同时播放（例如人声配背景音乐），请使用 音频混音 （英文）。"
                 }
             },
             {
@@ -199,6 +199,7 @@
                     <li><a href="/zh/audio-speed-changer/">音频变速</a></li>
                     <li><a href="/zh/slowed-reverb/">慢速混响</a></li>
                     <li><a href="/zh/audio-joiner/" aria-current="page">音频合并</a></li>
+                    <li><a href="/audio-mixer/">音频混音</a></li>
                     <li><a href="/zh/audio-compressor/">音频压缩</a></li>
                     <li class="at-menu-all"><a href="/zh/">全部工具</a></li>
                     <li class="at-menu-lang"><span>语言</span><div><a href="/audio-joiner/" hreflang="en" lang="en">English</a><a href="/zh/audio-joiner/" hreflang="zh" lang="zh" aria-current="page">中文</a></div></li>
@@ -302,7 +303,7 @@
             <h2>常见问题</h2>
             <div class="faq-item"><div class="faq-q">如何把多个 MP3 合并成一个？</div><div class="faq-a">添加 MP3 文件，排好顺序，可选设置淡入淡出，然后点击“合并并下载”。您会得到一个在浏览器中生成的 MP3 或 WAV 文件。</div></div>
             <div class="faq-item"><div class="faq-q">如何把两个音频文件合在一起？</div><div class="faq-a">添加两个文件，按想要的顺序排列，点击“合并并下载”：第二个文件会紧接着第一个播放。淡入淡出可以让第一个文件的结尾平滑过渡到第二个文件的开头。</div></div>
-            <div class="faq-item"><div class="faq-q">可以叠加两个音频，让它们同时播放吗？</div><div class="faq-a">暂时不行。音频合并是把文件一个接一个地连起来；把多条音轨叠在一起（例如人声配背景音乐）的功能还没有。</div></div>
+            <div class="faq-item"><div class="faq-q">可以叠加两个音频，让它们同时播放吗？</div><div class="faq-a">音频合并做不到：它是把文件一个接一个地连起来。想让多条音轨同时播放（例如人声配背景音乐），请使用<a href="/audio-mixer/">音频混音</a>（英文）。</div></div>
             <div class="faq-item"><div class="faq-q">可以合并不同格式的文件吗？</div><div class="faq-a">可以。MP3、WAV、M4A、FLAC、OGG 和 Opus 可以在一次合并中混用。每个文件由浏览器解码，结果保存为 MP3 或 WAV。</div></div>
             <div class="faq-item"><div class="faq-q">可以合并 WhatsApp 或 Telegram 的语音消息吗？</div><div class="faq-a">可以。从聊天中保存语音消息（.opus 或 .ogg 文件），然后添加到这里。Chrome、Edge 和 Firefox 可以播放这类文件，部分旧版 Safari 不行。</div></div>
             <div class="faq-item"><div class="faq-q">合并会降低音质吗？</div><div class="faq-a">保存为 WAV 时，解码后的音频保持不变。保存为 MP3 时会以 192 kbps 重新编码，对语音和大多数音乐来说听起来与原文件相同。</div></div>
@@ -310,10 +311,10 @@
             <div class="faq-item"><div class="faq-q">我的音频会被上传吗？</div><div class="faq-a">不会。所有合并都通过 Web Audio API 在您的浏览器中完成。</div></div>
         </section>
     </div>
-    <nav class="at-related" aria-label="相关工具"><span>相关工具：</span><a href="/zh/audio-trimmer/">音频剪辑</a><a href="/zh/audio-compressor/">音频压缩</a><a href="/zh/volume-booster/">音量增强</a></nav>
+    <nav class="at-related" aria-label="相关工具"><span>相关工具：</span><a href="/zh/audio-trimmer/">音频剪辑</a><a href="/zh/audio-compressor/">音频压缩</a></nav>
     <footer class="at-footer">
         <div class="at-footer-inner">
-            <nav class="at-footer-tools" aria-label="全部工具"><a href="/zh/converter/">转换器</a><a href="/zh/voice-to-text/">语音转文字</a><a href="/zh/text-to-speech/">文字转语音</a><a href="/zh/audio-trimmer/">剪辑</a><a href="/zh/audio-speed-changer/">变速</a><a href="/zh/volume-booster/">音量增强</a><a href="/zh/audio-joiner/" aria-current="page">合并</a><a href="/zh/audio-compressor/">压缩</a><a href="/zh/vocal-remover/">人声消除</a><a href="/zh/slowed-reverb/">慢速混响</a></nav>
+            <nav class="at-footer-tools" aria-label="全部工具"><a href="/zh/converter/">转换器</a><a href="/zh/voice-to-text/">语音转文字</a><a href="/zh/text-to-speech/">文字转语音</a><a href="/zh/audio-trimmer/">剪辑</a><a href="/zh/audio-speed-changer/">变速</a><a href="/zh/volume-booster/">音量增强</a><a href="/zh/audio-joiner/" aria-current="page">合并</a><a href="/audio-mixer/">混音</a><a href="/zh/audio-compressor/">压缩</a><a href="/zh/vocal-remover/">人声消除</a><a href="/zh/slowed-reverb/">慢速混响</a></nav>
             <p><a href="/zh/">AudioTools.dev</a> — 在浏览器中运行的免费开源音频工具。由 <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a> 开发。</p>
             <p class="at-footer-meta"><a href="/about/">关于</a><a href="/changelog/">更新日志</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
             <p><a class="at-support" href="/zh/donate/">支持本项目</a></p>

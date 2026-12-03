@@ -254,7 +254,7 @@ Q: How do I combine two audio files?
 A: Add both files, put them in the order you want and click Merge & Download: the second file plays right after the first. A crossfade blends the end of the first into the start of the second.
 
 Q: Can I overlay two audio files so they play at the same time?
-A: Not yet. Audio Joiner plays files one after another; mixing tracks on top of each other, such as a voice over music, is not available yet.
+A: Not in the joiner: it plays files one after another. To play tracks at the same time, such as a voice over music, use the audio mixer.
 
 Q: Can I merge different formats?
 A: Yes. MP3, WAV, M4A, FLAC, OGG and Opus can be mixed in one merge. Each file is decoded by your browser and the result is saved as MP3 or WAV.
@@ -270,6 +270,39 @@ A: No fixed limit. The only limit is your device's memory, since all tracks are 
 
 Q: Is my audio uploaded?
 A: No. All merging happens in your browser using the Web Audio API.
+
+## Audio Mixer Online
+
+https://audiotools.dev/audio-mixer/
+
+Play several audio files at once — put a voice over music, set each track's volume and start, no upload
+
+Key facts:
+- What it does: Plays several audio files at the same time and saves them as one file, such as a voice over background music.
+- Per track: Volume 0–200%, start time, fade in and fade out; a track can repeat until the mix ends.
+- Length: Until the longest track ends, or until the first track ends.
+- Output: MP3 (192 kbps) or WAV; lowered automatically if the mix would clip.
+- Where it runs: In your browser, with the Web Audio API. Files are never uploaded.
+
+Frequently asked questions:
+
+Q: How do I put a voice over background music?
+A: Add the voice and the music, set the music's volume to about 20–30%, and click Mix & Download. If the music is shorter, tick “Repeat until the mix ends” on it and set the mix length to the voice, the first track.
+
+Q: Can I overlay two audio files so they play at the same time?
+A: Yes. Every track you add plays from its own start time, all together, and the result is saved as one MP3 or WAV file.
+
+Q: How do I make the music quieter than the voice?
+A: Lower the music's volume slider. The volume of each track goes from 0 to 200%, so you can also make a quiet voice louder.
+
+Q: Can the music loop until the voice ends?
+A: Yes. Tick “Repeat until the mix ends” on the music and choose “Until the first track ends”, with the voice as the first track. A fade out on the music softens the end.
+
+Q: Will the mix clip if both tracks are loud?
+A: No. If the mixed result would go over the maximum level, it is lowered just enough to fit before you download it.
+
+Q: Is my audio uploaded?
+A: No. The files are decoded, mixed and encoded in your browser.
 
 ## Compress Audio Files
 
