@@ -5,6 +5,8 @@
     python3 scripts/nav.py --check   # exit 1 if a page is out of step (CI)
 
 The language menu contains only page versions that exist. On phones it is part of the Tools menu.
+Also written here: the "Related" line above the footer of the tool pages (RELATED) and the "Popular tasks" links on
+the home pages (TASKS, inside <div class="popular-tasks">).
 """
 import re
 import sys
@@ -34,6 +36,53 @@ FOOTER = [('converter', 'Converter', '转换器', 'Conversor'), ('voice-to-text'
           ('audio-speed-changer', 'Speed Changer', '变速', 'Velocidad'), ('volume-booster', 'Volume Booster', '音量增强', 'Volumen'),
           ('audio-joiner', 'Joiner', '合并', 'Unir'), ('audio-compressor', 'Compressor', '压缩', 'Compresor'),
           ('vocal-remover', 'Vocal Remover', '人声消除', 'Quitar voz'), ('slowed-reverb', 'Slowed + Reverb', '慢速混响', 'Slowed + Reverb')]
+# Pages built from other ones (scripts/build_landing.py), named for the "Related" line
+LANDINGS = [
+    ('mp4-to-mp3', 'MP4 to MP3', 'MP4 转 MP3', 'MP4 a MP3'),
+    ('video-to-mp3', 'Video to MP3', '视频转 MP3', 'Video a MP3'),
+    ('mp3-to-wav', 'MP3 to WAV', 'MP3 转 WAV', 'MP3 a WAV'),
+    ('wav-to-mp3', 'WAV to MP3', 'WAV 转 MP3', 'WAV a MP3'),
+    ('stem-splitter', 'Stem Splitter', '音轨分离', 'Separar pistas'),
+    ('drum-remover', 'Drum Remover', '去鼓伴奏', 'Quitar batería'),
+]
+NAMES = {t: labels for t, *labels in TOOLS + LANDINGS}
+# The "Related" line above the footer of a tool page: neighbours a visitor of that page is likely to need next.
+# On a page in another language only the neighbours that exist in that language are linked.
+RELATED = {
+    'converter': ['audio-compressor', 'audio-trimmer', 'audio-joiner'],
+    'audio-compressor': ['wav-to-mp3', 'converter', 'audio-trimmer'],
+    'mp3-to-wav': ['wav-to-mp3', 'converter', 'audio-compressor'],
+    'wav-to-mp3': ['mp3-to-wav', 'audio-compressor', 'converter'],
+    'mp4-to-mp3': ['video-to-mp3', 'converter', 'audio-trimmer'],
+    'video-to-mp3': ['mp4-to-mp3', 'converter', 'voice-to-text'],
+    'audio-joiner': ['audio-trimmer', 'audio-compressor', 'volume-booster'],
+    'audio-trimmer': ['audio-joiner', 'audio-speed-changer', 'volume-booster'],
+    'audio-speed-changer': ['slowed-reverb', 'audio-trimmer', 'vocal-remover'],
+    'slowed-reverb': ['audio-speed-changer', 'vocal-remover', 'audio-trimmer'],
+    'vocal-remover': ['stem-splitter', 'drum-remover', 'audio-speed-changer'],
+    'stem-splitter': ['vocal-remover', 'drum-remover', 'audio-speed-changer'],
+    'drum-remover': ['stem-splitter', 'vocal-remover', 'audio-trimmer'],
+    'volume-booster': ['audio-compressor', 'audio-trimmer', 'converter'],
+    'voice-to-text': ['text-to-speech', 'video-to-mp3', 'audio-trimmer'],
+    'text-to-speech': ['voice-to-text', 'audio-speed-changer', 'converter'],
+}
+RELATED_LABEL = {'en': ('Related tools', 'Related:'), 'zh': ('相关工具', '相关工具：'), 'es': ('Herramientas relacionadas', 'Relacionadas:')}
+# "Popular tasks" on the home pages: link text in the words people search with (Search Console, Dec 2026).
+# None: no link in that language.
+TASKS = [
+    ('audio-compressor', 'Reduce audio file size', '减小音频文件大小', None),
+    ('audio-joiner', 'Merge audio files', '合并音频文件', None),
+    ('mp3-to-wav', 'Convert MP3 to WAV', 'MP3 转 WAV', None),
+    ('mp4-to-mp3', 'Convert MP4 to MP3', 'MP4 转 MP3', 'Convertir MP4 a MP3'),
+    ('video-to-mp3', 'Extract audio from a video', '从视频中提取音频', None),
+    ('converter', None, None, 'Convertir audio a MP3, WAV o FLAC'),
+    ('text-to-speech', 'Free text to speech', '免费文字转语音', 'Texto a voz gratis'),
+    ('vocal-remover', 'Remove vocals from a song', '消除歌曲人声', 'Quitar la voz de una canción'),
+    ('stem-splitter', 'Split drums and bass', '分离鼓和贝斯', None),
+]
+TASKS_TITLE = {'en': 'Popular tasks', 'zh': '常用任务', 'es': 'Tareas frecuentes'}
+RELATED_RE = re.compile(r'\n    <nav class="at-related".*?</nav>', re.S)
+TASKS_RE = re.compile(r'<div class="popular-tasks".*?</div>', re.S)
 FOOTER_RE = re.compile(r'<nav class="at-footer-tools"[^>]*>.*?</nav>', re.S)
 NAV_RE = re.compile(r'<div class="at-nav-links">.*?</div>', re.S)
 MENU_RE = re.compile(r'\s*<details class="at-menu".*?</details>', re.S)
@@ -117,6 +166,26 @@ def footer_tools(lang, current):
     return f'<nav class="at-footer-tools" aria-label="{label}">{links}</nav>'
 
 
+def exists_in(tool, lang):
+    return lang == 'en' or localized_file(tool, lang).exists()
+
+
+def related(lang, current):
+    links = [f'<a href="{href(t, lang)}">{name(NAMES[t], lang)}</a>' for t in RELATED.get(current, []) if exists_in(t, lang)]
+    if not links:
+        return ''
+    aria, label = RELATED_LABEL.get(lang, RELATED_LABEL['en'])
+    return f'\n    <nav class="at-related" aria-label="{aria}"><span>{label}</span>{"".join(links)}</nav>'
+
+
+def popular_tasks(lang):
+    items = ''.join(f'\n                        <li><a href="{href(t, lang)}">{name(labels, lang)}</a></li>'
+                    for t, *labels in TASKS if name(labels, lang) and exists_in(t, lang))
+    title = TASKS_TITLE.get(lang, TASKS_TITLE['en'])
+    return (f'<div class="popular-tasks">\n                    <h3 id="popular-tasks">{title}</h3>'
+            f'\n                    <ul aria-labelledby="popular-tasks">{items}\n                    </ul>\n                </div>')
+
+
 def page_info(path):
     """(lang, current page slug) from the file's place in the site."""
     parts = path.relative_to(ROOT).parts
@@ -135,7 +204,13 @@ def apply(s, lang, current):
     s = MENU_RE.sub('', s, count=1)
     m = NAV_RE.search(s)
     s = s[:m.end()] + menu(lang, current) + s[m.end():]
-    return FOOTER_RE.sub(lambda _: footer_tools(lang, current), s, count=1)
+    s = FOOTER_RE.sub(lambda _: footer_tools(lang, current), s, count=1)
+    s = RELATED_RE.sub('', s)
+    if current in RELATED:
+        s = s.replace('\n    <footer class="at-footer">', related(lang, current) + '\n    <footer class="at-footer">', 1)
+    if current == 'home':
+        s = TASKS_RE.sub(lambda _: popular_tasks(lang), s, count=1)
+    return s
 
 
 def pages():

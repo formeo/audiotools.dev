@@ -269,3 +269,15 @@ h1, h2 { font-stretch: 115%; letter-spacing: -0.015em; }
     .at-support-box p { flex-basis: 100%; }
     .at-support-box button { flex: 1; }
 }
+
+/* "Related" line above the footer of the tool pages and "Popular tasks" on the home pages (written by scripts/nav.py) */
+.at-related { max-width: 860px; margin: 56px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; font-size: 15px; }
+.at-related span { color: var(--text2); font-weight: 600; }
+.at-related a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.at-related a:hover { color: var(--accent); }
+.at-related + .at-footer { margin-top: 32px; }
+.popular-tasks { margin-top: 48px; }
+.popular-tasks h3 { font-size: 20px; font-weight: 800; color: var(--ink); margin: 0 0 14px; }
+.popular-tasks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.popular-tasks a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.popular-tasks a:hover { color: var(--accent); border-color: var(--accent); }

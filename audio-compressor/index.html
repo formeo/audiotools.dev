@@ -14,7 +14,7 @@
       gtag('config', 'G-62ZJNZFRES');
     </script>
     <title>Audio Compressor Online — Free, No Upload | AudioTools.dev</title>
-    <meta name="description" content="Compress audio files online: reduce MP3 and WAV file size for email, Telegram or Discord. Pick a bitrate, see the new size first. Free, no upload, no sign-up.">
+    <meta name="description" content="Reduce audio file size online: compress MP3, WAV or M4A to a bitrate or to a size in MB (8, 16, 25 MB) for email or chat. Free, no upload, no sign-up.">
     <meta name="keywords" content="compress mp3, reduce audio file size, audio compressor, make audio file smaller, compress audio for email, mp3 compressor online, compress wav to mp3">
     <link rel="canonical" href="https://audiotools.dev/audio-compressor/">
     <link rel="alternate" hreflang="en" href="https://audiotools.dev/audio-compressor/">
@@ -25,21 +25,21 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://audiotools.dev/audio-compressor/">
     <meta property="og:title" content="Audio Compressor Online — Free, No Upload">
-    <meta property="og:description" content="Compress audio files online: reduce MP3 and WAV file size for email, Telegram or Discord. Pick a bitrate, see the new size first. Free, no upload, no sign-up.">
+    <meta property="og:description" content="Reduce audio file size online: compress MP3, WAV or M4A to a bitrate or to a size in MB (8, 16, 25 MB) for email or chat. Free, no upload, no sign-up.">
     <meta property="og:image" content="https://audiotools.dev/og/audio-compressor.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Audio Compressor Online — Free, No Upload">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Audio Compressor Online — Free, No Upload">
-    <meta name="twitter:description" content="Compress audio files online: reduce MP3 and WAV file size for email, Telegram or Discord. Pick a bitrate, see the new size first. Free, no upload, no sign-up.">
+    <meta name="twitter:description" content="Reduce audio file size online: compress MP3, WAV or M4A to a bitrate or to a size in MB (8, 16, 25 MB) for email or chat. Free, no upload, no sign-up.">
     <meta name="twitter:image" content="https://audiotools.dev/og/audio-compressor.png">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"Audio Compressor — AudioTools.dev","url":"https://audiotools.dev/audio-compressor/","description":"Compress audio files online: reduce MP3 and WAV file size for email, Telegram or Discord. Pick a bitrate, see the new size first. Free, no upload, no sign-up.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Audio Compressor — AudioTools.dev","url":"https://audiotools.dev/audio-compressor/","description":"Reduce audio file size online: compress MP3, WAV or M4A to a bitrate or to a size in MB (8, 16, 25 MB) for email or chat. Free, no upload, no sign-up.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
     </script>
     <script type="application/ld+json">
     {
@@ -88,6 +88,22 @@
             },
             {
                 "@type": "Question",
+                "name": "Can I compress an audio file to a specific size, like 16 MB?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Choose 8, 10, 16, 20 or 25 MB under “Or fit it into a size”, and the highest bitrate that fits the recording’s length is used. If a recording is too long to fit even at 32 kbps, cut it first with the audio trimmer."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is this a dynamics compressor?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. This tool makes the file smaller; it does not even out loud and quiet parts like the compressor effect in music software. To make a quiet recording louder, use the volume booster."
+                }
+            },
+            {
+                "@type": "Question",
                 "name": "Is my audio uploaded?",
                 "acceptedAnswer": {
                     "@type": "Answer",
@@ -120,6 +136,7 @@
 
         .ctrl{margin-bottom:16px}
         .ctrl-label{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px;display:block}
+        .ctrl-note{font-size:13px;color:var(--text2);margin-top:6px}
         select{width:100%;padding:11px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;cursor:pointer}
         select:focus{outline:none;border-color:var(--green)}
 
@@ -212,7 +229,7 @@
                 </div>
 
                 <div class="ctrl">
-                    <label class="ctrl-label">Bitrate — lower means smaller file</label>
+                    <label class="ctrl-label" for="bitrate">Bitrate — lower means smaller file</label>
                     <select id="bitrate">
                         <option value="64">64 kbps — voice / podcast (smallest)</option>
                         <option value="128" selected>128 kbps — general purpose (recommended)</option>
@@ -222,13 +239,25 @@
                     </select>
                 </div>
                 <div class="ctrl">
-                    <label class="ctrl-label">Sample rate</label>
+                    <label class="ctrl-label" for="sampleRate">Sample rate</label>
                     <select id="sampleRate">
                         <option value="0" selected>Keep original</option>
                         <option value="44100">44100 Hz — CD quality</option>
                         <option value="22050">22050 Hz — smaller, fine for voice</option>
                         <option value="16000">16000 Hz — smallest, speech only</option>
                     </select>
+                </div>
+                <div class="ctrl">
+                    <label class="ctrl-label" for="targetSize">Or fit it into a size</label>
+                    <select id="targetSize">
+                        <option value="0" selected>Off — use the bitrate above</option>
+                        <option value="8">8 MB</option>
+                        <option value="10">10 MB</option>
+                        <option value="16">16 MB</option>
+                        <option value="20">20 MB</option>
+                        <option value="25">25 MB</option>
+                    </select>
+                    <p class="ctrl-note" id="targetNote" hidden></p>
                 </div>
 
                 <div class="size-preview">
@@ -283,6 +312,8 @@
                 <li>192 kbps — music in high quality</li>
                 <li>320 kbps — maximum quality, for when size matters least</li>
             </ul>
+            <h3>Compress to a size: 8, 16 or 25 MB</h3>
+            <p>If the file has to stay under a limit, choose the size under “Or fit it into a size”. The compressor works out the highest bitrate at which a recording of that length fits: a 30-minute recording fits into 16 MB at 64 kbps, and a 4-minute song fits into 8 MB at 256 kbps. With several files, each one gets its own bitrate.</p>
             <h3>Fit email and chat limits</h3>
             <p>Most email services cap attachments at 20–25 MB: roughly 20–25 minutes of audio at 128 kbps, or 40–50 minutes at 64 kbps. For voice, 64 kbps at 22050 Hz keeps speech clear at the smallest size.</p>
             <h3>WAV to MP3: the biggest saving</h3>
@@ -295,7 +326,7 @@
             <dl>
                 <div><dt>What it does</dt><dd>Makes audio files smaller by re-encoding them to MP3, and shows the expected size first. One file or a batch, saved as a ZIP.</dd></div>
                 <div><dt>Input</dt><dd>MP3, WAV, M4A, FLAC, OGG.</dd></div>
-                <div><dt>Output</dt><dd>MP3 at 64–320 kbps; the sample rate kept, or 44.1, 22.05 or 16 kHz.</dd></div>
+                <div><dt>Output</dt><dd>MP3 at 64–320 kbps, or at the highest bitrate that fits a chosen size (8, 10, 16, 20 or 25 MB); the sample rate kept, or 44.1, 22.05 or 16 kHz.</dd></div>
                 <div><dt>Typical size</dt><dd>About 1 MB per minute at 128 kbps, 0.5 MB per minute at 64 kbps.</dd></div>
                 <div><dt>Where it runs</dt><dd>In your browser, with the LAME MP3 encoder compiled to WebAssembly. Files are never uploaded.</dd></div>
             </dl>
@@ -308,9 +339,12 @@
             <div class="faq-item"><div class="faq-q">Does compression affect quality?</div><div class="faq-a">Lossy compression removes some data. At 192 kbps or higher, most listeners cannot tell the difference from the original; for speech, 64 kbps is enough.</div></div>
             <div class="faq-item"><div class="faq-q">Can I compress several files at once?</div><div class="faq-a">Yes. Drop several files: all of them are compressed with the same settings, and you can download each one or all of them as a ZIP.</div></div>
             <div class="faq-item"><div class="faq-q">Which sample rate should I use for voice?</div><div class="faq-a">22050 Hz keeps speech clear and makes the file smaller. 16000 Hz is the smallest and still fine for speech, but not for music.</div></div>
+            <div class="faq-item"><div class="faq-q">Can I compress an audio file to a specific size, like 16 MB?</div><div class="faq-a">Yes. Choose 8, 10, 16, 20 or 25 MB under “Or fit it into a size”, and the highest bitrate that fits the recording’s length is used. If a recording is too long to fit even at 32 kbps, cut it first with the audio trimmer.</div></div>
+            <div class="faq-item"><div class="faq-q">Is this a dynamics compressor?</div><div class="faq-a">No. This tool makes the file smaller; it does not even out loud and quiet parts like the compressor effect in music software. To make a quiet recording louder, use the volume booster.</div></div>
             <div class="faq-item"><div class="faq-q">Is my audio uploaded?</div><div class="faq-a">No. All compression happens in your browser.</div></div>
         </section>
     </div>
+    <nav class="at-related" aria-label="Related tools"><span>Related:</span><a href="/wav-to-mp3/">WAV to MP3</a><a href="/converter/">Converter</a><a href="/audio-trimmer/">Audio Trimmer</a></nav>
     <footer class="at-footer">
         <div class="at-footer-inner">
             <nav class="at-footer-tools" aria-label="All tools"><a href="/converter/">Converter</a><a href="/voice-to-text/">Voice to Text</a><a href="/text-to-speech/">Text to Speech</a><a href="/audio-trimmer/">Trimmer</a><a href="/audio-speed-changer/">Speed Changer</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-joiner/">Joiner</a><a href="/audio-compressor/" aria-current="page">Compressor</a><a href="/vocal-remover/">Vocal Remover</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
@@ -326,6 +360,8 @@
         const panel = document.getElementById('panel');
         const bitrateEl = document.getElementById('bitrate');
         const sampleRateEl = document.getElementById('sampleRate');
+        const targetEl = document.getElementById('targetSize');
+        const targetNote = document.getElementById('targetNote');
         const origSizeEl = document.getElementById('origSize');
         const estSizeEl = document.getElementById('estSize');
         const estSaveEl = document.getElementById('estSave');
@@ -339,11 +375,14 @@
         const downloadBtn = document.getElementById('downloadBtn');
 
         let audioCtx, buffer, origBytes = 0, fileBase = 'audio', lastUrl = null;
-        let batch = null, batchDuration = 0;   // several files at once (/batch.js)
+        let batch = null, batchDuration = 0, batchDurations = [];   // several files at once (/batch.js)
         const batchList = document.getElementById('batchList');
         const compressText = compressBtn.textContent, downloadText = downloadBtn.textContent;
         const B = { files: (n) => n + ' files', compress: (n) => 'Compress ' + n + ' files', zip: 'Download all (ZIP)',
             done: (ok, n) => (ok === n ? n + ' files' : ok + ' of ' + n + ' files') };
+        const TS = { fits: (k, mb) => k + ' kbps fits it into ' + mb + ' MB.',
+            tooLong: (mb) => 'Too long for ' + mb + ' MB even at 32 kbps: cut it with the audio trimmer, or choose a larger size.',
+            each: (mb) => 'Each file gets the highest bitrate that fits it into ' + mb + ' MB.' };
 
         dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
         dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
@@ -351,14 +390,31 @@
         fileInput.addEventListener('change', () => handleFiles(fileInput.files));
         bitrateEl.addEventListener('change', updateEstimate);
         sampleRateEl.addEventListener('change', updateEstimate);
+        targetEl.addEventListener('change', updateEstimate);
 
         function fmtSize(bytes){ return bytes >= 1048576 ? (bytes/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(bytes/1024))+' KB'; }
 
+        // Target size: the highest standard MP3 bitrate whose file of this length fits into mb megabytes, keeping 3%
+        // for headers and rounding; 0 if not even 32 kbps fits. Without a target, the bitrate selector decides.
+        const MP3_KBPS = [32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+        const targetMB = () => parseInt(targetEl.value, 10);
+        function fitKbps(mb, duration){
+            const max = mb * 1e6 * 8 * 0.97 / duration / 1000;
+            return MP3_KBPS.filter((k) => k <= max).pop() || 0;
+        }
+        function kbpsFor(duration){   // a file whose length is unknown keeps the selected bitrate
+            return targetMB() && duration ? (fitKbps(targetMB(), duration) || MP3_KBPS[0]) : parseInt(bitrateEl.value, 10);
+        }
         function updateEstimate(){
+            const mb = targetMB();
+            bitrateEl.disabled = !!mb;
             const duration = batch ? batchDuration : buffer && buffer.duration;
             if (!duration) return;
-            const kbps = parseInt(bitrateEl.value, 10);
-            const est = (kbps * 1000 / 8) * duration; // CBR MP3 bytes
+            const kbps = batch ? 0 : kbpsFor(duration);
+            targetNote.hidden = !mb;
+            if (mb) targetNote.textContent = batch ? TS.each(mb) : fitKbps(mb, duration) ? TS.fits(kbps, mb) : TS.tooLong(mb);
+            const est = batch && mb ? batchDurations.reduce((s, d) => s + kbpsFor(d) * 125 * d, 0)
+                : (batch ? parseInt(bitrateEl.value, 10) : kbps) * 125 * duration;   // CBR MP3 bytes
             estSizeEl.textContent = '~' + fmtSize(est);
             if (origBytes > 0){
                 const save = Math.round((1 - est/origBytes) * 100);
@@ -376,7 +432,7 @@
             reset();
             const mod = await import('/batch.js');
             batch = new mod.BatchList(batchList, files);
-            origBytes = batch.totalBytes; batchDuration = 0;
+            origBytes = batch.totalBytes; batchDuration = 0; batchDurations = [];
             document.getElementById('fileName').textContent = B.files(files.length);
             document.getElementById('fileMeta').textContent = fmtSize(origBytes);
             origSizeEl.textContent = fmtSize(origBytes);
@@ -388,7 +444,7 @@
             const media = await import('/media.js'), list = batch;
             await Promise.all(files.map((f, i) => media.probe(f).then((info) => {
                 if (batch !== list) return;
-                batchDuration += info.duration;
+                batchDuration += info.duration; batchDurations[i] = info.duration;
                 batch.meta(i, fmtSize(f.size) + ' · ' + mod.fmtTime(info.duration));
             }).catch(() => {})));
             if (batch === list) updateEstimate();
@@ -408,11 +464,12 @@
         }
 
         async function compressBatch(){
-            const list = batch, kbps = parseInt(bitrateEl.value, 10), targetSr = parseInt(sampleRateEl.value, 10);
+            const list = batch, targetSr = parseInt(sampleRateEl.value, 10);
+            if (targetMB()) trackTarget();
             compressBtn.disabled = true; result.classList.add('hidden');
             list.restart();
             for (let i = 0; i < list.items.length; i++){
-                const file = list.items[i].file;
+                const file = list.items[i].file, kbps = kbpsFor(batchDurations[i] || 0);
                 list.progress(i, 0);
                 try {
                     const blob = await compressOne(file, kbps, targetSr, (p) => list.progress(i, p));
@@ -480,7 +537,8 @@
             progressWrap.classList.remove('hidden'); progressFill.style.width = '4%'; progressText.textContent = 'Preparing…';
             try {
                 const targetSr = parseInt(sampleRateEl.value, 10);
-                const kbps = parseInt(bitrateEl.value, 10);
+                const kbps = kbpsFor(buffer.duration);
+                if (targetMB()) trackTarget();
                 const rbuf = await resample(buffer, targetSr);
                 const blob = await encodeMP3(rbuf, kbps);
                 if (lastUrl) URL.revokeObjectURL(lastUrl);
@@ -500,6 +558,9 @@
             compressBtn.disabled = false;
         }
 
+        function trackTarget(){
+            if (typeof gtag === 'function') gtag('event', 'compress_target', { size_mb: targetMB() });
+        }
         function reset(){
             if (batch){ batch.clear(); batch = null; }
             compressBtn.textContent = compressText; downloadBtn.textContent = downloadText;

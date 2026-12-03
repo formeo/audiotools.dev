@@ -366,6 +366,19 @@
                         <small>Hear it as you adjust</small>
                     </a>
                 </div>
+                <div class="popular-tasks">
+                    <h3 id="popular-tasks">Popular tasks</h3>
+                    <ul aria-labelledby="popular-tasks">
+                        <li><a href="/audio-compressor/">Reduce audio file size</a></li>
+                        <li><a href="/audio-joiner/">Merge audio files</a></li>
+                        <li><a href="/mp3-to-wav/">Convert MP3 to WAV</a></li>
+                        <li><a href="/mp4-to-mp3/">Convert MP4 to MP3</a></li>
+                        <li><a href="/video-to-mp3/">Extract audio from a video</a></li>
+                        <li><a href="/text-to-speech/">Free text to speech</a></li>
+                        <li><a href="/vocal-remover/">Remove vocals from a song</a></li>
+                        <li><a href="/stem-splitter/">Split drums and bass</a></li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -420,6 +433,12 @@
 
                 <h3>Audio Compressor</h3>
                 <p>Reduce audio file size by re-encoding to <strong>MP3 at the bitrate and sample rate you choose</strong>. With the <a href="/audio-compressor/">audio compressor</a>, a 44 MB WAV can become about 4 MB at 128 kbps — handy for email attachments and messaging apps.</p>
+
+                <h3>Vocal Remover</h3>
+                <p>Split a song into an <strong>instrumental (karaoke) track and the vocals</strong>. The <a href="/vocal-remover/">vocal remover</a> runs the SCNet separation model in your browser, and a 30-second preview lets you hear the result before you process the whole song. On a computer the <a href="/stem-splitter/">stem splitter</a> also separates drums, bass and the other instruments.</p>
+
+                <h3>Slowed + Reverb</h3>
+                <p>Make a <strong>slowed + reverb</strong>, sped-up or nightcore version of a song. The <a href="/slowed-reverb/">slowed + reverb</a> tool lets you set the speed and the reverb and hear each change as you go, then download MP3 or WAV.</p>
 
                 <h3>How browser audio processing works</h3>
                 <p>Modern browsers include powerful audio processing capabilities through the Web Audio API. When you load a file, the browser decodes it into raw PCM audio data (an AudioBuffer). This data can then be processed — trimmed, converted, analyzed, or played back — entirely in JavaScript. The result is encoded back into a file format and downloaded. No network requests are made during processing.</p>

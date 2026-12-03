@@ -14,7 +14,7 @@
       gtag('config', 'G-62ZJNZFRES');
     </script>
     <title>在线音频压缩 — 免费，无需上传 | AudioTools.dev</title>
-    <meta name="description" content="在线压缩音频文件：减小 MP3、WAV 体积，方便通过邮件、Telegram 或 Discord 发送。可选码率，先查看压缩后大小。免费，无需上传，无需注册。">
+    <meta name="description" content="在线减小音频文件大小：把 MP3、WAV 或 M4A 压缩到指定码率或指定大小（8、16、25 MB），方便邮件和聊天发送。免费，无需上传，无需注册。">
     <meta name="keywords" content="MP3压缩, 减小音频文件大小, 音频压缩, 音频变小, 邮件发送音频, 在线MP3压缩, WAV转MP3压缩">
     <link rel="canonical" href="https://audiotools.dev/zh/audio-compressor/">
     <link rel="alternate" hreflang="en" href="https://audiotools.dev/audio-compressor/">
@@ -25,21 +25,21 @@
     <meta property="og:locale" content="zh_CN">
     <meta property="og:url" content="https://audiotools.dev/zh/audio-compressor/">
     <meta property="og:title" content="在线音频压缩 — 免费，无需上传">
-    <meta property="og:description" content="在线压缩音频文件：减小 MP3、WAV 体积，方便通过邮件、Telegram 或 Discord 发送。可选码率，先查看压缩后大小。免费，无需上传，无需注册。">
+    <meta property="og:description" content="在线减小音频文件大小：把 MP3、WAV 或 M4A 压缩到指定码率或指定大小（8、16、25 MB），方便邮件和聊天发送。免费，无需上传，无需注册。">
     <meta property="og:image" content="https://audiotools.dev/og/zh-audio-compressor.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="在线音频压缩 — 免费，无需上传">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="在线音频压缩 — 免费，无需上传">
-    <meta name="twitter:description" content="在线压缩音频文件：减小 MP3、WAV 体积，方便通过邮件、Telegram 或 Discord 发送。可选码率，先查看压缩后大小。免费，无需上传，无需注册。">
+    <meta name="twitter:description" content="在线减小音频文件大小：把 MP3、WAV 或 M4A 压缩到指定码率或指定大小（8、16、25 MB），方便邮件和聊天发送。免费，无需上传，无需注册。">
     <meta name="twitter:image" content="https://audiotools.dev/og/zh-audio-compressor.png">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","inLanguage": "zh-CN","name":"音频压缩 — AudioTools.dev","url":"https://audiotools.dev/zh/audio-compressor/","description":"在线压缩音频文件：减小 MP3、WAV 体积，方便通过邮件、Telegram 或 Discord 发送。可选码率，先查看压缩后大小。免费，无需上传，无需注册。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
+    {"@context":"https://schema.org","@type":"WebApplication","inLanguage": "zh-CN","name":"音频压缩 — AudioTools.dev","url":"https://audiotools.dev/zh/audio-compressor/","description":"在线减小音频文件大小：把 MP3、WAV 或 M4A 压缩到指定码率或指定大小（8、16、25 MB），方便邮件和聊天发送。免费，无需上传，无需注册。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-02"}
     </script>
     <script type="application/ld+json">
     {
@@ -88,6 +88,22 @@
             },
             {
                 "@type": "Question",
+                "name": "可以把音频压缩到指定大小吗，比如 16 MB？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "可以。在“或压缩到指定大小”中选择 8、10、16、20 或 25 MB，工具会按录音时长使用能放下的最高码率。如果录音太长，连 32 kbps 也放不下，请先用音频剪辑截短。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "这是动态压缩器吗？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不是。这个工具用来减小文件体积，不会像音乐软件中的压缩效果器那样平衡响亮和安静的部分。想让小声的录音变响，请使用音量增强器。"
+                }
+            },
+            {
+                "@type": "Question",
                 "name": "我的音频会被上传吗？",
                 "acceptedAnswer": {
                     "@type": "Answer",
@@ -120,6 +136,7 @@
 
         .ctrl{margin-bottom:16px}
         .ctrl-label{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px;display:block}
+        .ctrl-note{font-size:13px;color:var(--text2);margin-top:6px}
         select{width:100%;padding:11px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;cursor:pointer}
         select:focus{outline:none;border-color:var(--green)}
 
@@ -212,7 +229,7 @@
                 </div>
 
                 <div class="ctrl">
-                    <label class="ctrl-label">码率——越低文件越小</label>
+                    <label class="ctrl-label" for="bitrate">码率——越低文件越小</label>
                     <select id="bitrate">
                         <option value="64">64 kbps — 语音 / 播客（最小）</option>
                         <option value="128" selected>128 kbps — 通用（推荐）</option>
@@ -222,13 +239,25 @@
                     </select>
                 </div>
                 <div class="ctrl">
-                    <label class="ctrl-label">采样率</label>
+                    <label class="ctrl-label" for="sampleRate">采样率</label>
                     <select id="sampleRate">
                         <option value="0" selected>保持原样</option>
                         <option value="44100">44100 Hz — CD 音质</option>
                         <option value="22050">22050 Hz — 更小，适合语音</option>
                         <option value="16000">16000 Hz — 最小，仅限语音</option>
                     </select>
+                </div>
+                <div class="ctrl">
+                    <label class="ctrl-label" for="targetSize">或压缩到指定大小</label>
+                    <select id="targetSize">
+                        <option value="0" selected>关闭——使用上面的码率</option>
+                        <option value="8">8 MB</option>
+                        <option value="10">10 MB</option>
+                        <option value="16">16 MB</option>
+                        <option value="20">20 MB</option>
+                        <option value="25">25 MB</option>
+                    </select>
+                    <p class="ctrl-note" id="targetNote" hidden></p>
                 </div>
 
                 <div class="size-preview">
@@ -283,6 +312,8 @@
                 <li>192 kbps — 高品质音乐</li>
                 <li>320 kbps — 最高品质，适合不在意大小的时候</li>
             </ul>
+            <h3>压缩到指定大小：8、16 或 25 MB</h3>
+            <p>如果文件不能超过某个大小，在“或压缩到指定大小”中选择即可。压缩工具会根据录音时长算出能放下的最高码率：30 分钟的录音用 64 kbps 可以放进 16 MB，4 分钟的歌曲用 256 kbps 可以放进 8 MB。处理多个文件时，每个文件各用自己的码率。</p>
             <h3>满足邮件和聊天的大小限制</h3>
             <p>大多数邮箱把附件限制在 20–25 MB：128 kbps 约可容纳 20–25 分钟音频，64 kbps 约 40–50 分钟。如果是语音，64 kbps 加 22050 Hz 能在最小体积下保持清晰。</p>
             <h3>WAV 转 MP3：节省最多</h3>
@@ -295,7 +326,7 @@
             <dl>
                 <div><dt>功能</dt><dd>把音频重新编码为 MP3 来减小文件，并先显示预计大小。可处理单个文件或一批文件，打包为 ZIP。</dd></div>
                 <div><dt>输入</dt><dd>MP3、WAV、M4A、FLAC、OGG。</dd></div>
-                <div><dt>输出</dt><dd>MP3，64–320 kbps；采样率保持不变，或 44.1、22.05、16 kHz。</dd></div>
+                <div><dt>输出</dt><dd>MP3，64–320 kbps，或按所选大小（8、10、16、20、25 MB）自动取能放下的最高码率；采样率保持不变，或 44.1、22.05、16 kHz。</dd></div>
                 <div><dt>常见大小</dt><dd>128 kbps 时每分钟约 1 MB，64 kbps 时每分钟约 0.5 MB。</dd></div>
                 <div><dt>在哪里运行</dt><dd>在您的浏览器中，使用编译为 WebAssembly 的 LAME MP3 编码器。文件绝不上传。</dd></div>
             </dl>
@@ -308,9 +339,12 @@
             <div class="faq-item"><div class="faq-q">压缩会影响音质吗？</div><div class="faq-a">有损压缩会去掉一部分数据。在 192 kbps 及以上，大多数听众听不出与原文件的区别；如果是语音，64 kbps 就够了。</div></div>
             <div class="faq-item"><div class="faq-q">可以一次压缩多个文件吗？</div><div class="faq-a">可以。拖入多个文件，它们会使用相同的设置压缩，可以单独下载，也可以打包成 ZIP 一次下载。</div></div>
             <div class="faq-item"><div class="faq-q">语音应该用什么采样率？</div><div class="faq-a">22050 Hz 能保持语音清晰，同时让文件更小。16000 Hz 最小，语音仍然可以，但不适合音乐。</div></div>
+            <div class="faq-item"><div class="faq-q">可以把音频压缩到指定大小吗，比如 16 MB？</div><div class="faq-a">可以。在“或压缩到指定大小”中选择 8、10、16、20 或 25 MB，工具会按录音时长使用能放下的最高码率。如果录音太长，连 32 kbps 也放不下，请先用音频剪辑截短。</div></div>
+            <div class="faq-item"><div class="faq-q">这是动态压缩器吗？</div><div class="faq-a">不是。这个工具用来减小文件体积，不会像音乐软件中的压缩效果器那样平衡响亮和安静的部分。想让小声的录音变响，请使用音量增强器。</div></div>
             <div class="faq-item"><div class="faq-q">我的音频会被上传吗？</div><div class="faq-a">不会。所有压缩都在您的浏览器中完成。</div></div>
         </section>
     </div>
+    <nav class="at-related" aria-label="相关工具"><span>相关工具：</span><a href="/zh/wav-to-mp3/">WAV 转 MP3</a><a href="/zh/converter/">转换器</a><a href="/zh/audio-trimmer/">音频剪辑</a></nav>
     <footer class="at-footer">
         <div class="at-footer-inner">
             <nav class="at-footer-tools" aria-label="全部工具"><a href="/zh/converter/">转换器</a><a href="/zh/voice-to-text/">语音转文字</a><a href="/zh/text-to-speech/">文字转语音</a><a href="/zh/audio-trimmer/">剪辑</a><a href="/zh/audio-speed-changer/">变速</a><a href="/zh/volume-booster/">音量增强</a><a href="/zh/audio-joiner/">合并</a><a href="/zh/audio-compressor/" aria-current="page">压缩</a><a href="/zh/vocal-remover/">人声消除</a><a href="/zh/slowed-reverb/">慢速混响</a></nav>
@@ -326,6 +360,8 @@
         const panel = document.getElementById('panel');
         const bitrateEl = document.getElementById('bitrate');
         const sampleRateEl = document.getElementById('sampleRate');
+        const targetEl = document.getElementById('targetSize');
+        const targetNote = document.getElementById('targetNote');
         const origSizeEl = document.getElementById('origSize');
         const estSizeEl = document.getElementById('estSize');
         const estSaveEl = document.getElementById('estSave');
@@ -339,11 +375,14 @@
         const downloadBtn = document.getElementById('downloadBtn');
 
         let audioCtx, buffer, origBytes = 0, fileBase = 'audio', lastUrl = null;
-        let batch = null, batchDuration = 0;   // several files at once (/batch.js)
+        let batch = null, batchDuration = 0, batchDurations = [];   // several files at once (/batch.js)
         const batchList = document.getElementById('batchList');
         const compressText = compressBtn.textContent, downloadText = downloadBtn.textContent;
         const B = { files: (n) => n + ' 个文件', compress: (n) => '压缩 ' + n + ' 个文件', zip: '全部下载（ZIP）',
             done: (ok, n) => (ok === n ? n + ' 个文件' : n + ' 个中的 ' + ok + ' 个') };
+        const TS = { fits: (k, mb) => '用 ' + k + ' kbps 可以放进 ' + mb + ' MB。',
+            tooLong: (mb) => '即使用 32 kbps 也超过 ' + mb + ' MB：请先用音频剪辑截短，或选择更大的大小。',
+            each: (mb) => '每个文件都会使用能放进 ' + mb + ' MB 的最高码率。' };
 
         dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
         dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
@@ -351,14 +390,31 @@
         fileInput.addEventListener('change', () => handleFiles(fileInput.files));
         bitrateEl.addEventListener('change', updateEstimate);
         sampleRateEl.addEventListener('change', updateEstimate);
+        targetEl.addEventListener('change', updateEstimate);
 
         function fmtSize(bytes){ return bytes >= 1048576 ? (bytes/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(bytes/1024))+' KB'; }
 
+        // Target size: the highest standard MP3 bitrate whose file of this length fits into mb megabytes, keeping 3%
+        // for headers and rounding; 0 if not even 32 kbps fits. Without a target, the bitrate selector decides.
+        const MP3_KBPS = [32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+        const targetMB = () => parseInt(targetEl.value, 10);
+        function fitKbps(mb, duration){
+            const max = mb * 1e6 * 8 * 0.97 / duration / 1000;
+            return MP3_KBPS.filter((k) => k <= max).pop() || 0;
+        }
+        function kbpsFor(duration){   // a file whose length is unknown keeps the selected bitrate
+            return targetMB() && duration ? (fitKbps(targetMB(), duration) || MP3_KBPS[0]) : parseInt(bitrateEl.value, 10);
+        }
         function updateEstimate(){
+            const mb = targetMB();
+            bitrateEl.disabled = !!mb;
             const duration = batch ? batchDuration : buffer && buffer.duration;
             if (!duration) return;
-            const kbps = parseInt(bitrateEl.value, 10);
-            const est = (kbps * 1000 / 8) * duration; // CBR MP3 bytes
+            const kbps = batch ? 0 : kbpsFor(duration);
+            targetNote.hidden = !mb;
+            if (mb) targetNote.textContent = batch ? TS.each(mb) : fitKbps(mb, duration) ? TS.fits(kbps, mb) : TS.tooLong(mb);
+            const est = batch && mb ? batchDurations.reduce((s, d) => s + kbpsFor(d) * 125 * d, 0)
+                : (batch ? parseInt(bitrateEl.value, 10) : kbps) * 125 * duration;   // CBR MP3 bytes
             estSizeEl.textContent = '~' + fmtSize(est);
             if (origBytes > 0){
                 const save = Math.round((1 - est/origBytes) * 100);
@@ -376,7 +432,7 @@
             reset();
             const mod = await import('/batch.js');
             batch = new mod.BatchList(batchList, files);
-            origBytes = batch.totalBytes; batchDuration = 0;
+            origBytes = batch.totalBytes; batchDuration = 0; batchDurations = [];
             document.getElementById('fileName').textContent = B.files(files.length);
             document.getElementById('fileMeta').textContent = fmtSize(origBytes);
             origSizeEl.textContent = fmtSize(origBytes);
@@ -388,7 +444,7 @@
             const media = await import('/media.js'), list = batch;
             await Promise.all(files.map((f, i) => media.probe(f).then((info) => {
                 if (batch !== list) return;
-                batchDuration += info.duration;
+                batchDuration += info.duration; batchDurations[i] = info.duration;
                 batch.meta(i, fmtSize(f.size) + ' · ' + mod.fmtTime(info.duration));
             }).catch(() => {})));
             if (batch === list) updateEstimate();
@@ -408,11 +464,12 @@
         }
 
         async function compressBatch(){
-            const list = batch, kbps = parseInt(bitrateEl.value, 10), targetSr = parseInt(sampleRateEl.value, 10);
+            const list = batch, targetSr = parseInt(sampleRateEl.value, 10);
+            if (targetMB()) trackTarget();
             compressBtn.disabled = true; result.classList.add('hidden');
             list.restart();
             for (let i = 0; i < list.items.length; i++){
-                const file = list.items[i].file;
+                const file = list.items[i].file, kbps = kbpsFor(batchDurations[i] || 0);
                 list.progress(i, 0);
                 try {
                     const blob = await compressOne(file, kbps, targetSr, (p) => list.progress(i, p));
@@ -480,7 +537,8 @@
             progressWrap.classList.remove('hidden'); progressFill.style.width = '4%'; progressText.textContent = '准备中…';
             try {
                 const targetSr = parseInt(sampleRateEl.value, 10);
-                const kbps = parseInt(bitrateEl.value, 10);
+                const kbps = kbpsFor(buffer.duration);
+                if (targetMB()) trackTarget();
                 const rbuf = await resample(buffer, targetSr);
                 const blob = await encodeMP3(rbuf, kbps);
                 if (lastUrl) URL.revokeObjectURL(lastUrl);
@@ -500,6 +558,9 @@
             compressBtn.disabled = false;
         }
 
+        function trackTarget(){
+            if (typeof gtag === 'function') gtag('event', 'compress_target', { size_mb: targetMB() });
+        }
         function reset(){
             if (batch){ batch.clear(); batch = null; }
             compressBtn.textContent = compressText; downloadBtn.textContent = downloadText;

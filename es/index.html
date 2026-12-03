@@ -366,6 +366,15 @@
                         <small>Escucha los cambios en tiempo real</small>
                     </a>
                 </div>
+                <div class="popular-tasks">
+                    <h3 id="popular-tasks">Tareas frecuentes</h3>
+                    <ul aria-labelledby="popular-tasks">
+                        <li><a href="/es/mp4-to-mp3/">Convertir MP4 a MP3</a></li>
+                        <li><a href="/es/converter/">Convertir audio a MP3, WAV o FLAC</a></li>
+                        <li><a href="/es/text-to-speech/">Texto a voz gratis</a></li>
+                        <li><a href="/es/vocal-remover/">Quitar la voz de una canción</a></li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -420,6 +429,12 @@
 
                 <h3>Compresor de audio</h3>
                 <p>Reduce el tamaño del audio volviéndolo a codificar en <strong>MP3 con la tasa de bits y de muestreo que elijas</strong>. Con el <a href="/audio-compressor/">compresor de audio</a>, un WAV de 44 MB puede quedar en unos 4 MB a 128 kbps, ideal para correo y mensajería.</p>
+
+                <h3>Quitar voz</h3>
+                <p>Separa una canción en una <strong>pista instrumental (karaoke) y la voz</strong>. La herramienta para <a href="/es/vocal-remover/">quitar la voz</a> ejecuta el modelo de separación SCNet en tu navegador, y una vista previa de 30 segundos te deja oír el resultado antes de procesar la canción completa. En un ordenador, el <a href="/stem-splitter/">separador de pistas</a> también separa la batería, el bajo y los demás instrumentos.</p>
+
+                <h3>Slowed + Reverb</h3>
+                <p>Crea una versión <strong>slowed + reverb</strong>, acelerada o nightcore de una canción. La herramienta <a href="/slowed-reverb/">slowed + reverb</a> te deja ajustar la velocidad y la reverberación y oír cada cambio al momento; después descarga MP3 o WAV.</p>
 
                 <h3>Cómo funciona el procesamiento de audio en el navegador</h3>
                 <p>Los navegadores modernos incluyen potentes funciones de audio mediante la Web Audio API. Al cargar un archivo, el navegador lo decodifica en datos PCM sin procesar (un AudioBuffer). Después puede recortarlo, convertirlo, analizarlo o reproducirlo completamente en JavaScript. El resultado se codifica y se descarga sin realizar solicitudes de red durante el procesamiento.</p>

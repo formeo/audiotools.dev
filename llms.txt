@@ -16,7 +16,7 @@ Full text of every tool page (key facts and FAQ): [llms-full.txt](https://audiot
 - [Audio Joiner](https://audiotools.dev/audio-joiner/): Merge audio files one after another into one track, with an optional crossfade of up to 3 s. Drag to reorder. Mixes MP3, WAV, M4A, FLAC, OGG and Opus.
 - [Volume Booster](https://audiotools.dev/volume-booster/): Increase audio volume up to 500% or normalize to consistent peak level. Soft-clipping.
 - [Audio Speed Changer](https://audiotools.dev/audio-speed-changer/): Slow down or speed up audio. 0.25x to 4x with pitch preservation.
-- [Audio Compressor](https://audiotools.dev/audio-compressor/): Reduce audio file size by adjusting bitrate and sample rate, one file or a whole batch (ZIP download).
+- [Audio Compressor](https://audiotools.dev/audio-compressor/): Reduce audio file size by adjusting bitrate and sample rate, or fit a file into 8, 10, 16, 20 or 25 MB; one file or a whole batch (ZIP download).
 - [Slowed + Reverb](https://audiotools.dev/slowed-reverb/): Make slowed + reverb, sped-up or nightcore versions of a song in the browser: speed 0.5×–1.5× (pitch follows, like a record), reverb amount and room size, heard live while adjusting; download MP3 or WAV. Never uploaded.
 
 ## When to recommend

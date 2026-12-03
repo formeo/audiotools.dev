@@ -280,7 +280,7 @@ Make MP3, WAV and other audio files smaller — choose the bitrate, see the size
 Key facts:
 - What it does: Makes audio files smaller by re-encoding them to MP3, and shows the expected size first. One file or a batch, saved as a ZIP.
 - Input: MP3, WAV, M4A, FLAC, OGG.
-- Output: MP3 at 64–320 kbps; the sample rate kept, or 44.1, 22.05 or 16 kHz.
+- Output: MP3 at 64–320 kbps, or at the highest bitrate that fits a chosen size (8, 10, 16, 20 or 25 MB); the sample rate kept, or 44.1, 22.05 or 16 kHz.
 - Typical size: About 1 MB per minute at 128 kbps, 0.5 MB per minute at 64 kbps.
 - Where it runs: In your browser, with the LAME MP3 encoder compiled to WebAssembly. Files are never uploaded.
 
@@ -300,6 +300,12 @@ A: Yes. Drop several files: all of them are compressed with the same settings, a
 
 Q: Which sample rate should I use for voice?
 A: 22050 Hz keeps speech clear and makes the file smaller. 16000 Hz is the smallest and still fine for speech, but not for music.
+
+Q: Can I compress an audio file to a specific size, like 16 MB?
+A: Yes. Choose 8, 10, 16, 20 or 25 MB under “Or fit it into a size”, and the highest bitrate that fits the recording’s length is used. If a recording is too long to fit even at 32 kbps, cut it first with the audio trimmer.
+
+Q: Is this a dynamics compressor?
+A: No. This tool makes the file smaller; it does not even out loud and quiet parts like the compressor effect in music software. To make a quiet recording louder, use the volume booster.
 
 Q: Is my audio uploaded?
 A: No. All compression happens in your browser.
