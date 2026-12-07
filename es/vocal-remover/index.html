@@ -432,9 +432,11 @@
         showStemsOpt();
         if (VIEW) stemsChk.checked = true;
         document.querySelectorAll('input[name="quality"]').forEach((r) => r.addEventListener('change', () => {
+            stopPlayback(true);
             document.getElementById('note').textContent = MODELS[quality()].note;
             showStemsOpt();
         }));
+        stemsChk.addEventListener('change', () => stopPlayback(true));
         const RATE = 44100;   // SCNet's rate: the song is decoded at it, so nothing is resampled again
 
         // Analytics: where people give up. Only the model, rough durations, the device type and the stage are sent —
@@ -489,6 +491,19 @@
         let song = null, fileBase = 'song', worker = null, job = null, urls = [];
         let res = null;   // the last result: { inst, voc } channels, { drums, bass, other } when split, preview or not
 
+        const audioPlayers = ['instAudio', 'vocAudio', 'mixAudio', 'drumsAudio', 'bassAudio',
+            'otherAudio', 'nodrumsAudio', 'nobassAudio'].map((id) => document.getElementById(id));
+        function stopPlayback(resetPosition, clearSources) {
+            audioPlayers.forEach((a) => {
+                a.pause();
+                if (resetPosition && a.readyState > 0) a.currentTime = 0;
+                if (clearSources) { a.removeAttribute('src'); a.load(); }
+            });
+        }
+        audioPlayers.forEach((a) => a.addEventListener('play', () => {
+            audioPlayers.forEach((other) => { if (other !== a) other.pause(); });
+        }));
+
         // Several CPU threads need cross-origin isolation, which only headers give: /coi-sw.js adds them. Browsers with
         // COEP "credentialless" (Chromium, Firefox; window.chrome / window.netscape tell them apart from Safari) get it;
         // the first visit reloads once, before a song is chosen. Safari runs on one thread.
@@ -526,6 +541,7 @@
 
         async function handleFile(file) {
             if (!file || job) return;
+            stopPlayback(true);
             let buf;
             errorMsg.hidden = true;
             const next = document.getElementById('next-actions'); if (next) next.remove();
@@ -573,6 +589,7 @@
         async function run(threads, preview) {
             if (!song || job) return;
             preview = preview === true;
+            stopPlayback(true, true);
             runBtn.disabled = previewBtn.disabled = true;
             errorMsg.hidden = true;
             result.classList.add('hidden');
@@ -793,10 +810,10 @@
             if (job) { clearTimeout(job.timer); worker.terminate(); worker = null; job = null; }
             if (pitchWorker) { pitchWorker.terminate(); pitchWorker = null; }
             song = null; res = null;
+            stopPlayback(true, true);
             urls.forEach((u) => URL.revokeObjectURL(u));
             if (mixUrl) URL.revokeObjectURL(mixUrl);
             urls = []; mixUrl = null;
-            ['instAudio', 'vocAudio', 'mixAudio', 'drumsAudio', 'bassAudio', 'otherAudio', 'nodrumsAudio', 'nobassAudio'].forEach((id) => { const a = document.getElementById(id); a.pause(); a.removeAttribute('src'); });
             fileInput.value = '';
             document.title = TITLE;
             errorMsg.hidden = longHint.hidden = true;
