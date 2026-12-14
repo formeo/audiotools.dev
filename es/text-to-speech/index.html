@@ -76,7 +76,7 @@
                 "name": "¿Puedo descargar la voz como archivo de audio?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Esta herramienta no ofrece descarga de audio: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. Si necesitas conservar el sonido, puedes capturarlo con un programa de grabación del sistema."
+                    "text": "En esta página no: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. La página texto a MP3 (en inglés) explica cómo guardar la voz como archivo WAV o MP3 con las voces de tu ordenador, y una versión que guarda el archivo directamente en el navegador está en camino."
                 }
             },
             {
@@ -99,9 +99,7 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -281,7 +279,7 @@
             </div>
             <div class="faq-item">
                 <div class="faq-q">¿Puedo descargar la voz como archivo de audio?</div>
-                <div class="faq-a">Esta herramienta no ofrece descarga de audio: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. Si necesitas conservar el sonido, puedes capturarlo con un programa de grabación del sistema.</div>
+                <div class="faq-a">En esta página no: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. La página <a href="/text-to-mp3/">texto a MP3</a> (en inglés) explica cómo guardar la voz como archivo WAV o MP3 con las voces de tu ordenador, y una versión que guarda el archivo directamente en el navegador está en camino.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-q">¿Qué voces e idiomas están disponibles?</div>
@@ -294,7 +292,6 @@
         </section>
     </div>
 
-    <nav class="at-related" aria-label="Herramientas relacionadas"><span>Relacionadas:</span><a href="/es/converter/">Conversor</a></nav>
     <footer class="at-footer">
         <div class="at-footer-inner">
             <nav class="at-footer-tools" aria-label="Todas las herramientas"><a href="/es/converter/">Conversor</a><a href="/voice-to-text/">Voz a texto</a><a href="/es/text-to-speech/" aria-current="page">Texto a voz</a><a href="/audio-trimmer/">Recorte</a><a href="/audio-speed-changer/">Velocidad</a><a href="/volume-booster/">Volumen</a><a href="/audio-joiner/">Unir</a><a href="/audio-mixer/">Mezclar</a><a href="/audio-compressor/">Compresor</a><a href="/es/vocal-remover/">Quitar voz</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>

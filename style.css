@@ -1,3 +1,16 @@
+/* Archivo (SIL OFL 1.1, fonts/OFL.txt), served from this domain: Google Fonts can't be reached from mainland China and
+   blocked the first paint there. Subset to Latin + Latin Extended-A, weights 400–800 and widths 100–125% (what the site
+   uses); other scripts fall back to the system fonts in each font-family list. */
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 400 800;
+    font-stretch: 100% 125%;
+    font-display: swap;
+    src: url('/fonts/archivo-latin.woff2') format('woff2');
+    unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD;
+}
+
 /* AudioTools.dev — shared look ("Signal path"): design tokens, type, site nav and footer,
    tool header and panel. Tool-specific layout stays in each page's own <style>. */
 

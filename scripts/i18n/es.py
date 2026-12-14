@@ -36,9 +36,9 @@ COMMON = [
 
 HOME = [
     ('title="LLM info"', 'title="Información para LLM"'),
-    ('Free Online Audio Tools — No Upload | AudioTools.dev', 'Herramientas de audio gratis online — Sin subir archivos | AudioTools.dev'),
+    ('Free Online Audio Tools — No Upload | AudioTools.dev', 'Herramientas de audio gratis, sin subir archivos | AudioTools.dev'),
     ('Free audio tools that run in your browser: convert, trim, join, boost, change speed, compress, remove vocals, text to speech and voice to text. No upload.',
-     'Herramientas de audio gratuitas que funcionan en tu navegador: convierte, recorta, une, ajusta el volumen y la velocidad, comprime, quita la voz y transcribe. Sin subir archivos.'),
+     'Herramientas de audio gratis en tu navegador: quita la voz, convierte, recorta, une, comprime y transcribe. Sin subir archivos ni registrarte.'),
     ('audio tools online, audio converter, voice to text, text to speech, audio trimmer, mp3 converter, audio editor online, free audio tools, browser audio processing',
      'herramientas de audio online, conversor de audio, voz a texto, texto a voz, recortar audio, conversor mp3, editor de audio online, quitar voz de una canción, convertir mp4 a mp3'),
     ('Audio tools that never upload your files — AudioTools.dev', 'Herramientas de audio que nunca suben tus archivos — AudioTools.dev'),
@@ -161,7 +161,7 @@ TABLES = {'home': HOME}
 
 
 CONVERTER = [
-    ('Audio Converter Online — Free, No Upload | AudioTools.dev', 'Conversor de audio online — Gratis y sin subir archivos | AudioTools.dev'),
+    ('Audio Converter Online — Free, No Upload | AudioTools.dev', 'Conversor de audio online gratis, sin subidas | AudioTools.dev'),
     ('Convert audio or video files to MP3, M4A, WAV or FLAC in your browser. No upload, no server, 100% private. Free online audio converter.',
      'Convierte audio o video a MP3, M4A, WAV o FLAC en tu navegador. Sin subidas ni servidores, 100 % privado. Conversor de audio online gratuito.'),
     ('audio converter online, convert mp3 wav, wav to mp3, mp3 converter, audio format converter, free audio converter, browser audio converter, private audio converter',
@@ -273,11 +273,10 @@ VOCAL_REMOVER = [('<div class="quality" role="radiogroup" aria-label="Quality">'
   "note: 'Una prueba: el mejor modelo para voces, ejecutado en la tarjeta gráfica. La primera vez descarga 464 MB desde Hugging Face. Si se detiene, "
   "usa Más limpio.' },"),
  ('<title>Vocal Remover — Free Karaoke &amp; Acapella Maker | AudioTools.dev</title>',
-  '<title>Quitar voz de una canción — Crea karaoke y a capela gratis | AudioTools.dev</title>'),
+  '<title>Quitar la voz de una canción online gratis | AudioTools.dev</title>'),
  ('Remove vocals from any song: make a karaoke instrumental or extract the acapella. Free, unlimited, no upload, no account — the song never leaves '
   'your device.',
-  'Quita la voz de cualquier canción: crea una pista instrumental para karaoke o extrae la voz a capela. Gratis, sin límites, subidas ni registro: '
-  'la canción nunca sale de tu dispositivo.'),
+  'Quita la voz de una canción y crea la pista para karaoke o la voz a capela. Gratis y sin registro: la canción nunca sale de tu dispositivo.'),
  ('vocal remover, remove vocals from song, karaoke maker, instrumental maker, acapella extractor, isolate vocals, backing track, vocal remover '
   'online free, no upload',
   'quitar voz de una canción, eliminador de voces, quitar voz online, crear karaoke, pista instrumental, extraer acapella, separar voz y música, '
@@ -556,10 +555,12 @@ TEXT_TO_SPEECH = [('<title>Text to Speech Online — Free, No Sign-Up | AudioToo
   '<div class="faq-a">Sí, es completamente gratuita y no tiene límites. Usa la API de síntesis de voz integrada en tu navegador, por lo que no '
   'genera costes de servidor ni restricciones de uso.</div>'),
  ('<div class="faq-q">Can I download the speech as an audio file?</div>', '<div class="faq-q">¿Puedo descargar la voz como archivo de audio?</div>'),
- ('<div class="faq-a">The Web Speech Synthesis API plays audio directly through your speakers. For downloadable audio, you can use screen recording '
-  'software to capture the output. We may add a download feature in a future update.</div>',
-  '<div class="faq-a">Esta herramienta no ofrece descarga de audio: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. Si '
-  'necesitas conservar el sonido, puedes capturarlo con un programa de grabación del sistema.</div>'),
+ ('<div class="faq-a">Not on this page: the Web Speech Synthesis API plays audio straight through your speakers. The <a href="/text-to-mp3/">text to '
+  'MP3</a> page shows how to save speech as a WAV or MP3 file with the voices built into your computer, and a version that saves the file right in '
+  'the browser is on the way.</div>',
+  '<div class="faq-a">En esta página no: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. La página <a href="/text-to-mp3/">'
+  'texto a MP3</a> (en inglés) explica cómo guardar la voz como archivo WAV o MP3 con las voces de tu ordenador, y una versión que guarda el archivo '
+  'directamente en el navegador está en camino.</div>'),
  ('<div class="faq-q">Which voices and languages are available?</div>', '<div class="faq-q">¿Qué voces e idiomas están disponibles?</div>'),
  ('<div class="faq-a">Available voices depend on your browser and operating system. Chrome typically offers the most voices (50+), followed by '
   'Safari and Edge. Windows, macOS, and Android each provide their own set of system voices.</div>',

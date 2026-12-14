@@ -105,6 +105,11 @@ FACTS = {
            ('Length', 'Until the longest track ends, or until the first track ends.'),
            ('Output', 'MP3 (192 kbps) or WAV; lowered automatically if the mix would clip.'),
            ('Where it runs', 'In your browser, with the Web Audio API. Files are never uploaded.')],
+    'zh': [('功能', '让多个音频文件同时播放并保存为一个文件，例如人声配背景音乐。'),
+           ('每条音轨', '音量 0–200%、开始时间、淡入和淡出；音轨可以循环到混音结束。'),
+           ('长度', '到最长的音轨结束，或到第一条音轨结束。'),
+           ('输出', 'MP3（192 kbps）或 WAV；混音过响时会自动降低音量，避免削波。'),
+           ('运行位置', '在浏览器中使用 Web Audio API 运行，文件绝不上传。')],
 },
 'volume-booster': {
     'en': [('What it does', 'Raises or lowers the volume by up to 500%, or normalizes the loudest peak to −1 dBFS without clipping.'),

@@ -14,31 +14,32 @@
       gtag('config', 'G-62ZJNZFRES');
     </script>
     <title>Audio Mixer Online — Overlay Audio Files Free | AudioTools.dev</title>
-    <meta name="description" content="Mix audio files online: put a voice over background music, set each track&#39;s volume, start time and fades, loop the music. Free, no upload, no sign-up.">
+    <meta name="description" content="Mix audio files online: put a voice over background music, set the volume, start and fades of each track, loop the music. Free, no upload.">
     <meta name="keywords" content="audio mixer online, overlay audio, mix audio files, voice over music, add background music to audio, combine two audio files at the same time, mp3 mixer">
     <link rel="canonical" href="https://audiotools.dev/audio-mixer/">
     <link rel="alternate" hreflang="en" href="https://audiotools.dev/audio-mixer/">
+    <link rel="alternate" hreflang="zh" href="https://audiotools.dev/zh/audio-mixer/">
     <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/audio-mixer/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AudioTools.dev">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://audiotools.dev/audio-mixer/">
     <meta property="og:title" content="Audio Mixer Online — Overlay Audio Files Free">
-    <meta property="og:description" content="Mix audio files online: put a voice over background music, set each track&#39;s volume, start time and fades, loop the music. Free, no upload, no sign-up.">
+    <meta property="og:description" content="Mix audio files online: put a voice over background music, set the volume, start and fades of each track, loop the music. Free, no upload.">
     <meta property="og:image" content="https://audiotools.dev/og/home.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Audio Mixer Online — Overlay Audio Files Free">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Audio Mixer Online — Overlay Audio Files Free">
-    <meta name="twitter:description" content="Mix audio files online: put a voice over background music, set each track&#39;s volume, start time and fades, loop the music. Free, no upload, no sign-up.">
+    <meta name="twitter:description" content="Mix audio files online: put a voice over background music, set the volume, start and fades of each track, loop the music. Free, no upload.">
     <meta name="twitter:image" content="https://audiotools.dev/og/home.png">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"Audio Mixer — AudioTools.dev","url":"https://audiotools.dev/audio-mixer/","description":"Mix audio files online: put a voice over background music, set each track's volume, start time and fades, loop the music. Free, no upload, no sign-up.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-03"}
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Audio Mixer — AudioTools.dev","url":"https://audiotools.dev/audio-mixer/","description":"Mix audio files online: put a voice over background music, set the volume, start and fades of each track, loop the music. Free, no upload.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roman Gordienko","url":"https://github.com/formeo"},"isPartOf":{"@type":"WebSite","name":"AudioTools.dev","url":"https://audiotools.dev"},"dateModified":"2026-12-03"}
     </script>
     <script type="application/ld+json">
     {
@@ -96,9 +97,7 @@
         ]
     }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <style>
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -172,6 +171,13 @@
                 <a href="/vocal-remover/">Vocal Remover</a>
                 <a href="/voice-to-text/">Voice to Text</a>
                 <a href="/text-to-speech/">Text to Speech</a>
+                <details class="at-lang" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+                    <summary aria-label="Language">EN</summary>
+                    <ul class="at-lang-list" aria-label="Language">
+                        <li><a href="/audio-mixer/" hreflang="en" lang="en" aria-current="page">English</a></li>
+                        <li><a href="/zh/audio-mixer/" hreflang="zh" lang="zh">中文</a></li>
+                    </ul>
+                </details>
             </div>
             <details class="at-menu" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
                 <summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tools</span></summary>
@@ -188,6 +194,7 @@
                     <li><a href="/audio-mixer/" aria-current="page">Audio Mixer</a></li>
                     <li><a href="/audio-compressor/">Audio Compressor</a></li>
                     <li class="at-menu-all"><a href="/">All tools</a></li>
+                    <li class="at-menu-lang"><span>Language</span><div><a href="/audio-mixer/" hreflang="en" lang="en" aria-current="page">English</a><a href="/zh/audio-mixer/" hreflang="zh" lang="zh">中文</a></div></li>
                 </ul>
             </details>
         </div>

@@ -27,6 +27,14 @@ jobs:
             echo '::error::The word "AI" appeared on a Text to Speech page; see the comment in seo-check.yml.'
             exit 1
           fi
+      - name: No render-blocking requests to Google Fonts
+        # fonts.googleapis.com can't be reached from mainland China, where a large share of visitors come from, and a
+        # stylesheet from it held back the first paint there. Archivo is served from /fonts/ (see style.css).
+        run: |
+          if grep -rl --include='*.html' 'fonts.googleapis.com\|fonts.gstatic.com' . ; then
+            echo '::error::A page loads Google Fonts again; use /fonts/archivo-latin.woff2 (preload + style.css).'
+            exit 1
+          fi
 
   donate:
     runs-on: ubuntu-latest

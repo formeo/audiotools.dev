@@ -35,9 +35,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -88,6 +86,14 @@
     <main class="container content">
         <h1>Changelog</h1>
         <p>What's new on AudioTools.dev, newest first. The full history is on <a href="https://github.com/formeo/audiotools.dev/commits/main" rel="noopener">GitHub</a>.</p>
+        <section class="entry">
+            <h2><time datetime="2026-12-14">December 14, 2026</time></h2>
+            <ul>
+                <li>The typeface now comes from AudioTools.dev itself instead of Google Fonts: pages open faster, and in places where Google can't be reached, such as mainland China, they no longer wait for it.</li>
+                <li><a href="/audio-mixer/">Audio Mixer</a> in <a href="/zh/audio-mixer/">Chinese</a>.</li>
+                <li><a href="/text-to-mp3/">Text to MP3</a>: how to save text to speech as an audio file today with the voices built into your computer. Saving it right in the browser is in the works.</li>
+            </ul>
+        </section>
         <section class="entry">
             <h2><time datetime="2026-12-03">December 3, 2026</time></h2>
             <ul>

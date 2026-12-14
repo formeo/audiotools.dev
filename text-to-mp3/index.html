@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#EEF1F0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-62ZJNZFRES"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-62ZJNZFRES');
+    </script>
+    <title>Text to MP3: Save Text to Speech as Audio | AudioTools.dev</title>
+    <meta name="description" content="Save text to speech as an MP3 or WAV file: free ways that work today with the voices built into your computer, and an in-browser version on the way.">
+    <meta name="keywords" content="text to mp3, text to audio, save text to speech as mp3, text to speech download, text to wav, text to audio file free">
+    <link rel="canonical" href="https://audiotools.dev/text-to-mp3/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AudioTools.dev">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://audiotools.dev/text-to-mp3/">
+    <meta property="og:title" content="Text to MP3: Save Text to Speech as Audio">
+    <meta property="og:description" content="Save text to speech as an MP3 or WAV file: free ways that work today with the voices built into your computer, and an in-browser version on the way.">
+    <meta property="og:image" content="https://audiotools.dev/og/home.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Text to MP3: Save Text to Speech as Audio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Text to MP3: Save Text to Speech as Audio">
+    <meta name="twitter:description" content="Save text to speech as an MP3 or WAV file: free ways that work today with the voices built into your computer, and an in-browser version on the way.">
+    <meta name="twitter:image" content="https://audiotools.dev/og/home.png">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Why can't the Text to Speech page save a file?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It reads aloud with your browser's voices through the Web Speech API, which plays sound straight to the speakers and gives no access to the audio. Saving a file needs a voice that runs inside the page, which is what the browser version will add."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How can I save text to speech as an MP3 right now?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Use the built-in voice of your computer: the say command on macOS, Windows PowerShell on Windows or espeak-ng on Linux, as shown above. Each makes a WAV file, which the WAV to MP3 converter turns into an MP3."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Will the browser version be free?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, like every tool on AudioTools.dev: no account, no limits, nothing uploaded."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "When will it be ready?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "There is no date yet. Press “I want this” above: the number of people asking decides how soon it comes."
+                }
+            }
+        ]
+    }
+    </script>
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+        .container{max-width:860px;margin:0 auto;padding:0 20px}
+
+        .tool-area{ padding:28px;margin-bottom:32px}
+        .drop-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer;transition:all .2s}
+        .drop-zone:hover,.drop-zone.dragover{border-color:var(--green);background:rgba(35, 70, 245, 0.04)}
+        .drop-zone p{color:var(--text2);font-size:14px;margin-top:8px}
+        .drop-icon{font-size:36px}
+        input[type="file"]{display:none}
+
+        .track-list{list-style:none;margin:18px 0 0}
+        .track{padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
+        .track-head{display:flex;align-items:center;gap:10px}
+        .track-idx{width:22px;height:22px;flex:none;border-radius:6px;background:var(--surface2);color:var(--text2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+        .track-name{flex:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .track-dur{font-size:12px;color:var(--text2);font-family:monospace}
+        .track-btns{display:flex;gap:2px}
+        .track-btns button{background:none;border:none;color:var(--text2);cursor:pointer;font-size:15px;padding:2px 5px;border-radius:4px}
+        .track-btns button:hover{color:var(--text);background:var(--surface2)}
+        .track-btns .rm:hover{color:var(--red)}
+        .add-more{display:inline-block;margin-top:12px;color:var(--green);font-size:13px;font-weight:600;cursor:pointer;background:none;border:none}
+
+        .track-ctrls{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:12px;align-items:end}
+        .track-ctrls label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text2)}
+        .track-ctrls label b{color:var(--text);font-family:monospace}
+        .track-ctrls input[type="number"]{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
+        .track-ctrls input[type="range"]{flex:none;height:6px;min-width:0;width:100%;margin:16px 0}
+        .track-ctrls .tc-loop{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--text)}
+        .tc-loop input{width:18px;height:18px;accent-color:var(--accent)}
+        .mix-opts{margin:20px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:600}
+        .mix-opts select{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:inherit;font-weight:400}
+        @media(max-width:600px){.track-ctrls{grid-template-columns:repeat(3,minmax(0,1fr))}.track-ctrls .tc-vol{grid-column:1/-1}}
+        .xfade{margin:22px 0 4px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+        .xfade label{font-size:14px;font-weight:600}
+        .xfade .xval{color:var(--green);font-weight:700;font-family:monospace}
+        input[type="range"]{flex:1;min-width:160px;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--surface2);outline:none}
+        input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:3px solid var(--bg)}
+        input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:3px solid var(--bg)}
+        .total-line{text-align:center;font-size:13px;color:var(--text2);margin:16px 0 0}
+        .total-line b{color:var(--text)}
+
+        .btn-row{display:flex;gap:10px;margin-top:20px}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;transition:all .2s;border:none;cursor:pointer}
+        .btn-primary{background:var(--green);color: #fff}
+        .btn-primary:hover{background:var(--green2)}
+        .btn-primary:disabled{opacity:.4;cursor:not-allowed}
+        .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+        .btn-secondary:hover{border-color:var(--accent)}
+
+        .progress-wrap{margin-top:18px}
+        .progress-bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+        .progress-fill{height:100%;width:0;background:var(--green);transition:width .15s}
+        .progress-text{text-align:center;font-size:13px;color:var(--text2);margin-top:8px}
+        .result{margin-top:20px;padding:18px;background:var(--bg);border:1px solid var(--green);border-radius:var(--radius)}
+        .result .result-title{font-size:14px;font-weight:700;margin-bottom:12px}
+        .result audio{width:100%;margin-bottom:14px}
+        .hidden{display:none!important}
+
+        @media(max-width:600px){.btn-row{flex-direction:column}}
+
+        .soon{padding:28px 30px}
+        .soon-badge{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+        .soon-title{font-size:24px;font-weight:800;font-stretch:112%;margin:0 0 10px;color:var(--text)}
+        .soon p{color:var(--text2);line-height:1.6;max-width:640px}
+        .soon .btn-row{margin-top:20px}
+        .soon .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+        .soon-note{margin-top:14px;font-size:14px}
+        .seo-content pre{background:var(--text);color:#f4f6f5;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin:8px 0 12px}
+        .seo-content pre code{background:none;padding:0;color:inherit;font-size:inherit}
+        .seo-content h2:not(:first-child){margin-top:44px}
+    </style>
+</head>
+<body>
+    <nav class="at-nav" aria-label="Main">
+        <div class="at-nav-inner">
+            <a href="/" class="at-logo"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true"><path class="g-acc" d="M1 10h4l2-7 3 14 3-11 3 8 2-4h9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>AudioTools.dev</a>
+            <div class="at-nav-links">
+                <a href="/converter/">Converter</a>
+                <a href="/vocal-remover/">Vocal Remover</a>
+                <a href="/voice-to-text/">Voice to Text</a>
+                <a href="/text-to-speech/">Text to Speech</a>
+            </div>
+            <details class="at-menu" ontoggle="if(this.open){var d=this;setTimeout(function(){document.addEventListener('click',function c(e){if(!d.contains(e.target))d.open=false;document.removeEventListener('click',c)})})}" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+                <summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tools</span></summary>
+                <ul class="at-menu-list" aria-label="All tools">
+                    <li><a href="/converter/">Converter</a></li>
+                    <li><a href="/vocal-remover/">Vocal Remover</a></li>
+                    <li><a href="/voice-to-text/">Voice to Text</a></li>
+                    <li><a href="/text-to-speech/">Text to Speech</a></li>
+                    <li><a href="/volume-booster/">Volume Booster</a></li>
+                    <li><a href="/audio-trimmer/">Audio Trimmer</a></li>
+                    <li><a href="/audio-speed-changer/">Speed Changer</a></li>
+                    <li><a href="/slowed-reverb/">Slowed + Reverb</a></li>
+                    <li><a href="/audio-joiner/">Audio Joiner</a></li>
+                    <li><a href="/audio-mixer/">Audio Mixer</a></li>
+                    <li><a href="/audio-compressor/">Audio Compressor</a></li>
+                    <li class="at-menu-all"><a href="/">All tools</a></li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <svg class="hero-glyph" viewBox="0 0 160 56" aria-hidden="true"><path class="g-ink" d="M6 14h52M6 24h40M6 34h48M6 44h30"/><polyline class="g-acc" points="84,28 92,16 100,40 108,10 116,44 124,20 132,34 140,24 154,28"/></svg>
+            <h1>Text to MP3</h1>
+            <p>Save text to speech as an audio file — right in the browser soon, with your computer's own voices today</p>
+        </section>
+
+        <div class="tool-area soon">
+            <p class="soon-badge">In the works</p>
+            <h2 class="soon-title">Type text, get an MP3 — in this tab</h2>
+            <p>The browser version will read your text with a voice model that runs on your device, the same way the vocal remover separates songs: nothing is uploaded, no account, MP3 or WAV out. Until it is ready, the ways below already make an audio file for free.</p>
+            <div class="btn-row">
+                <button class="btn btn-primary" id="wantBtn" type="button">I want this</button>
+                <a class="btn btn-secondary" href="/text-to-speech/">Listen to text now</a>
+            </div>
+            <p class="soon-note" id="wantNote" hidden>Thanks — counted. The more people ask, the sooner it ships. Meanwhile, use one of the ways below.</p>
+        </div>
+
+        <section class="seo-content">
+            <h2>Save text to speech as a file today</h2>
+            <p>Every computer already has voices that can write speech to a file, without any app to install. Each command below makes a WAV file; to get an MP3, drop the WAV on the <a href="/wav-to-mp3/">WAV to MP3 converter</a>.</p>
+
+            <h3>macOS: the say command</h3>
+            <p>Open Terminal and run:</p>
+            <pre><code>say -o speech.wav --data-format=LEI16@22050 "Hello, this is a test."</code></pre>
+            <p>To read a whole text file, use <code>-f text.txt</code> instead of the quoted text. <code>say -v '?'</code> lists the voices; pick one with <code>-v Samantha</code>, for example.</p>
+
+            <h3>Windows: PowerShell</h3>
+            <p>Open Windows PowerShell (the one built into Windows) and run:</p>
+            <pre><code>Add-Type -AssemblyName System.Speech
+$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$s.SetOutputToWaveFile("$HOME\Desktop\speech.wav")
+$s.Speak("Hello, this is a test.")
+$s.Dispose()</code></pre>
+            <p>To read a text file, replace the quoted text with <code>(Get-Content text.txt -Raw)</code>. The file appears on your desktop.</p>
+
+            <h3>Linux: espeak-ng</h3>
+            <pre><code>espeak-ng -w speech.wav "Hello, this is a test."</code></pre>
+            <p>Use <code>-f text.txt</code> for a file and <code>-v es</code> or another language code for the voice. The voice sounds robotic, but it covers many languages.</p>
+
+            <h3>Then make it an MP3</h3>
+            <p>Drop the WAV on the <a href="/wav-to-mp3/">WAV to MP3 converter</a>, which also runs in your browser. To trim silence at the start or end, use the <a href="/audio-trimmer/">audio trimmer</a>; to put the voice over music, the <a href="/audio-mixer/">audio mixer</a>.</p>
+
+            <h2>What the browser version will do</h2>
+            <ul>
+                <li>Read the text you paste or type and save it as MP3 or WAV.</li>
+                <li>Voices in several languages, starting with English, Chinese and Spanish.</li>
+                <li>Download each voice once (tens of megabytes), then work offline.</li>
+                <li>Keep the text on your device, like every tool on this site.</li>
+            </ul>
+        </section>
+
+        <section class="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item"><div class="faq-q">Why can't the Text to Speech page save a file?</div><div class="faq-a">It reads aloud with your browser's voices through the Web Speech API, which plays sound straight to the speakers and gives no access to the audio. Saving a file needs a voice that runs inside the page, which is what the browser version will add.</div></div>
+            <div class="faq-item"><div class="faq-q">How can I save text to speech as an MP3 right now?</div><div class="faq-a">Use the built-in voice of your computer: the say command on macOS, Windows PowerShell on Windows or espeak-ng on Linux, as shown above. Each makes a WAV file, which the WAV to MP3 converter turns into an MP3.</div></div>
+            <div class="faq-item"><div class="faq-q">Will the browser version be free?</div><div class="faq-a">Yes, like every tool on AudioTools.dev: no account, no limits, nothing uploaded.</div></div>
+            <div class="faq-item"><div class="faq-q">When will it be ready?</div><div class="faq-a">There is no date yet. Press “I want this” above: the number of people asking decides how soon it comes.</div></div>
+        </section>
+    </div>
+    <nav class="at-related" aria-label="Related tools"><span>Related:</span><a href="/text-to-speech/">Text to Speech</a><a href="/wav-to-mp3/">WAV to MP3</a><a href="/audio-mixer/">Audio Mixer</a></nav>
+    <footer class="at-footer">
+        <div class="at-footer-inner">
+            <nav class="at-footer-tools" aria-label="All tools"><a href="/converter/">Converter</a><a href="/voice-to-text/">Voice to Text</a><a href="/text-to-speech/">Text to Speech</a><a href="/audio-trimmer/">Trimmer</a><a href="/audio-speed-changer/">Speed Changer</a><a href="/volume-booster/">Volume Booster</a><a href="/audio-joiner/">Joiner</a><a href="/audio-mixer/">Mixer</a><a href="/audio-compressor/">Compressor</a><a href="/vocal-remover/">Vocal Remover</a><a href="/slowed-reverb/">Slowed + Reverb</a></nav>
+            <p><a href="/">AudioTools.dev</a> — free, open-source audio tools that run in your browser. Built by <a href="https://github.com/formeo" rel="noopener">Roman Gordienko</a>.</p>
+            <p class="at-footer-meta"><a href="/about/">About</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/formeo" rel="noopener">GitHub</a><a href="https://www.devtoolkit.site/" rel="noopener">DevToolKit.site</a></p>
+            <p><a class="at-support" href="/donate/">Support the project</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Count interest in the browser version (once per browser); nothing else is sent
+        const wantBtn = document.getElementById('wantBtn'), wantNote = document.getElementById('wantNote');
+        const done = () => { wantBtn.disabled = true; wantNote.hidden = false; };
+        try { if (localStorage.getItem('text_to_mp3_interest')) done(); } catch (e) { /* storage unavailable */ }
+        wantBtn.addEventListener('click', () => {
+            if (typeof gtag === 'function') gtag('event', 'text_to_mp3_interest');
+            try { localStorage.setItem('text_to_mp3_interest', '1'); } catch (e) { /* storage unavailable */ }
+            done();
+        });
+    </script>
+    <script src="/support.js"></script>
+    <script src="/assistant.js"></script>
+    <script src="/donate.js"></script>
+</body>
+</html>

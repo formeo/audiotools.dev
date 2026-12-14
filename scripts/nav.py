@@ -45,6 +45,7 @@ LANDINGS = [
     ('wav-to-mp3', 'WAV to MP3', 'WAV 转 MP3', 'WAV a MP3'),
     ('stem-splitter', 'Stem Splitter', '音轨分离', 'Separar pistas'),
     ('drum-remover', 'Drum Remover', '去鼓伴奏', 'Quitar batería'),
+    ('text-to-mp3', 'Text to MP3', '文字转 MP3', 'Texto a MP3'),
 ]
 NAMES = {t: labels for t, *labels in TOOLS + LANDINGS}
 # The "Related" line above the footer of a tool page: neighbours a visitor of that page is likely to need next.
@@ -66,7 +67,8 @@ RELATED = {
     'drum-remover': ['stem-splitter', 'vocal-remover', 'audio-trimmer'],
     'volume-booster': ['audio-compressor', 'audio-trimmer', 'converter'],
     'voice-to-text': ['text-to-speech', 'video-to-mp3', 'audio-trimmer'],
-    'text-to-speech': ['voice-to-text', 'audio-speed-changer', 'converter'],
+    'text-to-speech': ['text-to-mp3', 'voice-to-text', 'audio-speed-changer'],
+    'text-to-mp3': ['text-to-speech', 'wav-to-mp3', 'audio-mixer'],
 }
 RELATED_LABEL = {'en': ('Related tools', 'Related:'), 'zh': ('相关工具', '相关工具：'), 'es': ('Herramientas relacionadas', 'Relacionadas:')}
 # "Popular tasks" on the home pages: link text in the words people search with (Search Console, Dec 2026).

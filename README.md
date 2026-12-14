@@ -31,7 +31,8 @@ Chinese pages: [/zh/](https://audiotools.dev/zh/) and a /zh/ version of every to
 audiotools.dev/
 ├── index.html, zh/         ← Home page (EN, ZH) with the tool helper
 ├── <tool>/index.html       ← One folder per tool; tool-specific styles inline
-├── style.css               ← Shared look: tokens, nav, footer, tool header and panel, sections
+├── style.css               ← Shared look: tokens, nav, footer, tool header and panel, sections; @font-face for Archivo
+├── fonts/                  ← Archivo (SIL OFL) subset to Latin, weights 400–800, widths 100–125%; served here, not from Google Fonts
 ├── assistant.js            ← Home helper + "continue with this file" hand-off between tools
 ├── assistant-model.js      ← Generated tiny fallback intent model, loaded only after a rule-based no-match
 ├── media.js                ← Shared decoding/encoding on Mediabunny: convertFile (streams, video in), encodeBuffer

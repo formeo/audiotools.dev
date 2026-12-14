@@ -154,7 +154,7 @@
 
     // ---------- tool pages: "continue with this file" after a result ----------
     const ZH_PAGES = ['converter', 'volume-booster', 'text-to-speech', 'audio-joiner', 'audio-compressor',
-        'audio-trimmer', 'audio-speed-changer', 'voice-to-text', 'vocal-remover', 'slowed-reverb'];
+        'audio-trimmer', 'audio-speed-changer', 'voice-to-text', 'vocal-remover', 'slowed-reverb', 'audio-mixer'];
     const ES_PAGES = ['converter', 'vocal-remover', 'text-to-speech'];
     const toolUrl = (tool) => ZH && ZH_PAGES.includes(tool) ? '/zh/' + tool + '/'
         : ES && ES_PAGES.includes(tool) ? '/es/' + tool + '/' : '/' + tool + '/';
