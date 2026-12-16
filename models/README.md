@@ -1,7 +1,7 @@
 # Self-hosted models
 
-Copies of model files served from audiotools.dev, for networks where Hugging Face can't be reached (mainland China
-above all). Voice to Text downloads from Hugging Face first and switches to these only when that fails or stalls.
+Model files served from audiotools.dev. Voice to Text downloads Whisper from Hugging Face first and switches to this
+copy when that fails or stalls. Text to MP3 uses its self-hosted English voice directly.
 
 ## Xenova/whisper-base
 
@@ -20,3 +20,16 @@ reads for `dtype: 'q8'` on WebAssembly are kept.
 
 The decoder's hash matches the Git LFS object of `onnx/decoder_model_merged_quantized.onnx` in
 https://huggingface.co/Xenova/whisper-base. To refresh, download the same paths from that repository and compare.
+
+## Piper en_US LJSpeech medium INT8
+
+One US English female speaker, 22,050 Hz, used by Text to MP3. The LJ Speech dataset is public domain; see the
+vendored `MODEL_CARD` beside the model.
+
+Source archive: https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ljspeech-medium-int8.tar.bz2
+
+| File | Size | SHA-256 |
+|---|---|---|
+| en_US-ljspeech-medium.onnx | 19,349,795 | 206a8403baad4df7642156918a6ebe205798290d82f24d0d0119d7afa8a2738e |
+| tokens.txt | 940 | ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d |
+| en_US-ljspeech-medium.onnx.json | 4,972 | 141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860 |

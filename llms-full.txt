@@ -139,7 +139,7 @@ Q: Is this text-to-speech tool free?
 A: Yes, completely free with no limits. It uses your browser's built-in Speech Synthesis API, so there are no server costs and no restrictions on usage.
 
 Q: Can I download the speech as an audio file?
-A: Not on this page: the Web Speech Synthesis API plays audio straight through your speakers. The text to MP3 page shows how to save speech as a WAV or MP3 file with the voices built into your computer, and a version that saves the file right in the browser is on the way.
+A: Not on this page: the Web Speech Synthesis API plays audio straight through your speakers. Use the Text to MP3 page to generate English speech and download it as a WAV or MP3 file in your browser.
 
 Q: Which voices and languages are available?
 A: Available voices depend on your browser and operating system. Chrome typically offers the most voices (50+), followed by Safari and Edge. Windows, macOS, and Android each provide their own set of system voices.

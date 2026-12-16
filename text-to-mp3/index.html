@@ -13,23 +13,23 @@
       gtag('js', new Date());
       gtag('config', 'G-62ZJNZFRES');
     </script>
-    <title>Text to MP3: Save Text to Speech as Audio | AudioTools.dev</title>
-    <meta name="description" content="Save text to speech as an MP3 or WAV file: free ways that work today with the voices built into your computer, and an in-browser version on the way.">
+    <title>Text to MP3 — English Voice, WAV Download | AudioTools.dev</title>
+    <meta name="description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, no sign-up, nothing uploaded.">
     <meta name="keywords" content="text to mp3, text to audio, save text to speech as mp3, text to speech download, text to wav, text to audio file free">
     <link rel="canonical" href="https://audiotools.dev/text-to-mp3/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AudioTools.dev">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://audiotools.dev/text-to-mp3/">
-    <meta property="og:title" content="Text to MP3: Save Text to Speech as Audio">
-    <meta property="og:description" content="Save text to speech as an MP3 or WAV file: free ways that work today with the voices built into your computer, and an in-browser version on the way.">
+    <meta property="og:title" content="Text to MP3 — English Speech in Your Browser">
+    <meta property="og:description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, no sign-up, nothing uploaded.">
     <meta property="og:image" content="https://audiotools.dev/og/home.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Text to MP3: Save Text to Speech as Audio">
+    <meta property="og:image:alt" content="Text to MP3 — English Speech in Your Browser">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Text to MP3: Save Text to Speech as Audio">
-    <meta name="twitter:description" content="Save text to speech as an MP3 or WAV file: free ways that work today with the voices built into your computer, and an in-browser version on the way.">
+    <meta name="twitter:title" content="Text to MP3 — English Speech in Your Browser">
+    <meta name="twitter:description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, no sign-up, nothing uploaded.">
     <meta name="twitter:image" content="https://audiotools.dev/og/home.png">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -38,38 +38,54 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Text to MP3 — AudioTools.dev",
+        "url": "https://audiotools.dev/text-to-mp3/",
+        "description": "English text-to-speech with MP3 and WAV downloads, generated locally in the browser.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {"@type": "Person", "name": "Roman Gordienko", "url": "https://github.com/formeo"},
+        "isPartOf": {"@type": "WebSite", "name": "AudioTools.dev", "url": "https://audiotools.dev"},
+        "dateModified": "2026-12-14"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "Why can't the Text to Speech page save a file?",
+                "name": "Can I save the speech as an audio file?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "It reads aloud with your browser's voices through the Web Speech API, which plays sound straight to the speakers and gives no access to the audio. Saving a file needs a voice that runs inside the page, which is what the browser version will add."
+                    "text": "Yes. Generate the speech, listen to the result and choose MP3 or WAV for download. WAV is 16-bit PCM at 22,050 Hz; MP3 uses the same sample rate and is about 160 kbps."
                 }
             },
             {
                 "@type": "Question",
-                "name": "How can I save text to speech as an MP3 right now?",
+                "name": "Which languages and voices are available?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Use the built-in voice of your computer: the say command on macOS, Windows PowerShell on Windows or espeak-ng on Linux, as shown above. Each makes a WAV file, which the WAV to MP3 converter turns into an MP3."
+                    "text": "This version supports English only, with one US English female voice. Spanish and Chinese are not available here."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Will the browser version be free?",
+                "name": "Is my text uploaded to a server?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes, like every tool on AudioTools.dev: no account, no limits, nothing uploaded."
+                    "text": "No. Pronunciation and speech generation run in a Web Worker in your browser. Your typed text and generated audio are not sent to AudioTools.dev or added to analytics events."
                 }
             },
             {
                 "@type": "Question",
-                "name": "When will it be ready?",
+                "name": "Does it work offline?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "There is no date yet. Press “I want this” above: the number of people asking decides how soon it comes."
+                    "text": "The first run needs an internet connection to download about 36 MB of runtime and voice files. The browser caches the voice for later runs, but full offline use is not promised."
                 }
             }
         ]
@@ -139,13 +155,26 @@
 
         @media(max-width:600px){.btn-row{flex-direction:column}}
 
-        .soon{padding:28px 30px}
-        .soon-badge{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:3px 12px;margin-bottom:14px}
-        .soon-title{font-size:24px;font-weight:800;font-stretch:112%;margin:0 0 10px;color:var(--text)}
-        .soon p{color:var(--text2);line-height:1.6;max-width:640px}
-        .soon .btn-row{margin-top:20px}
-        .soon .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-        .soon-note{margin-top:14px;font-size:14px}
+        textarea{width:100%;min-height:180px;background:var(--bg);border:1.5px solid var(--ink);border-radius:var(--radius);padding:14px;font:inherit;font-size:15px;color:var(--text);resize:vertical;line-height:1.6}
+        textarea:focus{border-color:var(--accent)}
+        textarea::placeholder{color:var(--text2)}
+        textarea[readonly]{opacity:.75}
+        .char-count{font-size:12px;color:var(--text2);text-align:right;margin-top:6px;font-variant-numeric:tabular-nums}
+        .voice-line{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:14px}
+        .voice-line span{color:var(--text2)}
+        .voice-line strong{text-align:right}
+        .tool-note{margin-top:14px;font-size:13px;line-height:1.55;color:var(--text2)}
+        #generateBtn{flex:1}
+        progress{width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;background:var(--surface2);accent-color:var(--accent)}
+        progress::-webkit-progress-bar{background:var(--surface2)}
+        progress::-webkit-progress-value{background:var(--accent)}
+        progress::-moz-progress-bar{background:var(--accent)}
+        .status{display:none;margin-top:14px;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.5}
+        .status.active{display:block;background:rgba(35,70,245,.08);border:1px solid rgba(35,70,245,.2);color:var(--text)}
+        .status.error{display:block;background:rgba(198,40,40,.08);border:1px solid rgba(198,40,40,.25);color:var(--red)}
+        .result-meta{font-size:13px;color:var(--text2);font-variant-numeric:tabular-nums;margin-bottom:12px}
+        .result .out-format{margin:4px 0 12px}
+        .result .btn-row{justify-content:center;margin-top:0}
         .seo-content pre{background:var(--text);color:#f4f6f5;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin:8px 0 12px}
         .seo-content pre code{background:none;padding:0;color:inherit;font-size:inherit}
         .seo-content h2:not(:first-child){margin-top:44px}
@@ -185,23 +214,46 @@
         <section class="hero">
             <svg class="hero-glyph" viewBox="0 0 160 56" aria-hidden="true"><path class="g-ink" d="M6 14h52M6 24h40M6 34h48M6 44h30"/><polyline class="g-acc" points="84,28 92,16 100,40 108,10 116,44 124,20 132,34 140,24 154,28"/></svg>
             <h1>Text to MP3</h1>
-            <p>Save text to speech as an audio file — right in the browser soon, with your computer's own voices today</p>
+            <p>Turn English text into speech and save it as MP3 or WAV — right here, without uploading your text</p>
         </section>
 
-        <div class="tool-area soon">
-            <p class="soon-badge">In the works</p>
-            <h2 class="soon-title">Type text, get an MP3 — in this tab</h2>
-            <p>The browser version will read your text with a voice model that runs on your device, the same way the vocal remover separates songs: nothing is uploaded, no account, MP3 or WAV out. Until it is ready, the ways below already make an audio file for free.</p>
+        <div class="tool-area" id="ttsTool">
+            <label for="textInput" class="voice-line" style="margin-top:0;padding-top:0;border-top:0"><span>English text</span><span>Up to 5,000 characters</span></label>
+            <textarea id="textInput" lang="en" maxlength="5000" placeholder="Type or paste English text here…" spellcheck="true"></textarea>
+            <div class="char-count"><span id="charCount">0</span> / 5,000 characters</div>
+            <div class="voice-line"><span>Voice</span><strong>English (US) · female · one speaker</strong></div>
             <div class="btn-row">
-                <button class="btn btn-primary" id="wantBtn" type="button">I want this</button>
-                <a class="btn btn-secondary" href="/text-to-speech/">Listen to text now</a>
+                <button class="btn btn-primary" id="generateBtn" type="button" disabled>Generate audio</button>
+                <button class="btn btn-secondary hidden" id="cancelBtn" type="button">Cancel</button>
             </div>
-            <p class="soon-note" id="wantNote" hidden>Thanks — counted. The more people ask, the sooner it ships. Meanwhile, use one of the ways below.</p>
+            <p class="tool-note">First use downloads about 36 MB. Generation runs in a Worker and needs several hundred MB of free memory; a computer is recommended for long texts.</p>
+            <div class="progress-wrap hidden" id="progressWrap">
+                <progress id="progressBar" max="100" value="0" aria-label="Generation progress"></progress>
+                <p class="progress-text" id="progressText">Starting…</p>
+            </div>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+            <div class="result hidden" id="result" aria-busy="false">
+                <p class="result-title">Your speech is ready</p>
+                <p class="result-meta" id="resultMeta"></p>
+                <audio id="player" controls preload="metadata"></audio>
+                <div class="out-format">
+                    <label for="formatSelect">Format</label>
+                    <select id="formatSelect"><option value="mp3">MP3 · about 160 kbps</option><option value="wav">WAV · 16-bit PCM</option></select>
+                </div>
+                <div class="btn-row"><button class="btn btn-primary" id="downloadBtn" type="button">Download MP3</button></div>
+            </div>
         </div>
 
         <section class="seo-content">
-            <h2>Save text to speech as a file today</h2>
-            <p>Every computer already has voices that can write speech to a file, without any app to install. Each command below makes a WAV file; to get an MP3, drop the WAV on the <a href="/wav-to-mp3/">WAV to MP3 converter</a>.</p>
+            <h2>Generate English speech in your browser</h2>
+            <p>Type or paste up to 5,000 characters and select “Generate audio”. The page turns the words into phonemes, including numbers and unfamiliar English words, and runs one US English voice in a Web Worker. Longer text is generated in sequential parts and joined into one recording.</p>
+            <p>The first run downloads the speech runtime and voice, about 36 MB in total. Later runs can reuse the cached voice. Your text and the resulting audio stay on your device; they are not included in analytics events.</p>
+
+            <h3>MP3 or WAV</h3>
+            <p>The result is mono at the voice's native 22,050 Hz. Choose WAV for 16-bit PCM without another lossy encoding step, or MP3 for a smaller file at about 160 kbps. The audio keeps its native sample rate, without artificial upsampling.</p>
+
+            <h2>Other voices and languages on your computer</h2>
+            <p>The browser voice above is English only. For another voice or language, use your computer's speech tools. Each command below makes a WAV file; to get an MP3, drop the WAV on the <a href="/wav-to-mp3/">WAV to MP3 converter</a>.</p>
 
             <h3>macOS: the say command</h3>
             <p>Open Terminal and run:</p>
@@ -224,21 +276,14 @@ $s.Dispose()</code></pre>
             <h3>Then make it an MP3</h3>
             <p>Drop the WAV on the <a href="/wav-to-mp3/">WAV to MP3 converter</a>, which also runs in your browser. To trim silence at the start or end, use the <a href="/audio-trimmer/">audio trimmer</a>; to put the voice over music, the <a href="/audio-mixer/">audio mixer</a>.</p>
 
-            <h2>What the browser version will do</h2>
-            <ul>
-                <li>Read the text you paste or type and save it as MP3 or WAV.</li>
-                <li>Voices in several languages, starting with English, Chinese and Spanish.</li>
-                <li>Download each voice once (tens of megabytes), then work offline.</li>
-                <li>Keep the text on your device, like every tool on this site.</li>
-            </ul>
         </section>
 
         <section class="faq">
             <h2>Frequently asked questions</h2>
-            <div class="faq-item"><div class="faq-q">Why can't the Text to Speech page save a file?</div><div class="faq-a">It reads aloud with your browser's voices through the Web Speech API, which plays sound straight to the speakers and gives no access to the audio. Saving a file needs a voice that runs inside the page, which is what the browser version will add.</div></div>
-            <div class="faq-item"><div class="faq-q">How can I save text to speech as an MP3 right now?</div><div class="faq-a">Use the built-in voice of your computer: the say command on macOS, Windows PowerShell on Windows or espeak-ng on Linux, as shown above. Each makes a WAV file, which the WAV to MP3 converter turns into an MP3.</div></div>
-            <div class="faq-item"><div class="faq-q">Will the browser version be free?</div><div class="faq-a">Yes, like every tool on AudioTools.dev: no account, no limits, nothing uploaded.</div></div>
-            <div class="faq-item"><div class="faq-q">When will it be ready?</div><div class="faq-a">There is no date yet. Press “I want this” above: the number of people asking decides how soon it comes.</div></div>
+            <div class="faq-item"><div class="faq-q">Can I save the speech as an audio file?</div><div class="faq-a">Yes. Generate the speech, listen to the result and choose MP3 or WAV for download. WAV is 16-bit PCM at 22,050 Hz; MP3 uses the same sample rate and is about 160 kbps.</div></div>
+            <div class="faq-item"><div class="faq-q">Which languages and voices are available?</div><div class="faq-a">This version supports English only, with one US English female voice. Spanish and Chinese are not available here.</div></div>
+            <div class="faq-item"><div class="faq-q">Is my text uploaded to a server?</div><div class="faq-a">No. Pronunciation and speech generation run in a Web Worker in your browser. Your typed text and generated audio are not sent to AudioTools.dev or added to analytics events.</div></div>
+            <div class="faq-item"><div class="faq-q">Does it work offline?</div><div class="faq-a">The first run needs an internet connection to download about 36 MB of runtime and voice files. The browser caches the voice for later runs, but full offline use is not promised.</div></div>
         </section>
     </div>
     <nav class="at-related" aria-label="Related tools"><span>Related:</span><a href="/text-to-speech/">Text to Speech</a><a href="/wav-to-mp3/">WAV to MP3</a><a href="/audio-mixer/">Audio Mixer</a></nav>
@@ -251,18 +296,9 @@ $s.Dispose()</code></pre>
         </div>
     </footer>
 
-    <script>
-        // Count interest in the browser version (once per browser); nothing else is sent
-        const wantBtn = document.getElementById('wantBtn'), wantNote = document.getElementById('wantNote');
-        const done = () => { wantBtn.disabled = true; wantNote.hidden = false; };
-        try { if (localStorage.getItem('text_to_mp3_interest')) done(); } catch (e) { /* storage unavailable */ }
-        wantBtn.addEventListener('click', () => {
-            if (typeof gtag === 'function') gtag('event', 'text_to_mp3_interest');
-            try { localStorage.setItem('text_to_mp3_interest', '1'); } catch (e) { /* storage unavailable */ }
-            done();
-        });
-    </script>
+    <script src="/audio-export.js"></script>
     <script src="/support.js"></script>
+    <script src="/text-to-mp3/text-to-mp3.js"></script>
     <script src="/assistant.js"></script>
     <script src="/donate.js"></script>
 </body>

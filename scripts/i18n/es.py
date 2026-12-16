@@ -555,12 +555,10 @@ TEXT_TO_SPEECH = [('<title>Text to Speech Online — Free, No Sign-Up | AudioToo
   '<div class="faq-a">Sí, es completamente gratuita y no tiene límites. Usa la API de síntesis de voz integrada en tu navegador, por lo que no '
   'genera costes de servidor ni restricciones de uso.</div>'),
  ('<div class="faq-q">Can I download the speech as an audio file?</div>', '<div class="faq-q">¿Puedo descargar la voz como archivo de audio?</div>'),
- ('<div class="faq-a">Not on this page: the Web Speech Synthesis API plays audio straight through your speakers. The <a href="/text-to-mp3/">text to '
-  'MP3</a> page shows how to save speech as a WAV or MP3 file with the voices built into your computer, and a version that saves the file right in '
-  'the browser is on the way.</div>',
-  '<div class="faq-a">En esta página no: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. La página <a href="/text-to-mp3/">'
-  'texto a MP3</a> (en inglés) explica cómo guardar la voz como archivo WAV o MP3 con las voces de tu ordenador, y una versión que guarda el archivo '
-  'directamente en el navegador está en camino.</div>'),
+ ('<div class="faq-a">Not on this page: the Web Speech Synthesis API plays audio straight through your speakers. Use the <a href="/text-to-mp3/">Text to '
+  'MP3</a> page to generate English speech and download it as a WAV or MP3 file in your browser.</div>',
+  '<div class="faq-a">En esta página no: la Web Speech Synthesis API reproduce la voz directamente por los altavoces. Usa la página <a href="/text-to-mp3/">'
+  'Texto a MP3</a> (en inglés) para generar voz en inglés y descargarla como archivo WAV o MP3 en tu navegador.</div>'),
  ('<div class="faq-q">Which voices and languages are available?</div>', '<div class="faq-q">¿Qué voces e idiomas están disponibles?</div>'),
  ('<div class="faq-a">Available voices depend on your browser and operating system. Chrome typically offers the most voices (50+), followed by '
   'Safari and Edge. Windows, macOS, and Android each provide their own set of system voices.</div>',

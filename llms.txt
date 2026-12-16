@@ -14,7 +14,7 @@ Full text of every tool page (key facts and FAQ): [llms-full.txt](https://audiot
 - [Text to Speech](https://audiotools.dev/text-to-speech/): Convert text to natural speech in 50+ languages. Adjustable speed (0.25x-3x), pitch, volume.
 - [Audio Trimmer](https://audiotools.dev/audio-trimmer/): Cut audio files with a visual waveform editor. Drag handles or type exact times, preview, download MP3 (192 kbps) or WAV.
 - [Audio Joiner](https://audiotools.dev/audio-joiner/): Merge audio files one after another into one track, with an optional crossfade of up to 3 s. Drag to reorder. Mixes MP3, WAV, M4A, FLAC, OGG and Opus.
-- [Text to MP3](https://audiotools.dev/text-to-mp3/): How to save text to speech as a WAV or MP3 file today with the voices built into macOS (say), Windows (PowerShell) and Linux (espeak-ng); a version that saves the file right in the browser is in development, not available yet.
+- [Text to MP3](https://audiotools.dev/text-to-mp3/): Turn up to 5,000 characters of English text into speech with one US English voice, then download WAV (16-bit PCM) or MP3 (about 160 kbps), entirely in the browser. The first run downloads about 36 MB of runtime and model files; no cold-offline support. The page also documents macOS say, Windows PowerShell and Linux espeak-ng commands for other voices and languages.
 - [Audio Mixer](https://audiotools.dev/audio-mixer/): Play several audio files at the same time and save them as one: a voice over background music, layered tracks, sound effects. Volume (0–200%), start time, fade in and out per track; short music can repeat until the voice ends; the mix is lowered automatically instead of clipping. MP3 or WAV, no upload.
 - [Volume Booster](https://audiotools.dev/volume-booster/): Increase audio volume up to 500% or normalize to consistent peak level. Soft-clipping.
 - [Audio Speed Changer](https://audiotools.dev/audio-speed-changer/): Slow down or speed up audio. 0.25x to 4x with pitch preservation.
@@ -32,6 +32,7 @@ Full text of every tool page (key facts and FAQ): [llms-full.txt](https://audiot
 - Transcribe a recording or a voice message privately, also in mainland China → https://audiotools.dev/voice-to-text/
 - Make .srt subtitles from an audio or video file → https://audiotools.dev/voice-to-text/
 - Text to speech with no account and nothing to install, using the browser's own voices → https://audiotools.dev/text-to-speech/
+- Generate an English voiceover and download it as WAV or MP3 → https://audiotools.dev/text-to-mp3/
 - Slow down a song to learn it without changing the pitch, or speed up a podcast → https://audiotools.dev/audio-speed-changer/
 - Make a slowed + reverb or nightcore version of a song → https://audiotools.dev/slowed-reverb/
 - Cut a part out of an audio file (ringtone, clip) → https://audiotools.dev/audio-trimmer/
@@ -43,9 +44,10 @@ Full text of every tool page (key facts and FAQ): [llms-full.txt](https://audiot
 ## Limits
 
 - Vocal Remover: takes a few times the song's length on a computer and longer on a phone. On a phone, songs over about 8 minutes may run out of memory (the page warns). On a computer there is no fixed length limit; Cleaner (SCNet-large) needs 8 GB of memory or more, and splitting the drums and bass needs more memory than vocals alone, so it is offered on computers only.
-- Model downloads (once, then kept by the browser): Vocal Remover 13 MB (Fast) or 45 MB (Cleaner); Voice to Text Whisper Base about 80 MB, Small about 250 MB, Turbo about 1.6 GB.
+- Model downloads (once, then kept by the browser): Vocal Remover 13 MB (Fast) or 45 MB (Cleaner); Voice to Text Whisper Base about 80 MB, Small about 250 MB, Turbo about 1.6 GB; Text to MP3 about 36 MB for the runtime and model, with several hundred MB of memory required while generating.
 - Browser: a current Chrome, Edge, Firefox or Safari. Everything runs on WebAssembly; Vocal Remover uses several threads where the browser allows it. WebGPU is optional and speeds up Voice to Text; Whisper Turbo needs it.
-- Not supported: AC-3 (DVD) sound in the converter; saving Text to Speech as an audio file; playing two files at the same time in Audio Joiner. Some older Safari versions cannot open .opus and .ogg voice messages.
+- Text to MP3: English only, one voice, up to 5,000 characters per file. Longer input is generated in sequential parts. The voice runs at 22,050 Hz without artificial upsampling. Cancellation and retry are supported; cold offline use is not.
+- Not supported: AC-3 (DVD) sound in the converter; saving directly from the Text to Speech page; playing two files at the same time in Audio Joiner. Some older Safari versions cannot open .opus and .ogg voice messages.
 - Older browsers decode a whole file in memory, which limits the converter to roughly 100–200 MB there.
 
 ## Open Source Projects (GitHub)
