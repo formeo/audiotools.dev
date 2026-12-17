@@ -19,6 +19,7 @@
     <meta name="keywords" content="audio tools online, audio converter, voice to text, text to speech, audio trimmer, mp3 converter, audio editor online, free audio tools, browser audio processing">
     <link rel="canonical" href="https://audiotools.dev/">
     <link rel="alternate" hreflang="en" href="https://audiotools.dev/">
+    <link rel="alternate" hreflang="zh" href="https://audiotools.dev/zh/">
     <link rel="alternate" hreflang="es" href="https://audiotools.dev/es/">
     <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/">
     <meta property="og:type" content="website">
@@ -68,7 +69,8 @@
             {"@type": "ListItem", "position": 8, "item": {"@type": "WebApplication", "name": "Audio Compressor", "url": "https://audiotools.dev/audio-compressor/"}},
             {"@type": "ListItem", "position": 9, "item": {"@type": "WebApplication", "name": "Vocal Remover", "url": "https://audiotools.dev/vocal-remover/"}},
             {"@type": "ListItem", "position": 10, "item": {"@type": "WebApplication", "name": "Slowed + Reverb", "url": "https://audiotools.dev/slowed-reverb/"}},
-            {"@type": "ListItem", "position": 11, "item": {"@type": "WebApplication", "name": "Audio Mixer", "url": "https://audiotools.dev/audio-mixer/"}}
+            {"@type": "ListItem", "position": 11, "item": {"@type": "WebApplication", "name": "Audio Mixer", "url": "https://audiotools.dev/audio-mixer/"}},
+            {"@type": "ListItem", "position": 12, "item": {"@type": "WebApplication", "name": "Text to MP3", "url": "https://audiotools.dev/text-to-mp3/"}}
         ]
     }
     </script>
@@ -178,7 +180,7 @@
         .section .sub { margin: 14px 0 40px; font-size: 18px; color: var(--text2); max-width: 640px; }
         .strips { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
         .strip { display: flex; flex-direction: column; gap: 10px; padding: 24px; min-height: 220px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; transition: background 0.15s; }
-        @media (min-width: 1100px) { .strips { grid-template-columns: repeat(5, 1fr); } }   /* ten tools: two full rows */
+        @media (min-width: 1100px) { .strips { grid-template-columns: repeat(4, 1fr); } }   /* eleven tools: three compact rows */
         .strip:hover { background: var(--surface2); color: var(--ink); }
         .strip svg { width: 100%; height: 56px; fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
         .strip b { font-stretch: 115%; font-weight: 800; font-size: 21px; }
@@ -348,6 +350,12 @@
                         <span>Turn written text into speech.</span>
                         <small>50+ languages, adjustable voice</small>
                     </a>
+                    <a class="strip" href="/text-to-mp3/">
+                        <svg viewBox="0 0 160 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g-ink" d="M4 16 H54 M4 28 H62 M4 40 H40"/><path class="g-acc" d="M78 28 C86 10 94 10 102 28 S118 46 126 28 S142 10 150 28 M132 34 V50 M124 42 L132 50 L140 42"/></svg>
+                        <b>Text to MP3</b>
+                        <span>Generate an English voiceover and save the file.</span>
+                        <small>MP3 or WAV, 0.75×–1.5× speed, no upload</small>
+                    </a>
                     <a class="strip" href="/voice-to-text/">
                         <svg viewBox="0 0 160 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g-ink" d="M4 28 C12 10 20 10 28 28 S44 46 52 28 S68 10 76 28"/><path class="g-acc" d="M98 16 H156 M98 28 H148 M98 40 H128"/></svg>
                         <b>Transcribe</b>
@@ -420,6 +428,9 @@
 
                 <h3>Text to Speech</h3>
                 <p>Convert written text to natural-sounding speech using the <strong>Web Speech Synthesis API</strong>. The <a href="/text-to-speech/">text-to-speech</a> tool offers 50+ voices across dozens of languages. Adjust speed (0.25x to 3x), pitch, and volume. Useful for proofreading, language learning, accessibility, and content creation.</p>
+
+                <h3>Text to MP3</h3>
+                <p>Generate an <a href="/text-to-mp3/">English voiceover as MP3 or WAV</a> directly in your browser, with no daily quota and nothing uploaded. One US English voice, speeds from 0.75× to 1.5× and up to 5,000 characters per file. Useful for slide presentations, short announcements and pronunciation checks.</p>
 
                 <h3>Audio Trimmer</h3>
                 <p>Cut and trim audio files with a <strong>visual waveform editor</strong>. The <a href="/audio-trimmer/">audio trimmer</a> shows your file as a waveform — drag the start and end handles to select the portion you want, preview the selection, and download the result as MP3 or WAV. Uses OfflineAudioContext for precise sample-accurate trimming.</p>

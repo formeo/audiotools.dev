@@ -147,6 +147,29 @@ A: Available voices depend on your browser and operating system. Chrome typicall
 Q: Is my text sent to a server?
 A: Not to us: AudioTools.dev has no backend. System voices run on your device; voices marked “online”, such as Chrome's “Google” voices, are processed by the browser vendor, so pick a system voice for full privacy.
 
+## Text to MP3
+
+https://audiotools.dev/text-to-mp3/
+
+Turn English text into speech and save it as MP3 or WAV — right here, without uploading your text
+
+Frequently asked questions:
+
+Q: Can I save the speech as an audio file?
+A: Yes. Generate the speech, listen to the result and choose MP3 or WAV for download. WAV is 16-bit PCM at 22,050 Hz; MP3 uses the same sample rate and is about 160 kbps.
+
+Q: Can I change the speaking speed?
+A: Yes. Choose any speed from 0.75× to 1.5× in 0.05 steps before generating. The voice sample plays at 1.00×.
+
+Q: Which languages and voices are available?
+A: This version supports English only, with one US English female voice. Spanish and Chinese are not available here.
+
+Q: Is my text uploaded to a server?
+A: No. Pronunciation and speech generation run in a Web Worker in your browser. Your typed text and generated audio are not sent to AudioTools.dev or added to analytics events.
+
+Q: Does it work offline?
+A: The first run needs an internet connection to download about 36 MB of runtime and voice files. The browser caches the voice for later runs, but full offline use is not promised.
+
 ## Audio Speed Changer
 
 https://audiotools.dev/audio-speed-changer/

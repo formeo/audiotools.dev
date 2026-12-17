@@ -59,7 +59,8 @@ def localized_footer(config, current):
 def alternates(tool):
     links = [f'    <link rel="alternate" hreflang="en" href="{SITE}{page_href(tool, "en")}">\n']
     links += [f'    <link rel="alternate" hreflang="{config.CODE}" href="{SITE}{page_href(tool, config.CODE)}">\n'
-              for config in languages() if tool in config.PAGES]
+              for config in languages()
+              if tool in config.PAGES or any(hand_tool == tool for hand_tool, _ in config.HAND_MADE)]
     links.append(f'    <link rel="alternate" hreflang="x-default" href="{SITE}{page_href(tool, "en")}">\n')
     return ''.join(links)
 

@@ -10,6 +10,7 @@
     <meta name="keywords" content="音频转换器, 在线音频工具, 语音转文字, 文字转语音, MP3转换, 音频剪辑, 音量增强, 音频合并, 免费音频工具">
     <link rel="canonical" href="https://audiotools.dev/zh/">
     <link rel="alternate" hreflang="en" href="https://audiotools.dev/">
+    <link rel="alternate" hreflang="zh" href="https://audiotools.dev/zh/">
     <link rel="alternate" hreflang="es" href="https://audiotools.dev/es/">
     <link rel="alternate" hreflang="x-default" href="https://audiotools.dev/">
     <meta property="og:type" content="website">
@@ -167,6 +168,15 @@
                     "name": "音频混音",
                     "url": "https://audiotools.dev/zh/audio-mixer/"
                 }
+            },
+            {
+                "@type": "ListItem",
+                "position": 12,
+                "item": {
+                    "@type": "WebApplication",
+                    "name": "英文文字转 MP3",
+                    "url": "https://audiotools.dev/text-to-mp3/"
+                }
             }
         ]
     }
@@ -269,7 +279,7 @@
         .section .sub { margin: 14px 0 40px; font-size: 18px; color: var(--text2); max-width: 640px; }
         .strips { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
         .strip { display: flex; flex-direction: column; gap: 10px; padding: 24px; min-height: 220px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; transition: background 0.15s; }
-        @media (min-width: 1100px) { .strips { grid-template-columns: repeat(5, 1fr); } }   /* ten tools: two full rows */
+        @media (min-width: 1100px) { .strips { grid-template-columns: repeat(4, 1fr); } }   /* eleven tools: three compact rows */
         .strip:hover { background: var(--surface2); color: var(--ink); }
         .strip svg { width: 100%; height: 56px; fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
         .strip b { font-stretch: 115%; font-weight: 800; font-size: 21px; }
@@ -432,6 +442,12 @@
                         <span>把文字转成语音。</span>
                         <small>50 多种语言，可调声音</small>
                     </a>
+                    <a class="strip" href="/text-to-mp3/" hreflang="en">
+                        <svg viewBox="0 0 160 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g-ink" d="M4 16 H54 M4 28 H62 M4 40 H40"/><path class="g-acc" d="M78 28 C86 10 94 10 102 28 S118 46 126 28 S142 10 150 28 M132 34 V50 M124 42 L132 50 L140 42"/></svg>
+                        <b>英文转 MP3</b>
+                        <span>生成英文配音并保存文件。</span>
+                        <small>MP3 或 WAV，0.75×–1.5× 语速，不上传文字</small>
+                    </a>
                     <a class="strip" href="/zh/voice-to-text/">
                         <svg viewBox="0 0 160 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g-ink" d="M4 28 C12 10 20 10 28 28 S44 46 52 28 S68 10 76 28"/><path class="g-acc" d="M98 16 H156 M98 28 H148 M98 40 H128"/></svg>
                         <b>转录</b>
@@ -502,6 +518,9 @@
 
             <h3>文字转语音</h3>
             <p><a href="/zh/text-to-speech/">文字转语音</a>将文字转为自然语音，50多种语言。可调语速（0.25x到3x）、音调、音量。适合校对、语言学习、无障碍阅读。</p>
+
+            <h3>英文文字转 MP3</h3>
+            <p><a href="/text-to-mp3/" hreflang="en">英文文字转 MP3</a>（英文页面）可在浏览器中生成英文配音并下载 MP3 或 WAV，不上传文字，没有每日次数限制。一种美式英语女声，语速 0.75×–1.5×，每个文件最多 5,000 字符，适合幻灯片配音、简短通知和发音练习。</p>
 
             <h3>人声消除</h3>
             <p><a href="/zh/vocal-remover/">人声消除</a>可把歌曲分离为<strong>伴奏（卡拉 OK）和人声</strong>，在浏览器中运行 SCNet 分离模型；先试听 30 秒预览，再处理整首歌。在电脑上，<a href="/zh/stem-splitter/">音轨分离</a>还能分离鼓、贝斯和其他乐器。</p>

@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://audiotools.dev'
 OUT = ROOT / 'llms-full.txt'
-TOOLS = ['vocal-remover', 'converter', 'voice-to-text', 'text-to-speech', 'audio-speed-changer', 'slowed-reverb',
+TOOLS = ['vocal-remover', 'converter', 'voice-to-text', 'text-to-speech', 'text-to-mp3', 'audio-speed-changer', 'slowed-reverb',
          'audio-trimmer', 'audio-joiner', 'audio-mixer', 'audio-compressor', 'volume-booster']   # the order of llms.txt
 
 HEAD = f"""# AudioTools.dev — full text of the tool pages

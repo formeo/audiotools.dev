@@ -135,7 +135,10 @@ function splitText(text) {
     return chunks;
 }
 
-async function generate(id, text) {
+async function generate(id, text, speed = 1) {
+    if (!Number.isFinite(speed) || speed < 0.75 || speed > 1.5) {
+        throw new Error('Speed must be between 0.75 and 1.5.');
+    }
     await prepare(id);
     const chunks = splitText(text);
     const parts = [];
@@ -150,7 +153,7 @@ async function generate(id, text) {
         ).filter((sentence) => sentence.length);
         if (!phonemeCodepoints.length) throw new Error('No speakable English text was found.');
 
-        const audio = tts.generate({ text: chunks[i], sid: 0, speed: 1, phonemeCodepoints });
+        const audio = tts.generate({ text: chunks[i], sid: 0, speed, phonemeCodepoints });
         if (!audio.samples.length || audio.samples.some((sample) => !Number.isFinite(sample))) {
             throw new Error('The voice returned invalid audio. Try a shorter text.');
         }
@@ -167,11 +170,11 @@ async function generate(id, text) {
         offset += part.length;
     }
     report(id, 'generation', chunks.length, chunks.length, { part: chunks.length, totalParts: chunks.length });
-    self.postMessage({ type: 'result', id, sampleRate, samples: samples.buffer }, [samples.buffer]);
+    self.postMessage({ type: 'result', id, sampleRate, speed, samples: samples.buffer }, [samples.buffer]);
 }
 
 self.onmessage = async (event) => {
-    const { type, id, text } = event.data;
+    const { type, id, text, speed } = event.data;
     if (type !== 'generate') return;
     if (activeId !== null) {
         self.postMessage({ type: 'error', id, message: 'Another generation is still running.' });
@@ -179,7 +182,7 @@ self.onmessage = async (event) => {
     }
     activeId = id;
     try {
-        await generate(id, text);
+        await generate(id, text, speed);
     } catch (error) {
         self.postMessage({ type: 'error', id, message: error instanceof Error ? error.message : String(error) });
     } finally {

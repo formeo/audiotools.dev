@@ -31,7 +31,9 @@
         if ((m = q.match(new RegExp(N + '\\s*(mb|мб|мегабайт|兆)')))) out['audio-compressor'] = { targetMB: num(m[1]) };
         const kb = q.match(/(\d{2,3})\s*(kbps|kb\/s|кбит|кбпс|k)(?![a-zа-я])/);
         const to = q.match(/(?:\bto\b|\binto\b|\ba\b|\ben\b|(?:^|\s)в\s|转成|转为|转换为|转换成|转)\s*(mp3|m4a|aac|wav|flac)/);
-        if (to) out.converter = { format: FMT[to[1]], ...(kb && { bitrate: +kb[1] }) };
+        const speechFile = has(q, ['text to mp3', 'text to wav', 'speech to mp3', 'voice to mp3', 'save text to speech', 'text to audio file',
+            'текст в mp3', 'озвучка в mp3', 'скачать озвуч', 'сохранить озвуч', 'сохранить речь', '文字转mp3', '文字转 mp3', '语音转mp3', '语音转 mp3', '下载语音', '保存语音', 'texto a mp3', 'texto a wav']);
+        if (to && !speechFile) out.converter = { format: FMT[to[1]], ...(kb && { bitrate: +kb[1] }) };
         else if (kb) out['audio-compressor'] = { ...out['audio-compressor'], bitrate: +kb[1] };
         // volume
         if (has(q, ['normaliz', 'нормализ', '标准化'])) out['volume-booster'] = { normalize: true };
@@ -237,8 +239,11 @@
         'vocal-remover': { url: toolUrl('vocal-remover'), name: T('Vocal Remover', '人声消除', 'Quitar voz'),
             kw: ['vocal', 'karaoke', 'instrumental', 'acapella', 'a cappella', 'backing track', 'remove voice', 'remove the voice', 'remove singer', 'remove vocals', 'voice remover', 'isolate vocals', 'moises', 'lalal', '提取伴奏', '消除人声',
                  'минус', 'вокал', 'караоке', 'убрать голос', 'без голоса', '伴奏', '人声', '去人声', '消音', '卡拉ok', 'ktv', 'vocales', 'a capela', 'quitar voz', 'quitar la voz', 'eliminar voz', 'eliminar voces', 'sin voz', 'extraer voz', 'separar voz', 'pista de acompañamiento', 'eliminador de voces'] },
+        'text-to-mp3': { url: toolUrl('text-to-mp3'), name: T('Text to MP3', '英文文字转 MP3', 'Texto inglés a MP3'),
+            kw: ['text to mp3', 'text to wav', 'speech to mp3', 'voice to mp3', 'tts mp3', 'download speech', 'save speech', 'download narration', 'save narration', 'download my narration', 'save my narration', 'download voiceover', 'download voice over', 'voiceover file', 'voiceover mp3', 'voice over mp3', 'save text to speech', 'text to audio file', 'save voice as wav',
+                 'текст в mp3', 'озвучка в mp3', 'скачать озвуч', 'сохранить озвуч', 'сохранить речь', '文字转mp3', '文字转 mp3', '语音转mp3', '语音转 mp3', '下载语音', '保存语音', '英文配音', 'texto a mp3', 'texto a wav', 'descargar voz', 'guardar voz'] },
         'text-to-speech': { url: toolUrl('text-to-speech'), name: T('Text to Speech', '文字转语音', 'Texto a voz'),
-            kw: ['text to speech', 'read aloud', 'tts', 'voice over', 'narrat', 'speak', 'text to voice', 'read text', 'voice generator', 'text to audio', '文字朗读', '读文字',
+            kw: ['text to speech', 'read aloud', 'read this aloud', 'read this text', 'tts', 'voice over', 'narrat', 'speak', 'text to voice', 'read text', 'voice generator', 'text to audio', '文字朗读', '读文字',
                  'озвуч', 'вслух', 'синтез речи', 'прочитать', '朗读', '配音', '文字转语音', '语音合成', 'texto a voz', 'voz alta', 'leer en voz alta', 'leer texto', 'locución', 'locucion', 'narrar', 'síntesis de voz', 'sintesis de voz', 'texto a audio'] },
     };
 
@@ -370,6 +375,7 @@
         'audio-mixer': T('Play files at the same time, such as a voice over music', '让多个文件同时播放，例如人声配背景音乐', 'Reproduce archivos a la vez, como una voz sobre música'),
         'audio-speed-changer': T('Slow down or speed up without changing pitch', '变速不变调', 'Acelera o ralentiza sin cambiar el tono'),
         'voice-to-text': T('Turn speech into text — Private mode runs Whisper on your device', '语音转文字——隐私模式在本机运行 Whisper', 'Convierte voz en texto; el modo privado ejecuta Whisper en tu dispositivo'),
+        'text-to-mp3': T('Generate an English voiceover and download MP3 or WAV, without uploading the text', '生成英文配音并下载 MP3 或 WAV，不上传文字', 'Genera voz en inglés y descarga MP3 o WAV sin subir el texto'),
         'text-to-speech': T('Read text aloud in 50+ languages', '用 50 多种语言朗读文字', 'Lee texto en voz alta en más de 50 idiomas'),
         'vocal-remover': T('Split a song into the instrumental (karaoke) and the vocals', '把歌曲分成伴奏（卡拉 OK）和人声', 'Separa la canción en instrumental (karaoke) y voz'),
         'slowed-reverb': T('Make a slowed + reverb or sped-up version of a song', '制作歌曲的慢速混响版或加速版', 'Crea una versión lenta con reverberación o acelerada'),
