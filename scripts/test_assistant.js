@@ -82,11 +82,19 @@ async function unitTests() {
     assert.equal(good.scripts.length, 0, 'initial load must not fetch the model');
     assert.deepEqual(good.api.parseSettings('compress to 10 MB')['audio-compressor'], { targetMB: 10 });
     assert.equal(good.api.parseSettings('convert to flac').converter.format, 'flac');
+    assert.equal(good.api.parseSettings('text to mp3').converter, undefined, 'speech generation must not become file conversion');
     assert.equal(good.api.parseSettings('1.5x faster')['audio-speed-changer'].speed, 1.5);
     assert.deepEqual(good.api.parseSettings('keep the first 30 s')['audio-trimmer'], { start: 0, end: 30 });
     good.api.suggestByText('remove vocals for karaoke');
     assert.equal(good.scripts.length, 0, 'a rule match must not fetch the model');
     assert.ok(good.elements.assistantResults.children[0].span.textContent.includes('Start with Fast'));
+    for (const query of ['text to mp3', 'download my narration as wav', 'сохранить озвучку в mp3']) {
+        good.api.suggestByText(query);
+        assert.equal(good.elements.assistantResults.children[0].bold.textContent, 'Text to MP3', query);
+        assert.equal(good.api.TOOLS['text-to-mp3'].url, '/text-to-mp3/');
+    }
+    good.api.suggestByText('read this text aloud');
+    assert.equal(good.elements.assistantResults.children[0].bold.textContent, 'Text to Speech', 'read-aloud intent must stay on Text to Speech');
     good.api.suggestByText('hello how are you');
     assert.equal(good.scripts.length, 0, 'unrelated chit-chat must not fetch the model');
     good.api.suggestByText('sing over this track without the performer');
@@ -122,6 +130,9 @@ async function unitTests() {
     chinese.api.suggestByText('去掉主唱');
     await new Promise((resolve) => setTimeout(resolve, 10));
     assert.ok(chinese.elements.assistantResults.children[1].span.textContent.includes('先用 Fast'));
+    chinese.api.suggestByText('下载语音');
+    assert.equal(chinese.elements.assistantResults.children[0].bold.textContent, '英文文字转 MP3');
+    assert.equal(chinese.api.TOOLS['text-to-mp3'].url, '/text-to-mp3/', 'untranslated Text to MP3 must use the English URL');
 
     const mixing = boot(() => { throw new Error('mixer rule matches must not load the model'); });
     mixing.api.suggestByText('put my voice over background music');
@@ -148,6 +159,9 @@ async function unitTests() {
     assert.equal(spanish.api.TOOLS['text-to-speech'].url, '/es/text-to-speech/');
     spanish.api.suggestByText('conserva los primeros 30 s');
     assert.equal(spanish.api.TOOLS['audio-trimmer'].url, '/audio-trimmer/', 'untranslated tools must use English URLs');
+    spanish.api.suggestByText('texto a mp3');
+    assert.equal(spanish.elements.assistantResults.children[0].bold.textContent, 'Texto inglés a MP3');
+    assert.equal(spanish.api.TOOLS['text-to-mp3'].url, '/text-to-mp3/');
     assert.equal(spanish.scripts.length, 0, 'Spanish rule matches and unrelated text must not fetch the model');
 }
 

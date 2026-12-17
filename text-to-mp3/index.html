@@ -14,7 +14,7 @@
       gtag('config', 'G-62ZJNZFRES');
     </script>
     <title>Text to MP3 — English Voice, WAV Download | AudioTools.dev</title>
-    <meta name="description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, no sign-up, nothing uploaded.">
+    <meta name="description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, adjustable speed, no sign-up, no daily quota, nothing uploaded.">
     <meta name="keywords" content="text to mp3, text to audio, save text to speech as mp3, text to speech download, text to wav, text to audio file free">
     <link rel="canonical" href="https://audiotools.dev/text-to-mp3/">
     <meta property="og:type" content="website">
@@ -22,14 +22,14 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://audiotools.dev/text-to-mp3/">
     <meta property="og:title" content="Text to MP3 — English Speech in Your Browser">
-    <meta property="og:description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, no sign-up, nothing uploaded.">
+    <meta property="og:description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, adjustable speed, no sign-up, no daily quota, nothing uploaded.">
     <meta property="og:image" content="https://audiotools.dev/og/home.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Text to MP3 — English Speech in Your Browser">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Text to MP3 — English Speech in Your Browser">
-    <meta name="twitter:description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, no sign-up, nothing uploaded.">
+    <meta name="twitter:description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, adjustable speed, no sign-up, no daily quota, nothing uploaded.">
     <meta name="twitter:image" content="https://audiotools.dev/og/home.png">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -41,14 +41,15 @@
         "@type": "WebApplication",
         "name": "Text to MP3 — AudioTools.dev",
         "url": "https://audiotools.dev/text-to-mp3/",
-        "description": "English text-to-speech with MP3 and WAV downloads, generated locally in the browser.",
+        "description": "English text-to-speech with adjustable speed and MP3 or WAV downloads, generated locally in the browser.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
+        "inLanguage": "en",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": {"@type": "Person", "name": "Roman Gordienko", "url": "https://github.com/formeo"},
         "isPartOf": {"@type": "WebSite", "name": "AudioTools.dev", "url": "https://audiotools.dev"},
-        "dateModified": "2026-12-14"
+        "dateModified": "2026-12-17"
     }
     </script>
     <script type="application/ld+json">
@@ -62,6 +63,14 @@
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Generate the speech, listen to the result and choose MP3 or WAV for download. WAV is 16-bit PCM at 22,050 Hz; MP3 uses the same sample rate and is about 160 kbps."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I change the speaking speed?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Choose any speed from 0.75× to 1.5× in 0.05 steps before generating. The voice sample plays at 1.00×."
                 }
             },
             {
@@ -163,6 +172,18 @@
         .voice-line{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:14px}
         .voice-line span{color:var(--text2)}
         .voice-line strong{text-align:right}
+        .example-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:10px 0}
+        .example-row span{font-size:12px;color:var(--text2)}
+        .example-row .btn{padding:7px 12px;font-size:12px}
+        .btn-secondary:disabled{opacity:.45;cursor:not-allowed}
+        .sample-box{margin-top:16px;padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:10px}
+        .sample-box .voice-line{margin-top:0;padding-top:0;border-top:0}
+        .sample-box audio{display:block;width:100%;margin-top:10px}
+        .speed-control{display:flex;align-items:center;gap:14px;margin-top:18px}
+        .speed-control label{font-size:14px;font-weight:600}
+        .speed-control output{min-width:48px;text-align:right;color:var(--green);font-family:monospace;font-weight:700}
+        .speed-control input:disabled{opacity:.45}
+        .result-size{font-size:13px;color:var(--text2);margin:-6px 0 12px}
         .tool-note{margin-top:14px;font-size:13px;line-height:1.55;color:var(--text2)}
         #generateBtn{flex:1}
         progress{width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;background:var(--surface2);accent-color:var(--accent)}
@@ -219,9 +240,19 @@
 
         <div class="tool-area" id="ttsTool">
             <label for="textInput" class="voice-line" style="margin-top:0;padding-top:0;border-top:0"><span>English text</span><span>Up to 5,000 characters</span></label>
+            <div class="example-row"><button class="btn btn-secondary" id="exampleBtn" type="button">Try an example</button><span>Same text as the voice sample</span></div>
             <textarea id="textInput" lang="en" maxlength="5000" placeholder="Type or paste English text here…" spellcheck="true"></textarea>
             <div class="char-count"><span id="charCount">0</span> / 5,000 characters</div>
             <div class="voice-line"><span>Voice</span><strong>English (US) · female · one speaker</strong></div>
+            <div class="sample-box">
+                <div class="voice-line"><span>Listen to the voice first</span><span>1.00× · no model download</span></div>
+                <audio id="samplePlayer" controls preload="none" src="/text-to-mp3/sample.mp3"></audio>
+            </div>
+            <div class="speed-control">
+                <label for="speedInput">Speed</label>
+                <input id="speedInput" type="range" min="0.75" max="1.5" step="0.05" value="1">
+                <output id="speedValue" for="speedInput">1.00×</output>
+            </div>
             <div class="btn-row">
                 <button class="btn btn-primary" id="generateBtn" type="button" disabled>Generate audio</button>
                 <button class="btn btn-secondary hidden" id="cancelBtn" type="button">Cancel</button>
@@ -235,6 +266,7 @@
             <div class="result hidden" id="result" aria-busy="false">
                 <p class="result-title">Your speech is ready</p>
                 <p class="result-meta" id="resultMeta"></p>
+                <p class="result-size" id="resultSize"></p>
                 <audio id="player" controls preload="metadata"></audio>
                 <div class="out-format">
                     <label for="formatSelect">Format</label>
@@ -246,11 +278,19 @@
 
         <section class="seo-content">
             <h2>Generate English speech in your browser</h2>
-            <p>Type or paste up to 5,000 characters and select “Generate audio”. The page turns the words into phonemes, including numbers and unfamiliar English words, and runs one US English voice in a Web Worker. Longer text is generated in sequential parts and joined into one recording.</p>
+            <p>Type or paste up to 5,000 characters, choose a speed from 0.75× to 1.5× and select “Generate audio”. The page turns the words into phonemes, including numbers and unfamiliar English words, and runs one US English voice in a Web Worker. Longer text is generated in sequential parts and joined into one recording.</p>
             <p>The first run downloads the speech runtime and voice, about 36 MB in total. Later runs can reuse the cached voice. Your text and the resulting audio stay on your device; they are not included in analytics events.</p>
 
             <h3>MP3 or WAV</h3>
             <p>The result is mono at the voice's native 22,050 Hz. Choose WAV for 16-bit PCM without another lossy encoding step, or MP3 for a smaller file at about 160 kbps. The audio keeps its native sample rate, without artificial upsampling.</p>
+
+            <h3>Voiceovers, presentations and pronunciation</h3>
+            <ul>
+                <li><strong>Voiceovers and slide presentations:</strong> draft English narration for a demo, lesson or short video, then adjust the speed to fit the timing.</li>
+                <li><strong>Short announcements:</strong> turn a notice, event introduction or instructions into an MP3 that is easy to share.</li>
+                <li><strong>Pronunciation checks:</strong> hear names, numbers and unfamiliar English words, or slow them down to catch the details.</li>
+            </ul>
+            <p>For a finished video or podcast segment, trim the result with the <a href="/audio-trimmer/">audio trimmer</a> or place it over music with the <a href="/audio-mixer/">audio mixer</a>.</p>
 
             <h2>Other voices and languages on your computer</h2>
             <p>The browser voice above is English only. For another voice or language, use your computer's speech tools. Each command below makes a WAV file; to get an MP3, drop the WAV on the <a href="/wav-to-mp3/">WAV to MP3 converter</a>.</p>
@@ -281,6 +321,7 @@ $s.Dispose()</code></pre>
         <section class="faq">
             <h2>Frequently asked questions</h2>
             <div class="faq-item"><div class="faq-q">Can I save the speech as an audio file?</div><div class="faq-a">Yes. Generate the speech, listen to the result and choose MP3 or WAV for download. WAV is 16-bit PCM at 22,050 Hz; MP3 uses the same sample rate and is about 160 kbps.</div></div>
+            <div class="faq-item"><div class="faq-q">Can I change the speaking speed?</div><div class="faq-a">Yes. Choose any speed from 0.75× to 1.5× in 0.05 steps before generating. The voice sample plays at 1.00×.</div></div>
             <div class="faq-item"><div class="faq-q">Which languages and voices are available?</div><div class="faq-a">This version supports English only, with one US English female voice. Spanish and Chinese are not available here.</div></div>
             <div class="faq-item"><div class="faq-q">Is my text uploaded to a server?</div><div class="faq-a">No. Pronunciation and speech generation run in a Web Worker in your browser. Your typed text and generated audio are not sent to AudioTools.dev or added to analytics events.</div></div>
             <div class="faq-item"><div class="faq-q">Does it work offline?</div><div class="faq-a">The first run needs an internet connection to download about 36 MB of runtime and voice files. The browser caches the voice for later runs, but full offline use is not promised.</div></div>

@@ -2,6 +2,7 @@
 // MP3 is encoded by /media.js (LAME in WebAssembly via Mediabunny).
 (function () {
     // Download `buffer` as the format chosen in `select` (mp3 | wav). `wavBlob` is reused for WAV.
+    // Returns the downloaded Blob, or null on failure; existing callers can ignore the result.
     window.downloadAudio = async function (buffer, wavBlob, select, baseName, button) {
         const mp3 = select.value === 'mp3';
         const label = button && button.textContent;
@@ -13,8 +14,10 @@
             a.download = baseName + (mp3 ? '.mp3' : '.wav');
             a.click();
             setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+            return blob;
         } catch (e) {
             alert(e.message);
+            return null;
         } finally {
             if (button) { button.disabled = false; button.textContent = label; }
         }

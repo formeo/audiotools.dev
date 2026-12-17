@@ -2,6 +2,10 @@
 (() => {
     const textInput = document.getElementById('textInput');
     const charCount = document.getElementById('charCount');
+    const exampleBtn = document.getElementById('exampleBtn');
+    const speedInput = document.getElementById('speedInput');
+    const speedValue = document.getElementById('speedValue');
+    const samplePlayer = document.getElementById('samplePlayer');
     const generateBtn = document.getElementById('generateBtn');
     const cancelBtn = document.getElementById('cancelBtn');
     const status = document.getElementById('status');
@@ -10,6 +14,7 @@
     const progressText = document.getElementById('progressText');
     const result = document.getElementById('result');
     const resultMeta = document.getElementById('resultMeta');
+    const resultSize = document.getElementById('resultSize');
     const player = document.getElementById('player');
     const formatSelect = document.getElementById('formatSelect');
     const downloadBtn = document.getElementById('downloadBtn');
@@ -19,7 +24,10 @@
     let busy = false;
     let audioBuffer = null;
     let wavBlob = null;
+    let mp3Blob = null;
     let resultUrl = null;
+
+    const EXAMPLE_TEXT = 'Welcome to AudioTools. Turn English text into speech for a presentation, a short announcement, or a pronunciation check — right in your browser.';
 
     function setStatus(message, error = false) {
         status.textContent = message;
@@ -58,6 +66,8 @@
     function setBusy(value) {
         busy = value;
         textInput.readOnly = value;
+        exampleBtn.disabled = value;
+        speedInput.disabled = value;
         generateBtn.disabled = value || !textInput.value.trim();
         generateBtn.textContent = value ? 'Generating…' : 'Generate audio';
         cancelBtn.classList.toggle('hidden', !value);
@@ -72,7 +82,25 @@
         resultUrl = null;
         audioBuffer = null;
         wavBlob = null;
+        mp3Blob = null;
+        resultSize.textContent = '';
         result.classList.add('hidden');
+    }
+
+    function formatBytes(bytes) {
+        if (bytes >= 1000000) return `${(bytes / 1000000).toFixed(1)} MB`;
+        return `${Math.max(1, Math.round(bytes / 1000))} KB`;
+    }
+
+    function updateResultSize() {
+        if (!wavBlob) return;
+        if (formatSelect.value === 'wav') {
+            resultSize.textContent = `WAV file size: ${formatBytes(wavBlob.size)}`;
+        } else {
+            resultSize.textContent = mp3Blob
+                ? `MP3 file size: ${formatBytes(mp3Blob.size)}`
+                : 'MP3 size is calculated during download.';
+        }
     }
 
     function stopWorker() {
@@ -125,7 +153,8 @@
 
         resultUrl = URL.createObjectURL(wavBlob);
         player.src = resultUrl;
-        resultMeta.textContent = `${audioBuffer.duration.toFixed(1)} seconds · English (US) · mono · 22,050 Hz`;
+        resultMeta.textContent = `${audioBuffer.duration.toFixed(1)} seconds · English (US) · mono · 22,050 Hz · ${data.speed.toFixed(2)}×`;
+        updateResultSize();
         result.classList.remove('hidden');
         setBusy(false);
         progressWrap.classList.add('hidden');
@@ -160,6 +189,7 @@
         if (!text || busy) return;
         clearStatus();
         clearResult();
+        samplePlayer.pause();
         setBusy(true);
         progressBar.value = 0;
         progressText.textContent = 'Starting…';
@@ -167,7 +197,7 @@
         const id = ++runId;
         try {
             ensureWorker();
-            worker.postMessage({ type: 'generate', id, text });
+            worker.postMessage({ type: 'generate', id, text, speed: Number(speedInput.value) });
         } catch (error) {
             fail(error.message);
         }
@@ -188,14 +218,29 @@
     }
 
     textInput.addEventListener('input', updateInput);
+    exampleBtn.addEventListener('click', () => {
+        textInput.value = EXAMPLE_TEXT;
+        updateInput();
+        textInput.focus();
+    });
+    speedInput.addEventListener('input', () => {
+        speedValue.textContent = `${Number(speedInput.value).toFixed(2)}×`;
+    });
+    samplePlayer.addEventListener('play', () => player.pause());
+    player.addEventListener('play', () => samplePlayer.pause());
     generateBtn.addEventListener('click', generate);
     cancelBtn.addEventListener('click', cancel);
     formatSelect.addEventListener('change', () => {
         downloadBtn.textContent = `Download ${formatSelect.value.toUpperCase()}`;
+        updateResultSize();
     });
-    downloadBtn.addEventListener('click', () => {
-        if (audioBuffer && wavBlob) {
-            window.downloadAudio(audioBuffer, wavBlob, formatSelect, 'audiotools-speech', downloadBtn);
+    downloadBtn.addEventListener('click', async () => {
+        if (!audioBuffer || !wavBlob) return;
+        const resultAtStart = wavBlob;
+        const blob = await window.downloadAudio(audioBuffer, wavBlob, formatSelect, 'audiotools-speech', downloadBtn);
+        if (blob && wavBlob === resultAtStart && formatSelect.value === 'mp3') {
+            mp3Blob = blob;
+            updateResultSize();
         }
     });
     window.addEventListener('pagehide', () => {
