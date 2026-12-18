@@ -13,8 +13,8 @@
       gtag('js', new Date());
       gtag('config', 'G-62ZJNZFRES');
     </script>
-    <title>Text to MP3 — English Voice, WAV Download | AudioTools.dev</title>
-    <meta name="description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, adjustable speed, no sign-up, no daily quota, nothing uploaded.">
+    <title>Text to MP3 — Free Text to Audio Download | AudioTools.dev</title>
+    <meta name="description" content="Free text to audio: turn English text into speech and download MP3 or WAV in your browser. Adjustable speed, no sign-up, no daily quota, nothing uploaded.">
     <meta name="keywords" content="text to mp3, text to audio, save text to speech as mp3, text to speech download, text to wav, text to audio file free">
     <link rel="canonical" href="https://audiotools.dev/text-to-mp3/">
     <meta property="og:type" content="website">
@@ -22,14 +22,14 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://audiotools.dev/text-to-mp3/">
     <meta property="og:title" content="Text to MP3 — English Speech in Your Browser">
-    <meta property="og:description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, adjustable speed, no sign-up, no daily quota, nothing uploaded.">
+    <meta property="og:description" content="Free text to audio: turn English text into speech and download MP3 or WAV in your browser. Adjustable speed, no sign-up, no daily quota, nothing uploaded.">
     <meta property="og:image" content="https://audiotools.dev/og/home.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Text to MP3 — English Speech in Your Browser">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Text to MP3 — English Speech in Your Browser">
-    <meta name="twitter:description" content="Turn English text into speech and download MP3 or WAV in your browser. One US English voice, adjustable speed, no sign-up, no daily quota, nothing uploaded.">
+    <meta name="twitter:description" content="Free text to audio: turn English text into speech and download MP3 or WAV in your browser. Adjustable speed, no sign-up, no daily quota, nothing uploaded.">
     <meta name="twitter:image" content="https://audiotools.dev/og/home.png">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -108,42 +108,11 @@
         .container{max-width:860px;margin:0 auto;padding:0 20px}
 
         .tool-area{ padding:28px;margin-bottom:32px}
-        .drop-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer;transition:all .2s}
-        .drop-zone:hover,.drop-zone.dragover{border-color:var(--green);background:rgba(35, 70, 245, 0.04)}
-        .drop-zone p{color:var(--text2);font-size:14px;margin-top:8px}
-        .drop-icon{font-size:36px}
-        input[type="file"]{display:none}
 
-        .track-list{list-style:none;margin:18px 0 0}
-        .track{padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
-        .track-head{display:flex;align-items:center;gap:10px}
-        .track-idx{width:22px;height:22px;flex:none;border-radius:6px;background:var(--surface2);color:var(--text2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-        .track-name{flex:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .track-dur{font-size:12px;color:var(--text2);font-family:monospace}
-        .track-btns{display:flex;gap:2px}
-        .track-btns button{background:none;border:none;color:var(--text2);cursor:pointer;font-size:15px;padding:2px 5px;border-radius:4px}
-        .track-btns button:hover{color:var(--text);background:var(--surface2)}
-        .track-btns .rm:hover{color:var(--red)}
-        .add-more{display:inline-block;margin-top:12px;color:var(--green);font-size:13px;font-weight:600;cursor:pointer;background:none;border:none}
 
-        .track-ctrls{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:12px;align-items:end}
-        .track-ctrls label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text2)}
-        .track-ctrls label b{color:var(--text);font-family:monospace}
-        .track-ctrls input[type="number"]{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
-        .track-ctrls input[type="range"]{flex:none;height:6px;min-width:0;width:100%;margin:16px 0}
-        .track-ctrls .tc-loop{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--text)}
-        .tc-loop input{width:18px;height:18px;accent-color:var(--accent)}
-        .mix-opts{margin:20px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:600}
-        .mix-opts select{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:inherit;font-weight:400}
-        @media(max-width:600px){.track-ctrls{grid-template-columns:repeat(3,minmax(0,1fr))}.track-ctrls .tc-vol{grid-column:1/-1}}
-        .xfade{margin:22px 0 4px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-        .xfade label{font-size:14px;font-weight:600}
-        .xfade .xval{color:var(--green);font-weight:700;font-family:monospace}
         input[type="range"]{flex:1;min-width:160px;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--surface2);outline:none}
         input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:3px solid var(--bg)}
         input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:3px solid var(--bg)}
-        .total-line{text-align:center;font-size:13px;color:var(--text2);margin:16px 0 0}
-        .total-line b{color:var(--text)}
 
         .btn-row{display:flex;gap:10px;margin-top:20px}
         .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;transition:all .2s;border:none;cursor:pointer}
@@ -154,8 +123,6 @@
         .btn-secondary:hover{border-color:var(--accent)}
 
         .progress-wrap{margin-top:18px}
-        .progress-bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
-        .progress-fill{height:100%;width:0;background:var(--green);transition:width .15s}
         .progress-text{text-align:center;font-size:13px;color:var(--text2);margin-top:8px}
         .result{margin-top:20px;padding:18px;background:var(--bg);border:1px solid var(--green);border-radius:var(--radius)}
         .result .result-title{font-size:14px;font-weight:700;margin-bottom:12px}
@@ -264,7 +231,7 @@
             </div>
             <div class="status" id="status" role="status" aria-live="polite"></div>
             <div class="result hidden" id="result" aria-busy="false">
-                <p class="result-title">Your speech is ready</p>
+                <p class="result-title" role="status">Your speech is ready</p>
                 <p class="result-meta" id="resultMeta"></p>
                 <p class="result-size" id="resultSize"></p>
                 <audio id="player" controls preload="metadata"></audio>
@@ -316,6 +283,17 @@ $s.Dispose()</code></pre>
             <h3>Then make it an MP3</h3>
             <p>Drop the WAV on the <a href="/wav-to-mp3/">WAV to MP3 converter</a>, which also runs in your browser. To trim silence at the start or end, use the <a href="/audio-trimmer/">audio trimmer</a>; to put the voice over music, the <a href="/audio-mixer/">audio mixer</a>.</p>
 
+        </section>
+
+        <section class="key-facts" aria-labelledby="key-facts">
+            <h2 id="key-facts">Key facts</h2>
+            <dl>
+                <div><dt>What it does</dt><dd>Turns English text into speech and saves it as an MP3 or WAV file.</dd></div>
+                <div><dt>Voice</dt><dd>One US English voice (Piper, LJSpeech), mono 22,050 Hz; speed 0.75×–1.5×.</dd></div>
+                <div><dt>Length</dt><dd>Up to 5,000 characters per file, generated in parts that end at sentence ends.</dd></div>
+                <div><dt>First use</dt><dd>Downloads about 36 MB (speech runtime and voice) from AudioTools.dev, then the browser keeps it.</dd></div>
+                <div><dt>Where it runs</dt><dd>In a Web Worker in your browser. The text and the audio are never uploaded.</dd></div>
+            </dl>
         </section>
 
         <section class="faq">

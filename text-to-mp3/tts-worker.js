@@ -2,6 +2,7 @@
 const RUNTIME = '/vendor/sherpa-onnx/';
 const MODEL = '/models/sherpa-onnx/vits-piper-en_US-ljspeech-medium-int8/';
 const CHUNK_SIZE = 600;
+const GAP_SECONDS = 0.2;   // silence between parts, so sentences on either side of a cut don't run together
 
 let tts = null;
 let phonemize = null;
@@ -109,7 +110,31 @@ async function prepare(id) {
     return preparing;
 }
 
+// Parts of at most CHUNK_SIZE characters that end at a sentence end where possible, so no part cuts a sentence in two
+// (a cut mid-sentence breaks the intonation). A sentence longer than CHUNK_SIZE is split between words.
 function splitText(text) {
+    const sentences = typeof Intl !== 'undefined' && Intl.Segmenter
+        ? Array.from(new Intl.Segmenter('en', { granularity: 'sentence' }).segment(text.trim()), (s) => s.segment.trim()).filter(Boolean)
+        : [text.trim()];
+    const chunks = [];
+    let current = '';
+    for (const sentence of sentences) {
+        if (sentence.length > CHUNK_SIZE) {
+            if (current) chunks.push(current);
+            current = '';
+            chunks.push(...splitWords(sentence));
+        } else if (current && current.length + sentence.length + 1 > CHUNK_SIZE) {
+            chunks.push(current);
+            current = sentence;
+        } else {
+            current += (current ? ' ' : '') + sentence;
+        }
+    }
+    if (current) chunks.push(current);
+    return chunks;
+}
+
+function splitWords(text) {
     const chunks = [];
     let current = '';
     const push = () => {
@@ -159,6 +184,11 @@ async function generate(id, text, speed = 1) {
         }
         if (sampleRate && audio.sampleRate !== sampleRate) throw new Error('The voice returned inconsistent audio.');
         sampleRate = audio.sampleRate;
+        if (parts.length) {
+            const gap = new Float32Array(Math.round(GAP_SECONDS * sampleRate));
+            parts.push(gap);
+            length += gap.length;
+        }
         parts.push(audio.samples);
         length += audio.samples.length;
     }

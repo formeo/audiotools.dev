@@ -107,6 +107,7 @@
         .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
 
         .tool-area { padding: 28px; margin-bottom: 32px; }
+        .file-note { margin-top: 14px; font-size: 14px; color: var(--text2); }
 
         textarea { width: 100%; min-height: 160px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; font-family: inherit; font-size: 15px; color: var(--text); resize: vertical; outline: none; line-height: 1.6; }
         textarea:focus { border-color: var(--green); }
@@ -233,6 +234,7 @@
             </div>
 
             <div class="status" id="status"></div>
+            <p class="file-note">需要音频文件？<a href="/text-to-mp3/" id="toMp3">英文转 MP3</a>（英文页面）可把英文语音保存为 MP3 或 WAV。</p>
         </div>
 
         <section class="seo-content">
@@ -424,6 +426,13 @@
             setStatus('您的浏览器不支持语音合成，请使用 Chrome、Edge 或 Safari。', 'error');
             speakBtn.disabled = true;
         }
+    </script>
+    <script>
+        // "Text to MP3" takes the text typed here along (sessionStorage: this tab only, never sent anywhere)
+        document.getElementById('toMp3').addEventListener('click', () => {
+            if (!document.documentElement.lang.startsWith('en')) return;   // the voice there speaks English only
+            try { sessionStorage.setItem('at_tts_text', document.getElementById('textInput').value.slice(0, 5000)); } catch (e) { /* storage unavailable */ }
+        });
     </script>
     <script src="/support.js"></script>
     <script src="/donate.js"></script>

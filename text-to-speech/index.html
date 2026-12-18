@@ -106,6 +106,7 @@
         .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
 
         .tool-area { padding: 28px; margin-bottom: 32px; }
+        .file-note { margin-top: 14px; font-size: 14px; color: var(--text2); }
 
         textarea { width: 100%; min-height: 160px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; font-family: inherit; font-size: 15px; color: var(--text); resize: vertical; outline: none; line-height: 1.6; }
         textarea:focus { border-color: var(--green); }
@@ -232,6 +233,7 @@
             </div>
 
             <div class="status" id="status"></div>
+            <p class="file-note">Need an audio file? <a href="/text-to-mp3/" id="toMp3">Text to MP3</a> saves English speech as MP3 or WAV.</p>
         </div>
 
         <section class="seo-content">
@@ -423,6 +425,13 @@
             setStatus('Your browser does not support Speech Synthesis. Try Chrome, Edge, or Safari.', 'error');
             speakBtn.disabled = true;
         }
+    </script>
+    <script>
+        // "Text to MP3" takes the text typed here along (sessionStorage: this tab only, never sent anywhere)
+        document.getElementById('toMp3').addEventListener('click', () => {
+            if (!document.documentElement.lang.startsWith('en')) return;   // the voice there speaks English only
+            try { sessionStorage.setItem('at_tts_text', document.getElementById('textInput').value.slice(0, 5000)); } catch (e) { /* storage unavailable */ }
+        });
     </script>
     <script src="/support.js"></script>
     <script src="/donate.js"></script>

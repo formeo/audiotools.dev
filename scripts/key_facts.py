@@ -99,6 +99,13 @@ FACTS = {
            ('常见大小', '128 kbps 时每分钟约 1 MB，64 kbps 时每分钟约 0.5 MB。'),
            ('在哪里运行', '在您的浏览器中，使用编译为 WebAssembly 的 LAME MP3 编码器。文件绝不上传。')],
 },
+'text-to-mp3': {
+    'en': [('What it does', 'Turns English text into speech and saves it as an MP3 or WAV file.'),
+           ('Voice', 'One US English voice (Piper, LJSpeech), mono 22,050 Hz; speed 0.75×–1.5×.'),
+           ('Length', 'Up to 5,000 characters per file, generated in parts that end at sentence ends.'),
+           ('First use', 'Downloads about 36 MB (speech runtime and voice) from AudioTools.dev, then the browser keeps it.'),
+           ('Where it runs', 'In a Web Worker in your browser. The text and the audio are never uploaded.')],
+},
 'audio-mixer': {
     'en': [('What it does', 'Plays several audio files at the same time and saves them as one file, such as a voice over background music.'),
            ('Per track', 'Volume 0–200%, start time, fade in and fade out; a track can repeat until the mix ends.'),

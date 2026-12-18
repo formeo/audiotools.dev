@@ -27,6 +27,14 @@
     let mp3Blob = null;
     let resultUrl = null;
 
+    // Analytics: sizes and timings in coarse buckets only, never the text or the audio
+    const device = () => (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'mobile' : 'desktop');
+    const bucket = (value, edges, labels) => labels[edges.findIndex((edge) => value < edge) === -1 ? labels.length - 1 : edges.findIndex((edge) => value < edge)];
+    const charsBucket = (n) => bucket(n, [200, 1000, 3000], ['<200', '200-1000', '1000-3000', '3000+']);
+    const secondsBucket = (n) => bucket(n, [5, 15, 60], ['<5', '5-15', '15-60', '60+']);
+    const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, { device: device(), ...params }); };
+    let startedAt = 0, lastPhase = '', usedBefore = false;
+
     const EXAMPLE_TEXT = 'Welcome to AudioTools. Turn English text into speech for a presentation, a short announcement, or a pronunciation check — right in your browser.';
 
     function setStatus(message, error = false) {
@@ -42,6 +50,7 @@
     }
 
     function updateProgress(data) {
+        lastPhase = data.phase;
         progressWrap.classList.remove('hidden');
         const labels = {
             'runtime-download': 'Downloading speech runtime',
@@ -115,6 +124,7 @@
         progressWrap.classList.add('hidden');
         clearResult();
         setStatus(`Could not generate audio. ${message}`, true);
+        track('t2m_error', { stage: lastPhase || 'start' });
     }
 
     function makeWav(samples, sampleRate) {
@@ -158,7 +168,9 @@
         result.classList.remove('hidden');
         setBusy(false);
         progressWrap.classList.add('hidden');
-        setStatus('Your audio is ready. Listen to it or choose a format to download.');
+        clearStatus();   // the result box below says it; announced through its role="status" title
+        track('t2m_done', { chars: charsBucket(textInput.value.trim().length), seconds: secondsBucket((performance.now() - startedAt) / 1000), cached: usedBefore ? 'yes' : 'no' });
+        usedBefore = true;
         if (typeof toolSuccess === 'function') toolSuccess('text-to-mp3', result);
     }
 
@@ -195,6 +207,8 @@
         progressText.textContent = 'Starting…';
         progressWrap.classList.remove('hidden');
         const id = ++runId;
+        startedAt = performance.now(); lastPhase = '';
+        track('t2m_start', { chars: charsBucket(text.length), speed: Number(speedInput.value).toFixed(2) });
         try {
             ensureWorker();
             worker.postMessage({ type: 'generate', id, text, speed: Number(speedInput.value) });
@@ -218,6 +232,9 @@
     }
 
     textInput.addEventListener('input', updateInput);
+    textInput.addEventListener('keydown', (event) => {   // Ctrl+Enter / Cmd+Enter generates, as in chat boxes
+        if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); generate(); }
+    });
     exampleBtn.addEventListener('click', () => {
         textInput.value = EXAMPLE_TEXT;
         updateInput();
@@ -237,6 +254,7 @@
     downloadBtn.addEventListener('click', async () => {
         if (!audioBuffer || !wavBlob) return;
         const resultAtStart = wavBlob;
+        track('t2m_download', { format: formatSelect.value });
         const blob = await window.downloadAudio(audioBuffer, wavBlob, formatSelect, 'audiotools-speech', downloadBtn);
         if (blob && wavBlob === resultAtStart && formatSelect.value === 'mp3') {
             mp3Blob = blob;
@@ -248,5 +266,11 @@
         if (resultUrl) URL.revokeObjectURL(resultUrl);
     });
 
+    // Text typed on the Text to Speech page, carried over by its "Text to MP3" link
+    try {
+        const carried = sessionStorage.getItem('at_tts_text');
+        sessionStorage.removeItem('at_tts_text');
+        if (carried && !textInput.value) textInput.value = carried;
+    } catch (e) { /* storage unavailable */ }
     updateInput();
 })();
