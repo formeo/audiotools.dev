@@ -443,6 +443,8 @@ TABLES = {
      '<div class="faq-q">我的音频会被上传吗？</div><div class="faq-a">不会。所有压缩都在您的浏览器中完成。</div>'),
 ],
 'text-to-speech': [
+    ('<p class="file-note">Need an audio file? <a href="/text-to-mp3/" id="toMp3">Text to MP3</a> saves English speech as MP3 or WAV.</p>',
+     '<p class="file-note">需要音频文件？<a href="/text-to-mp3/" id="toMp3">英文转 MP3</a>（英文页面）可把英文语音保存为 MP3 或 WAV。</p>'),
     ('<title>Text to Speech Online — Free, No Sign-Up | AudioTools.dev</title>', '<title>在线文字转语音 — 免费，无需注册 | AudioTools.dev</title>'),
     ('Free text to speech online: natural voices in 50+ languages, adjustable speed, pitch and volume. No sign-up, no limits, runs in your browser.',
      '免费在线文字转语音：50 多种语言的自然声音，可调语速、音调和音量。无需注册，没有使用限制，在浏览器中运行。'),
@@ -882,7 +884,7 @@ TABLES = {
      "note: '“更干净”在伴奏中残留的人声更少，但用时约为“快速”的三到四倍，需要 8 GB 或以上内存的电脑。首次使用时会下载一次模型（45 MB）。' },"),
     ("note: 'A test: the best model for vocals, on the graphics card. The first time it downloads 464 MB from Hugging Face. If it stalls, use Cleaner.' },",
      "note: '测试功能：分离人声效果最好的模型，在显卡上运行。首次使用时从 Hugging Face 下载 464 MB。如果卡住，请改用“更干净”。' },"),
-    ('<title>Vocal Remover — Free Karaoke &amp; Acapella Maker | AudioTools.dev</title>', '<title>人声消除 — 免费卡拉 OK 伴奏与清唱人声提取 | AudioTools.dev</title>'),
+    ('<title>Vocal Remover Online — Free Karaoke &amp; Acapella Maker | AudioTools.dev</title>', '<title>人声消除 — 免费卡拉 OK 伴奏与清唱人声提取 | AudioTools.dev</title>'),
     ('Remove vocals from any song: make a karaoke instrumental or extract the acapella. Free, unlimited, no upload, no account — the song never leaves your device.',
      '消除任意歌曲中的人声：制作卡拉 OK 伴奏或提取清唱人声。免费、无限制、无需上传、无需账号——歌曲不会离开您的设备。'),
     ('vocal remover, remove vocals from song, karaoke maker, instrumental maker, acapella extractor, isolate vocals, backing track, vocal remover online free, no upload',

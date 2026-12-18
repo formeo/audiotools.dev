@@ -180,7 +180,16 @@
         .section .sub { margin: 14px 0 40px; font-size: 18px; color: var(--text2); max-width: 640px; }
         .strips { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
         .strip { display: flex; flex-direction: column; gap: 10px; padding: 24px; min-height: 220px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; transition: background 0.15s; }
-        @media (min-width: 1100px) { .strips { grid-template-columns: repeat(4, 1fr); } }   /* eleven tools: three compact rows */
+        @media (min-width: 1100px) { .strips { grid-template-columns: repeat(4, 1fr); } }   /* the most used tool takes two cells: twelve cells, three rows */
+        .strip.strip-feature { grid-column: span 2; background: var(--ink); color: #fff; }
+        .strip.strip-feature:hover { background: #262C31; color: #fff; }
+        .strip.strip-feature .g-ink { stroke: #fff; }
+        .strip.strip-feature .g-acc { stroke: #8EA2FF; }
+        .strip.strip-feature b { font-size: 30px; line-height: 1.1; }
+        .strip.strip-feature span { color: rgba(255, 255, 255, 0.8); font-size: 16px; max-width: 46ch; }
+        .strip.strip-feature small { color: rgba(255, 255, 255, 0.72); }
+        .strip-tag { align-self: flex-start; font-style: normal; font-size: 13px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 3px 12px; }
+        @media (max-width: 640px) { .strip.strip-feature b { font-size: 24px; } }
         .strip:hover { background: var(--surface2); color: var(--ink); }
         .strip svg { width: 100%; height: 56px; fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
         .strip b { font-stretch: 115%; font-weight: 800; font-size: 21px; }
@@ -308,6 +317,13 @@
                 <h2>What should happen to your sound?</h2>
                 <p class="sub">Each tool shows what it does to the waveform.</p>
                 <div class="strips">
+                    <a class="strip strip-feature" href="/vocal-remover/">
+                        <em class="strip-tag">Most used</em>
+                        <svg viewBox="0 0 320 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g-acc" stroke-dasharray="2 7" d="M4 14 C28 4 52 4 76 14 S124 24 148 14 S196 4 220 14 S268 24 316 14"/><path class="g-ink" d="M4 40 C12 28 20 28 28 40 S44 52 52 40 S68 28 76 40 S92 52 100 40 S116 28 124 40 S140 52 148 40 S164 28 172 40 S188 52 196 40 S212 28 220 40 S236 52 244 40 S260 28 268 40 S284 52 292 40 S308 28 316 40"/></svg>
+                        <b>Remove vocals from a song</b>
+                        <span>Split any song into the instrumental and the voice: karaoke tracks, acapellas, a practice mix with a little voice left in. On a computer it also separates drums and bass.</span>
+                        <small>Hear a 30-second preview first. The song never leaves your device.</small>
+                    </a>
                     <a class="strip" href="/converter/">
                         <svg viewBox="0 0 160 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g-ink" d="M4 28 C12 8 20 8 28 28 S44 48 52 28 S68 8 76 28"/><path class="g-acc" d="M86 28 V10 H98 V46 H110 V10 H122 V46 H134 V10 H146 V28"/></svg>
                         <b>Convert</b>
@@ -361,12 +377,6 @@
                         <b>Transcribe</b>
                         <span>Turn speech into text, privately with Whisper.</span>
                         <small>Files, recordings or live dictation</small>
-                    </a>
-                    <a class="strip" href="/vocal-remover/">
-                        <svg viewBox="0 0 160 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g-acc" stroke-dasharray="2 7" d="M4 16 C20 6 36 6 52 16 S84 26 100 16 S132 6 156 16"/><path class="g-ink" d="M4 38 C12 26 20 26 28 38 S44 50 52 38 S68 26 76 38 S92 50 100 38 S116 26 124 38 S140 50 156 38"/></svg>
-                        <b>Remove vocals</b>
-                        <span>Split a song into the music and the voice.</span>
-                        <small>Karaoke track and acapella</small>
                     </a>
                     <a class="strip" href="/slowed-reverb/">
                         <svg viewBox="0 0 160 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g-ink" d="M4 28 C17 6 30 6 44 28 S70 50 84 28"/><path class="g-acc" d="M92 28 C99 16 106 16 112 28 S125 40 132 28"/><path class="g-faint" d="M138 28 C141 22 144 22 147 28 S153 34 156 28"/></svg>

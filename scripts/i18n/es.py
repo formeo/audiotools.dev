@@ -80,9 +80,11 @@ HOME = [
     ('<b>Transcribe</b>', '<b>Transcribir</b>'),
     ('Turn speech into text, privately with Whisper.', 'Convierte voz en texto de forma privada con Whisper.'),
     ('Files, recordings or live dictation', 'Archivos, grabaciones o dictado en directo'),
-    ('<b>Remove vocals</b>', '<b>Quitar la voz</b>'),
-    ('Split a song into the music and the voice.', 'Separa una canción en música y voz.'),
-    ('Karaoke track and acapella', 'Pista de karaoke y a capela'),
+    ('<em class="strip-tag">Most used</em>', '<em class="strip-tag">Lo más usado</em>'),
+    ('<b>Remove vocals from a song</b>', '<b>Quitar la voz de una canción</b>'),
+    ('Split any song into the instrumental and the voice: karaoke tracks, acapellas, a practice mix with a little voice left in. On a computer it also separates drums and bass.',
+     'Separa cualquier canción en la pista instrumental y la voz: karaoke, a capela o una mezcla para practicar con un poco de voz. En un ordenador también separa la batería y el bajo.'),
+    ('Hear a 30-second preview first. The song never leaves your device.', 'Escucha antes una vista previa de 30 segundos. La canción nunca sale de tu dispositivo.'),
     ('A slower, deeper version in a big room, or sped up.', 'Una versión más lenta y profunda con espacio, o acelerada.'),
     ('Hear it as you adjust', 'Escucha los cambios en tiempo real'),
     ('<h2>Where your file goes</h2>', '<h2>Adónde va tu archivo</h2>'),
@@ -272,7 +274,7 @@ VOCAL_REMOVER = [('<div class="quality" role="radiogroup" aria-label="Quality">'
   '},',
   "note: 'Una prueba: el mejor modelo para voces, ejecutado en la tarjeta gráfica. La primera vez descarga 464 MB desde Hugging Face. Si se detiene, "
   "usa Más limpio.' },"),
- ('<title>Vocal Remover — Free Karaoke &amp; Acapella Maker | AudioTools.dev</title>',
+ ('<title>Vocal Remover Online — Free Karaoke &amp; Acapella Maker | AudioTools.dev</title>',
   '<title>Quitar la voz de una canción online gratis | AudioTools.dev</title>'),
  ('Remove vocals from any song: make a karaoke instrumental or extract the acapella. Free, unlimited, no upload, no account — the song never leaves '
   'your device.',
@@ -467,7 +469,9 @@ VOCAL_REMOVER = [('<div class="quality" role="radiogroup" aria-label="Quality">'
 TABLES['vocal-remover'] = VOCAL_REMOVER
 
 
-TEXT_TO_SPEECH = [('<title>Text to Speech Online — Free, No Sign-Up | AudioTools.dev</title>',
+TEXT_TO_SPEECH = [    ('<p class="file-note">Need an audio file? <a href="/text-to-mp3/" id="toMp3">Text to MP3</a> saves English speech as MP3 or WAV.</p>',
+     '<p class="file-note">¿Necesitas un archivo de audio? <a href="/text-to-mp3/" id="toMp3">Texto a MP3</a> (en inglés) guarda la voz en inglés como MP3 o WAV.</p>'),
+('<title>Text to Speech Online — Free, No Sign-Up | AudioTools.dev</title>',
   '<title>Texto a voz online — Lector gratis sin registro | AudioTools.dev</title>'),
  ('Free text to speech online: natural voices in 50+ languages, adjustable speed, pitch and volume. No sign-up, no limits, runs in your browser.',
   'Texto a voz online gratis: voces naturales en más de 50 idiomas, con velocidad, tono y volumen ajustables. Sin registro ni límites, funciona en '
@@ -583,7 +587,6 @@ HOME += [
      '<p>Genera una <a href="/text-to-mp3/">voz en inglés como MP3 o WAV</a> directamente en tu navegador, sin cuota diaria y sin subir el texto. Una voz de inglés estadounidense, velocidad de 0,75× a 1,5× y hasta 5.000 caracteres por archivo. Útil para presentaciones, anuncios cortos y comprobar la pronunciación.</p>'),
     ('Generate an English voiceover and save the file.', 'Genera una voz en inglés y guarda el archivo.'),
     ('MP3 or WAV, 0.75×–1.5× speed, no upload', 'MP3 o WAV, velocidad de 0,75× a 1,5×, sin subidas'),
-    ('Generate an English voiceover as MP3', 'Genera una voz en inglés como MP3'),
     ('<h3>Audio Trimmer</h3>', '<h3>Recortar audio</h3>'),
     ('<h3>Audio Speed Changer</h3>', '<h3>Cambiador de velocidad</h3>'),
     ('<h3>Volume Booster</h3>', '<h3>Amplificador de volumen</h3>'),

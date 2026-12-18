@@ -153,6 +153,13 @@ https://audiotools.dev/text-to-mp3/
 
 Turn English text into speech and save it as MP3 or WAV — right here, without uploading your text
 
+Key facts:
+- What it does: Turns English text into speech and saves it as an MP3 or WAV file.
+- Voice: One US English voice (Piper, LJSpeech), mono 22,050 Hz; speed 0.75×–1.5×.
+- Length: Up to 5,000 characters per file, generated in parts that end at sentence ends.
+- First use: Downloads about 36 MB (speech runtime and voice) from AudioTools.dev, then the browser keeps it.
+- Where it runs: In a Web Worker in your browser. The text and the audio are never uploaded.
+
 Frequently asked questions:
 
 Q: Can I save the speech as an audio file?
